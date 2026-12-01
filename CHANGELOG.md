@@ -5,6 +5,15 @@ All notable changes to Market Monitor are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The separator between list rows has the same space above and below it whether
+  or not a ticker has a portfolio summary. The summary line used to be centred
+  together with the core row, pulling the row content down and leaving a larger
+  gap below the separator.
+
 ## [1.6] - 2026-11-26
 
 ### Added

@@ -23,7 +23,8 @@ Item {
     property var rowSummary: (rowRoot.applet.showPortfolioMode && rowRoot.row.currentRaw > 0)
                              ? rowRoot.applet.getPortfolioSummary(rowRoot.row.ticker, rowRoot.applet.portfolioData, rowRoot.row.currentRaw, rowRoot.row.prevClose, rowRoot.row.currency)
                              : null
-    // Base row, plus one summary line when the ticker has a position.
+    // Base row, plus the summary line when the ticker has a position. The line sits
+    // in the bottom padding of the 60 px core, so the row keeps its usual height.
     height: 60 + (rowRoot.rowSummary !== null ? 20 : 0)
     property string rowCurrencySym: rowRoot.row.currencySym
     // Pre-market / after-hours quote for this ticker. Only present while that
@@ -134,17 +135,19 @@ Item {
         }
     }
 
-    // Outer ColumnLayout so the per-lot lines stack *below* the name/price row instead
-    // of inside it — keeping them inside the row's own ColumnLayout would grow that
-    // column's content height and, since it's independently vertically-centered, pull
-    // the price up out of line with the ticker name whenever a ticker had lots.
-    ColumnLayout {
+    // The core row keeps its 60 px at the top and the per-lot line is anchored to the
+    // bottom, so a ticker with lots gets its extra height below the core. The core
+    // content is centred inside its own 60 px, which keeps the top padding the same as
+    // on a row without lots; the separator then has the same space above and below it,
+    // whichever kind of row it follows.
+    Item {
         anchors.fill: parent
-        spacing: 2
 
         RowLayout {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 60
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 60
             spacing: 10
             // The two lines are separate RowLayouts, so each one sizes on its own:
             // the wide change badge on the second line must not take width away from
@@ -360,17 +363,15 @@ Item {
             }
         }
 
-        // One line for the whole position of this ticker, below the core row so it never
-        // affects that row's own alignment.
+        // One line for the whole position of this ticker, anchored at the bottom so it
+        // never affects the core row's own alignment.
         PositionLine {
-            Layout.fillWidth: true
-            // The core row above is vertically centred in 60 px, so pull this line up
-            // towards its content and leave room before the separator.
-            Layout.topMargin: -4
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 6
             // The width comes only from the row, never from the line itself, so choosing
             // the parts by width cannot loop.
-            Layout.minimumWidth: 0
-            Layout.preferredWidth: 0
             applet: rowRoot.applet
             summary: rowRoot.rowSummary
             sym: rowRoot.rowCurrencySym
