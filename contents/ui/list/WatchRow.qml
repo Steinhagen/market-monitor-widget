@@ -156,6 +156,11 @@ Item {
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
                 Layout.alignment: Qt.AlignVCenter
+                // Optical centring: the change badge ends flush at its border while the
+                // name's glyph starts a few pixels below its text box. A small bottom
+                // margin lifts the content so both visible gaps around the separator
+                // look equal.
+                Layout.bottomMargin: 8
                 spacing: 2
 
                 // Line 1: arrow, name with its exchange badge, a spacer and the
@@ -369,7 +374,7 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 6
+            anchors.bottomMargin: 13
             // The width comes only from the row, never from the line itself, so choosing
             // the parts by width cannot loop.
             applet: rowRoot.applet

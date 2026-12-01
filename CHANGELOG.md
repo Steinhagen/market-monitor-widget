@@ -9,10 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The separator between list rows has the same space above and below it whether
-  or not a ticker has a portfolio summary. The summary line used to be centred
-  together with the core row, pulling the row content down and leaving a larger
-  gap below the separator.
+- The separator between list rows has the same visible space above and below it,
+  whether or not a ticker has a portfolio summary. The summary line used to be
+  centred together with the core row, and the change badge ended flush at its
+  border while the name had font leading, so the gap below looked larger.
 
 ## [1.6] - 2026-11-26
 
