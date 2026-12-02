@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The exchange badge tooltip shows the full Yahoo symbol and, when it differs
+  from the badge, the full exchange name in a pill instead of repeating the
+  badge label.
+- The exchange badge tooltip uses the same card surface as the other floating
+  cards.
+
 ### Fixed
 
 - The separator between list rows has the same visible space above and below it,

@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import "../components"
-import "../core/Text.js" as TextUtil
 import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -13,6 +12,8 @@ RowLayout {
     property var applet
     property var host
     property real contentWidth: 0
+    // Readable, translated exchange names for the badge tooltip.
+    property QtObject exchangeNames: ExchangeNames {}
     Layout.fillWidth: true
     spacing: 0
 
@@ -105,6 +106,17 @@ RowLayout {
                 Rectangle {
                     id: singleExchangeBadge
                     readonly property string label: applet.exchangeBadge(applet.singleTicker, applet.singleExchange)
+                    // The full symbol is hidden by the badge mode, so the tooltip
+                    // carries it; the long exchange name is added as a pill only
+                    // when it says more than the badge already does.
+                    readonly property string fullExchangeName: {
+                        var local = exchangeNames.fullName(label);
+                        return local !== "" ? local : (applet.singleExchangeFull || applet.singleExchange);
+                    }
+                    readonly property string exchangeName: {
+                        var full = fullExchangeName;
+                        return full !== "" && full.toUpperCase() !== label.toUpperCase() ? full : "";
+                    }
                     visible: label !== ""
                     width: singleHeaderNameRow.badgeWidth
                     height: singleExchangeText.implicitHeight + Kirigami.Units.smallSpacing / 2
@@ -126,10 +138,20 @@ RowLayout {
                         textFormat: Text.PlainText
                         opacity: 0.85
                     }
-                    HoverHandler { id: singleExchangeHover }
-                    ToolTip.visible: singleExchangeHover.hovered
-                    // ToolTip.text is parsed as rich text by Qt Quick Controls.
-                    ToolTip.text: TextUtil.plainText(applet.singleExchangeFull || applet.singleExchange)
+                    HoverHandler {
+                        id: singleExchangeHover
+                        onHoveredChanged: {
+                            if (hovered) singleExchangeTooltip.scheduleShow();
+                            else singleExchangeTooltip.scheduleHide();
+                        }
+                    }
+                    ExchangeTooltip {
+                        id: singleExchangeTooltip
+                        applet: header.applet
+                        anchorItem: singleExchangeBadge
+                        symbol: applet.singleTicker ? String(applet.singleTicker).toUpperCase() : ""
+                        exchangeName: singleExchangeBadge.exchangeName
+                    }
                 }
             }
             Item { Layout.fillWidth: true }

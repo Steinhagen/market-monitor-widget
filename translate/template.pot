@@ -50,6 +50,91 @@ msgstr ""
 msgid "Import / Export"
 msgstr ""
 
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Bucharest Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Frankfurt Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "London Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Paris"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Amsterdam"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Brussels"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Lisbon"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Borsa Italiana"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "BME Spanish Exchanges"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "SIX Swiss Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Wiener Börse"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Prague Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Warsaw Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Budapest Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Athens Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Borsa Istanbul"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Tel Aviv Stock Exchange"
+msgstr ""
+
 #: contents/ui/components/PositionLine.qml contents/ui/settings/pages/portfolio.qml
 msgid "%1 lot"
 msgid_plural "%1 lots"
@@ -1068,7 +1153,7 @@ msgid "Symbol and exchange, e.g. BRD · BVB"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The full symbol and the exchange name stay visible in the tooltip."
+msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml

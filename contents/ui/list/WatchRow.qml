@@ -16,6 +16,8 @@ Item {
     property real rowWidth: 0
     property var requestPendingOpen: function(ticker) {}
     property var cancelPendingOpen: function() {}
+    // Readable, translated exchange names for the badge tooltip.
+    property QtObject exchangeNames: ExchangeNames {}
     width: rowRoot.rowWidth
     // The position for this ticker: all its lots added up, or null when there are none (or
     // the feature is off). Computed here, not stored as a model role, so it stays reactive
@@ -218,6 +220,17 @@ Item {
                         Rectangle {
                             id: listExchangeBadge
                             readonly property string label: rowRoot.applet.exchangeBadge(rowRoot.row.ticker, rowRoot.row.exchange)
+                            // The full symbol is hidden by the badge mode, so the tooltip
+                            // carries it; the long exchange name is added as a pill only
+                            // when it says more than the badge already does.
+                            readonly property string fullExchangeName: {
+                                var local = rowRoot.exchangeNames.fullName(label);
+                                return local !== "" ? local : (rowRoot.row.exchangeFull || rowRoot.row.exchange);
+                            }
+                            readonly property string exchangeName: {
+                                var full = fullExchangeName;
+                                return full !== "" && full.toUpperCase() !== label.toUpperCase() ? full : "";
+                            }
                             visible: label !== ""
                             width: listLineRow.badgeWidth
                             height: listExchangeText.implicitHeight + Kirigami.Units.smallSpacing / 2
@@ -239,10 +252,20 @@ Item {
                                 textFormat: Text.PlainText
                                 opacity: 0.85
                             }
-                            HoverHandler { id: listExchangeHover }
-                            ToolTip.visible: listExchangeHover.hovered
-                            // ToolTip.text is parsed as rich text by Qt Quick Controls.
-                            ToolTip.text: TextUtil.plainText(rowRoot.row.exchangeFull || rowRoot.row.exchange)
+                            HoverHandler {
+                                id: listExchangeHover
+                                onHoveredChanged: {
+                                    if (hovered) listExchangeTooltip.scheduleShow();
+                                    else listExchangeTooltip.scheduleHide();
+                                }
+                            }
+                            ExchangeTooltip {
+                                id: listExchangeTooltip
+                                applet: rowRoot.applet
+                                anchorItem: listExchangeBadge
+                                symbol: rowRoot.row.ticker ? String(rowRoot.row.ticker).toUpperCase() : ""
+                                exchangeName: listExchangeBadge.exchangeName
+                            }
                         }
                     }
                     Item { Layout.fillWidth: true }

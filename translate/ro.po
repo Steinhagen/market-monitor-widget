@@ -49,6 +49,91 @@ msgstr "Acțiuni mouse"
 msgid "Import / Export"
 msgstr "Import / Export"
 
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Bucharest Stock Exchange"
+msgstr "Bursa de Valori București"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Frankfurt Stock Exchange"
+msgstr "Bursa din Frankfurt"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "London Stock Exchange"
+msgstr "Bursa din Londra"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Paris"
+msgstr "Euronext Paris"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Amsterdam"
+msgstr "Euronext Amsterdam"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Brussels"
+msgstr "Euronext Bruxelles"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Euronext Lisbon"
+msgstr "Euronext Lisabona"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Borsa Italiana"
+msgstr "Borsa Italiana"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "BME Spanish Exchanges"
+msgstr "Bursele Spaniole BME"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "SIX Swiss Exchange"
+msgstr "SIX Swiss Exchange"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Wiener Börse"
+msgstr "Bursa din Viena"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Prague Stock Exchange"
+msgstr "Bursa din Praga"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Warsaw Stock Exchange"
+msgstr "Bursa din Varșovia"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Budapest Stock Exchange"
+msgstr "Bursa din Budapesta"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Athens Exchange"
+msgstr "Bursa din Atena"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Borsa Istanbul"
+msgstr "Borsa Istanbul"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Tel Aviv Stock Exchange"
+msgstr "Bursa din Tel Aviv"
+
 #: contents/ui/components/PositionLine.qml contents/ui/settings/pages/portfolio.qml
 msgid "%1 lot"
 msgid_plural "%1 lots"
@@ -1073,8 +1158,8 @@ msgid "Symbol and exchange, e.g. BRD · BVB"
 msgstr "Simbol și bursă, ex. BRD · BVB"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The full symbol and the exchange name stay visible in the tooltip."
-msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Simbolul complet și numele bursei rămân vizibile în balonul de ajutor."
+msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
@@ -1605,6 +1690,9 @@ msgstr "Sesiune"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Actualizat"
+
+#~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The full symbol and the exchange name stay visible in the tooltip."
+#~ msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Simbolul complet și numele bursei rămân vizibile în balonul de ajutor."
 
 #~ msgctxt "@item:market session"
 #~ msgid "Closes today at %1"
