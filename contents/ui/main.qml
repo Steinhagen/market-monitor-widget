@@ -118,10 +118,11 @@ PlasmoidItem {
     property bool swapNameAndTicker: app.config.swapNameAndTicker
     property bool showNameAndTicker: app.config.showNameAndTicker
     // 0 = the full Yahoo Finance symbol (BRD.RO), 1 = the base symbol (BRD),
-    // 2 = the base symbol with a short exchange badge (BRD · BVB).
+    // 2 = the base symbol with a short exchange badge (BRD · BVB),
+    // 3 = the badge for all markets, including plain US tickers (AAPL · NASDAQ).
     readonly property int symbolDisplayMode: {
         var mode = Number(app.config.symbolDisplayMode);
-        return mode >= 0 && mode <= 2 ? mode : 0;
+        return mode >= 0 && mode <= 3 ? mode : 0;
     }
     // Polling interval, shown by the market-status tooltip so the refresh rate is visible.
     readonly property int refreshIntervalMinutes: app.config.refreshInterval
@@ -141,8 +142,8 @@ PlasmoidItem {
     }
 
     // Short exchange label for the badge, or "" when badges are off, the symbol has no
-    // exchange suffix, or no exchange is known. A plain US ticker has no suffix to
-    // replace, so it does not need a badge.
+    // exchange suffix, or no exchange is known. The all-markets mode (3) also labels
+    // plain US tickers with the exchange name from the quote (NASDAQ, NYSE, ...).
     function exchangeBadge(ticker, exchange) {
         return Symbols.exchangeBadge(ticker, exchange, root.symbolDisplayMode);
     }

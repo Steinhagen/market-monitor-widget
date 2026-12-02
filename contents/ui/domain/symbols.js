@@ -19,7 +19,8 @@ function companyName(meta, fallback) {
 
 // What the widget shows for a ticker. The stored symbol always stays the full Yahoo
 // one: it is the key for quote requests, portfolio lots and the selected row.
-// mode: 0 = full symbol, 1 = base symbol, 2 = base symbol with an exchange badge.
+// mode: 0 = full symbol, 1 = base symbol, 2 = base symbol with an exchange badge,
+// 3 = base symbol with an exchange badge for all markets including US tickers.
 function displayTicker(ticker, mode) {
     var clean = Exchanges.upper(ticker);
     return Number(mode) === 0 ? clean : Exchanges.baseSymbol(clean);
@@ -36,10 +37,12 @@ function isValidSymbol(ticker) {
 }
 
 // Short exchange label for the badge, or "" when badges are off, the symbol has no
-// exchange suffix, or no exchange is known. A plain US ticker has no suffix to
-// replace, so it does not need a badge.
+// exchange suffix, or no exchange is known. The all-markets mode (3) also labels
+// plain US tickers with the exchange name from the quote (NASDAQ, NYSE, ...).
 function exchangeBadge(ticker, exchange, mode) {
-    if (Number(mode) !== 2 || !Exchanges.hasSuffix(ticker)) return "";
+    var m = Number(mode);
+    if (m !== 2 && m !== 3) return "";
+    if (m !== 3 && !Exchanges.hasSuffix(ticker)) return "";
     var label = String(exchange === undefined || exchange === null ? "" : exchange).trim();
     return label !== "" ? label : Exchanges.shortLabel(ticker, "", "");
 }

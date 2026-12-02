@@ -57,6 +57,36 @@ msgstr ""
 
 #: contents/ui/components/ExchangeNames.qml
 msgctxt "@info:exchange"
+msgid "Nasdaq Stock Market"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "New York Stock Exchange"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE American"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE Arca"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Cboe BZX"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "OTC Markets"
+msgstr ""
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
 msgid "Frankfurt Stock Exchange"
 msgstr ""
 
@@ -1153,7 +1183,11 @@ msgid "Symbol and exchange, e.g. BRD · BVB"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml

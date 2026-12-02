@@ -56,6 +56,36 @@ msgstr "Bursa de Valori București"
 
 #: contents/ui/components/ExchangeNames.qml
 msgctxt "@info:exchange"
+msgid "Nasdaq Stock Market"
+msgstr "Bursa Nasdaq"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "New York Stock Exchange"
+msgstr "Bursa din New York"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE American"
+msgstr "NYSE American"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE Arca"
+msgstr "NYSE Arca"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Cboe BZX"
+msgstr "Cboe BZX"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "OTC Markets"
+msgstr "OTC Markets"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
 msgid "Frankfurt Stock Exchange"
 msgstr "Bursa din Frankfurt"
 
@@ -1158,8 +1188,12 @@ msgid "Symbol and exchange, e.g. BRD · BVB"
 msgstr "Simbol și bursă, ex. BRD · BVB"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
-msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
+msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
+msgstr "Simbol și bursă, toate piețele, ex. AAPL · NASDAQ"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+msgstr "Eticheta bursei este afișată pentru acțiunile al căror simbol Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Opțiunea «toate piețele» o afișează și pentru acțiunile americane (NASDAQ, NYSE, …). Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
@@ -1690,6 +1724,9 @@ msgstr "Sesiune"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Actualizat"
+
+#~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+#~ msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
 
 #~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The full symbol and the exchange name stay visible in the tooltip."
 #~ msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Simbolul complet și numele bursei rămân vizibile în balonul de ajutor."

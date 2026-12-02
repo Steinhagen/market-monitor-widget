@@ -8,6 +8,12 @@ QtObject {
     function fullName(code) {
         switch (String(code === undefined || code === null ? "" : code).toUpperCase()) {
         case "BVB": return i18nc("@info:exchange", "Bucharest Stock Exchange");
+        case "NASDAQ": return i18nc("@info:exchange", "Nasdaq Stock Market");
+        case "NYSE": return i18nc("@info:exchange", "New York Stock Exchange");
+        case "AMEX": return i18nc("@info:exchange", "NYSE American");
+        case "ARCA": return i18nc("@info:exchange", "NYSE Arca");
+        case "BATS": return i18nc("@info:exchange", "Cboe BZX");
+        case "OTC": return i18nc("@info:exchange", "OTC Markets");
         case "FRA": return i18nc("@info:exchange", "Frankfurt Stock Exchange");
         case "LSE": return i18nc("@info:exchange", "London Stock Exchange");
         case "EPA": return i18nc("@info:exchange", "Euronext Paris");

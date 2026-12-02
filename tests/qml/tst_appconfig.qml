@@ -58,7 +58,7 @@ TestCase {
         fake.newsLanguages = "";
         compare(make(fake).newsLanguages, "");
         fake.newsLanguages = "ro,en,fr";
-        compare(config.symbolDisplayMode, 2);
+        compare(config.symbolDisplayMode, 3);
         compare(config.mouseRowLeftAction, "select");
         compare(config.showExtendedHours, false);
         // An intentionally emptied ticker list stays empty.

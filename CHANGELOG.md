@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A fourth symbol-display option shows exchange badges for US stocks too
+  (NASDAQ, NYSE, AMEX, ARCA, …).
+
 ### Changed
 
 - The exchange badge tooltip shows the full Yahoo symbol and, when it differs

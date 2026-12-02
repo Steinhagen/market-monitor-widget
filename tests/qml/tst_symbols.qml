@@ -20,6 +20,7 @@ TestCase {
         compare(Symbols.displayTicker("brd.ro", 0), "BRD.RO");
         compare(Symbols.displayTicker("brd.ro", 1), "BRD");
         compare(Symbols.displayTicker("brd.ro", 2), "BRD");
+        compare(Symbols.displayTicker("brd.ro", 3), "BRD");
         compare(Symbols.displayTicker("aapl", 1), "AAPL");
     }
 
@@ -29,6 +30,9 @@ TestCase {
         compare(Symbols.exchangeBadge("BRD.RO", "BVB", 1), "");
         // A plain US symbol has no suffix to replace.
         compare(Symbols.exchangeBadge("AAPL", "NASDAQ", 2), "");
+        compare(Symbols.exchangeBadge("BRD.RO", "BVB", 3), "BVB");
+        compare(Symbols.exchangeBadge("AAPL", "NASDAQ", 3), "NASDAQ");
+        compare(Symbols.exchangeBadge("AAPL", "", 3), "");
     }
 
     function test_nameAndTicker() {

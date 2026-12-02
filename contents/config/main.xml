@@ -77,12 +77,12 @@
             <default>true</default>
         </entry>
         <!-- 0 = Yahoo Finance symbol with its exchange suffix, 1 = base symbol only,
-             2 = base symbol plus a short exchange badge. -->
+             2 = base symbol plus a short exchange badge, 3 = the badge for all markets. -->
         <entry name="symbolDisplayMode" type="Int">
-            <label>Symbol display in the widget (0 = Yahoo symbol, 1 = symbol only, 2 = symbol with exchange badge)</label>
+            <label>Symbol display in the widget (0 = Yahoo symbol, 1 = symbol only, 2 = symbol with exchange badge, 3 = badge for all markets)</label>
             <default>0</default>
             <min>0</min>
-            <max>2</max>
+            <max>3</max>
         </entry>
         <entry name="refreshInterval" type="Int">
             <label>Refresh Interval (minutes)</label>

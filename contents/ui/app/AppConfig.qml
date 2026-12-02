@@ -44,7 +44,7 @@ QtObject {
     readonly property bool sortAlphabetically: flag("sortAlphabetically", false)
     readonly property bool swapNameAndTicker: flag("swapNameAndTicker", false)
     readonly property bool showNameAndTicker: flag("showNameAndTicker", true)
-    readonly property int symbolDisplayMode: clamped("symbolDisplayMode", 0, 0, 2)
+    readonly property int symbolDisplayMode: clamped("symbolDisplayMode", 0, 0, 3)
 
     // Mouse actions
     readonly property string mouseRowLeftAction: text("mouseRowLeftAction", "select")

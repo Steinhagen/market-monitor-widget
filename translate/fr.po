@@ -56,6 +56,36 @@ msgstr "Bourse de Bucarest"
 
 #: contents/ui/components/ExchangeNames.qml
 msgctxt "@info:exchange"
+msgid "Nasdaq Stock Market"
+msgstr "Bourse Nasdaq"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "New York Stock Exchange"
+msgstr "Bourse de New York"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE American"
+msgstr "NYSE American"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "NYSE Arca"
+msgstr "NYSE Arca"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "Cboe BZX"
+msgstr "Cboe BZX"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
+msgid "OTC Markets"
+msgstr "OTC Markets"
+
+#: contents/ui/components/ExchangeNames.qml
+msgctxt "@info:exchange"
 msgid "Frankfurt Stock Exchange"
 msgstr "Bourse de Francfort"
 
@@ -1152,8 +1182,12 @@ msgid "Symbol and exchange, e.g. BRD · BVB"
 msgstr "Symbole et Bourse, ex. BRD · BVB"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
-msgstr "Le badge de la Bourse n’apparaît que lorsque le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."
+msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
+msgstr "Symbole et place, tous les marchés, ex. AAPL · NASDAQ"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+msgstr "Le badge de la Bourse est affiché pour les actions dont le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’option « tous les marchés » l’affiche aussi pour les actions américaines (NASDAQ, NYSE, …). L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
@@ -1678,6 +1712,9 @@ msgstr "Séance"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Mis à jour"
+
+#~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+#~ msgstr "Le badge de la Bourse n’apparaît que lorsque le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."
 
 #~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The full symbol and the exchange name stay visible in the tooltip."
 #~ msgstr "Le badge de la Bourse n’apparaît que lorsque le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. Le symbole complet et le nom de la Bourse restent visibles dans l’infobulle."

@@ -144,7 +144,7 @@ var INT_RANGES = {
     panelWidth: [0, 1000],
     newsCount: [5, 50],
     newsRefreshMinutes: [10, 240],
-    symbolDisplayMode: [0, 2]
+    symbolDisplayMode: [0, 3]
 };
 
 var COLOR_KEYS = {
