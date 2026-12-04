@@ -75,14 +75,18 @@ Item {
     // 80 px minimum. In a very narrow window they fall back to eliding instead of
     // pushing the options button out of the table.
     readonly property real moneyColumnsBudget: Math.max(170, pageScroll.availableWidth
-        - page.tableBaseWidth - 80 - Kirigami.Units.smallSpacing * 9 - Kirigami.Units.gridUnit * 3)
+        - page.tableBaseWidth - 80 - Kirigami.Units.smallSpacing * 9)
     readonly property real tableValueWidth: Math.min(page.desiredValueWidth,
                                                      Math.max(70, page.moneyColumnsBudget - 100))
     readonly property real tableGainWidth: Math.min(page.desiredGainWidth,
                                                     Math.max(100, page.moneyColumnsBudget - page.tableValueWidth))
     readonly property real tableFixedWidth: page.tableBaseWidth + page.tableValueWidth + page.tableGainWidth
+    // The flexible symbol column takes exactly what the fixed columns, the money
+    // columns and the nine gaps leave, so the Options column ends at the table's
+    // right edge. An extra gridUnit * 3 used to be reserved here and nothing
+    // consumed it, which left that much empty space after the row menu.
     readonly property real tableSymbolWidth: Math.max(80, pageScroll.availableWidth
-        - tableFixedWidth - Kirigami.Units.smallSpacing * 9 - Kirigami.Units.gridUnit * 3)
+        - tableFixedWidth - Kirigami.Units.smallSpacing * 9)
 
     // Metrics matching the amount labels, so the columns can be sized from the
     // actual formatted strings rather than from a guess at their length.
