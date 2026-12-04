@@ -36,6 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   because the feed's raw close sits a few ten-thousandths below the previous
   close (WINE.RO: 20.899999 against 20.90). The hover colour and the candle
   chart's last-close marker use the same rounding.
+- The chart's price axis keeps at least twenty ticks of the printed precision on a
+  flat session, instead of stretching a 0.0000004 difference over the whole plot
+  and drawing a full-height drop (WINE.RO right after the open). A line that never
+  leaves the reference is drawn in the neutral colour.
 - FX pairs that Yahoo reports without a currency code (EURRON=X, GBPRON=X, …)
   show the quote currency in front of the price, taken from the pair itself,
   instead of a bare number next to a labelled one (USDRON=X reports "RON").

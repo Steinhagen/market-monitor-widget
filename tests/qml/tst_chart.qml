@@ -82,6 +82,26 @@ TestCase {
                 new Date(date.getFullYear(), 0, 1).getTime() / 1000);
     }
 
+    function test_priceBounds() {
+        // A flat session keeps twenty ticks of the printed precision, so the feed's
+        // ten-thousandth (WINE.RO opened at 20.8999996 against a 20.90 reference) does
+        // not fill the plot and look like a drop.
+        var flat = Chart.priceBounds(20.899999618530273, 20.9, 2);
+        verify(Math.abs((flat.min + flat.max) / 2 - 20.9) < 0.05);
+        verify(flat.max - flat.min >= 0.2 - 1e-9);
+        // A real intraday range is left alone.
+        var wide = Chart.priceBounds(19.5, 21.5, 2);
+        compare(wide.min, 19.5);
+        compare(wide.max, 21.5);
+        // FX keeps its own tick: the minimum span is 0.002 there, not the 0.2 of shares.
+        var fx = Chart.priceBounds(5.3484, 5.3486, 4);
+        verify(fx.max - fx.min >= 0.002 - 1e-9);
+        verify(fx.max - fx.min < 0.003);
+        // An index whose tick is tiny next to its value uses the 0.02 % floor instead.
+        var index = Chart.priceBounds(51156.9, 51156.9, 2);
+        verify(index.max - index.min >= 51156.9 * 0.0002 - 1e-6);
+    }
+
     function test_seedSinglePointSeries() {
         // A symbol listed today has a single daily bar; the previous close seeds it so
         // the chart has a segment to draw.

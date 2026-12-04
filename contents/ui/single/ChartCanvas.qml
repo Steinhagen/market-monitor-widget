@@ -1,4 +1,5 @@
 import QtQuick
+import "../domain/chart.js" as Chart
 import "../domain/curve.js" as ChartCurve
 import "../domain/format.js" as Format
 
@@ -527,10 +528,14 @@ import "../domain/format.js" as Format
         if (ref < minVal) minVal = ref;
         if (ref > maxVal) maxVal = ref;
         var range = maxVal - minVal;
-        if (!(range > 0)) range = 1;
-        var padding = range * 0.08;
+        var padding = Math.max(0, range) * 0.08;
         minVal -= padding;
         maxVal += padding;
+        // Keep a readable range when the session is flat: a ten-thousandth of a
+        // difference would otherwise fill the whole plot and look like a drop.
+        var bounds = Chart.priceBounds(minVal, maxVal, applet.quoteDecimals);
+        minVal = bounds.min;
+        maxVal = bounds.max;
         range = maxVal - minVal;
 
         var timeAxisHeight = (showTimeAxis && times && times.length === nReg && times[0] > 0) ? 16 : 0;
@@ -568,8 +573,18 @@ import "../domain/format.js" as Format
         // createLinearGradient() aborts the whole paint if given a non-finite value.
         if (!isFinite(refY)) refY = plotH / 2;
         refY = Math.max(0, Math.min(plotH, refY));
-        var pos = applet.positiveColor;
-        var neg = applet.negativeColor;
+        // A series that never leaves the flat band around the reference is an unchanged
+        // day: draw it neutral instead of red below / green above, which would paint a
+        // sub-tick wobble as a loss (the header already shows 0.00).
+        var flatSeries = true;
+        for (var fi = 0; fi < allData.length; fi++) {
+            if (!Format.isFlatChange(allData[fi] - ref, applet.quoteDecimals)) {
+                flatSeries = false;
+                break;
+            }
+        }
+        var pos = flatSeries ? applet.neutralColor : applet.positiveColor;
+        var neg = flatSeries ? applet.neutralColor : applet.negativeColor;
         // Pixel x of every point. Without extended hours the points are evenly spaced.
         var t0 = s ? allTimes[0] : 0;
         var tSpan = s ? allTimes[allTimes.length - 1] - allTimes[0] : 1;
@@ -818,10 +833,13 @@ import "../domain/format.js" as Format
             if (candleHasVolume(candles[i]) && candles[i].volume > maxVolume)
                 maxVolume = candles[i].volume;
         }
-        if (!(maxVal > minVal)) maxVal = minVal + 1;
-        var padding = (maxVal - minVal) * 0.06;
+        var padding = Math.max(0, maxVal - minVal) * 0.06;
         minVal -= padding;
         maxVal += padding;
+        // Same minimum span as the line chart, so flat candles are not stretched.
+        var bounds = Chart.priceBounds(minVal, maxVal, applet.quoteDecimals);
+        minVal = bounds.min;
+        maxVal = bounds.max;
         var range = maxVal - minVal;
 
         var hasTimes = candles.length > 1 && candles[0].time > 0 && candles[candles.length - 1].time > 0;

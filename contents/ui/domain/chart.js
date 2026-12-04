@@ -271,3 +271,23 @@ function dailyPreviousClose(meta, fallback, range) {
     }
     return fallback > 0 ? fallback : 0;
 }
+
+// Axis bounds for a price series that do not collapse to the raw noise around a flat
+// price. A close that wobbles by a ten-thousandth against the previous close (WINE.RO
+// opened at 20.8999996 with a 20.90 reference) would otherwise be stretched over the
+// whole plot and look like a full-height drop. The axis keeps at least twenty ticks of
+// the printed precision, or 0.02% of the price when a tick is tiny next to the value.
+function priceBounds(minVal, maxVal, decimals) {
+    var dec = Number(decimals);
+    if (!(dec >= 0)) dec = 2;
+    var min = Number(minVal);
+    var max = Number(maxVal);
+    if (!isFinite(min) || !isFinite(max)) return { min: minVal, max: maxVal };
+    var minRange = Math.max(Math.pow(10, -dec) * 20, Math.abs((min + max) / 2) * 0.0002);
+    if (max - min < minRange) {
+        var mid = (min + max) / 2;
+        min = mid - minRange / 2;
+        max = mid + minRange / 2;
+    }
+    return { min: min, max: max };
+}
