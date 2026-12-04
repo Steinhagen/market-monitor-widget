@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whether or not a ticker has a portfolio summary. The summary line used to be
   centred together with the core row, and the change badge ended flush at its
   border while the name had font leading, so the gap below looked larger.
+- The chart's end dot is neutral when the change rounds to 0.00, instead of red
+  because the feed's raw close sits a few ten-thousandths below the previous
+  close (WINE.RO: 20.899999 against 20.90). The hover colour and the candle
+  chart's last-close marker use the same rounding.
 - FX pairs that Yahoo reports without a currency code (EURRON=X, GBPRON=X, …)
   show the quote currency in front of the price, taken from the pair itself,
   instead of a bare number next to a labelled one (USDRON=X reports "RON").

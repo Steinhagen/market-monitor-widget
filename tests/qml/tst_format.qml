@@ -59,6 +59,9 @@ TestCase {
         // With four decimals a 0.0001 move is not flat any more.
         verify(Format.isFlatChange(0.00004, 4));
         verify(!Format.isFlatChange(0.0001, 4));
+        // A raw close a hair below the reference still reads as 0.00, so the chart's
+        // end dot must be neutral for it (WINE.RO: 20.8999996 against 20.90).
+        verify(Format.isFlatChange(20.899999618530273 - 20.9, 2));
     }
 
     function test_currencySymbol() {

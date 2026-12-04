@@ -1,5 +1,6 @@
 import QtQuick
 import "../domain/curve.js" as ChartCurve
+import "../domain/format.js" as Format
 
 // The price chart: the Canvas and all of its drawing. The single view places it,
 // drives the hover state on `host` and keeps the news pane on top of it.
@@ -168,6 +169,14 @@ import "../domain/curve.js" as ChartCurve
             var c = ChartCurve.segmentControls(px_, py_, m, i);
             ctx.bezierCurveTo(c.c1x, c.c1y, c.c2x, c.c2y, px_[i + 1], py_[i + 1]);
         }
+    }
+    // Colour of a value against the chart's reference, rounded the way the view prints
+    // it. A move that reads as 0.00 is neutral, not red because the raw close sits a few
+    // ten-thousandths below the previous close (WINE.RO closed at 20.899999 against a
+    // reference of 20.90). The header, the rows and the hover all use the same rule.
+    function refAccent(change) {
+        if (Format.isFlatChange(change, applet.quoteDecimals)) return applet.neutralColor;
+        return change > 0 ? applet.positiveColor : applet.negativeColor;
     }
     function drawEndDot(ctx, x, y, color) {
         ctx.save();
@@ -715,9 +724,10 @@ import "../domain/curve.js" as ChartCurve
             }
         }
 
-        // End dot.
+        // End dot. The colour follows the move against the reference with the same
+        // rounding as the printed change, so a flat day gets the neutral dot.
         var lastValue = allData[allData.length - 1];
-        var dotColor = lastValue >= ref ? pos : neg;
+        var dotColor = refAccent(lastValue - ref);
         drawEndDot(ctx, xsAll ? xsAll[xsAll.length - 1] : plotRight, getY(lastValue), dotColor);
 
         // Legend in the empty top-left corner.
@@ -765,8 +775,9 @@ import "../domain/curve.js" as ChartCurve
             var hoverY = getY(hoverPrice);
             var hoverChange = hoverPrice - hoverBase;
             var hoverPct = hoverBase > 0 ? (hoverChange / hoverBase) * 100 : 0;
-            // The dot and the change text follow the sign of the change shown in the tooltip.
-            var hoverAccent = hoverChange > 0 ? pos : (hoverChange < 0 ? neg : applet.secondaryTextColor);
+            // The dot and the change text follow the sign of the change shown in the
+            // tooltip, with the same rounding: a value that prints as 0.00 is neutral.
+            var hoverAccent = refAccent(hoverChange);
             var hoverDetail = applet.formatNumber(hoverChange, true) + " (" + applet.formatPercent(hoverPct) + ")";
             var hoverVolume = "";
             if (volumeHeight > 0) {
@@ -928,11 +939,12 @@ import "../domain/curve.js" as ChartCurve
             }
         }
 
-        // Last close marker.
+        // Last close marker. Coloured by the move against the reference, like the line
+        // chart's end dot, so a flat day is neutral even when the last candle is red.
         var last = candles[candles.length - 1];
-        var lastUp = last.close >= last.open;
         drawEndDot(ctx, ((candles.length - 0.5) * plotRight) / candles.length, getY(last.close),
-                   lastUp ? applet.positiveColor : applet.negativeColor);
+                   refAccent(last.close - (applet.chartReferencePrice > 0
+                                          ? applet.chartReferencePrice : candles[0].close)));
 
         // Hover crosshair: snap to the nearest candle and show its OHLC and, when the
         // volume strip is on, the regular-session volume.
