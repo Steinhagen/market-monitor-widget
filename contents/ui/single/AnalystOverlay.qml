@@ -642,7 +642,7 @@ Item {
                             border.color: hoverEntry.accent
                             TrendArrow {
                                 anchors.centerIn: parent
-                                arrowWidth: 8; arrowHeight: 8
+                                arrowWidth: 7; arrowHeight: 8
                                 up: hoverEntry.modelData.kind === "up"
                                 color: hoverEntry.accent
                                 visible: hoverEntry.modelData.kind === "up"
@@ -903,7 +903,7 @@ Item {
                             border.color: popupEntry.accent
                             TrendArrow {
                                 anchors.centerIn: parent
-                                arrowWidth: 8; arrowHeight: 8
+                                arrowWidth: 7; arrowHeight: 8
                                 up: popupEntry.modelData.kind === "up"
                                 color: popupEntry.accent
                                 visible: popupEntry.modelData.kind === "up"

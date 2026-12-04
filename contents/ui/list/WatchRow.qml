@@ -72,9 +72,12 @@ Item {
     }
     TextMetrics {
         id: listArrowMetrics
-        font.pixelSize: 10
-        text: "▲"
+        font: listNameText.font
+        text: "E"
     }
+    // Cap height of the row's name, so the direction arrow matches its capitals.
+    readonly property real arrowCapHeight: Math.ceil(listArrowMetrics.tightBoundingRect.height)
+    readonly property real arrowWidth: Math.round(arrowCapHeight * 8 / 9)
 
     MouseArea {
         anchors.fill: parent
@@ -180,17 +183,19 @@ Item {
                     // the gaps between them. None of these depends on the name
                     // width, so capping the name here cannot loop.
                     readonly property real nameMaxWidth: Math.max(0, width
-                        - Math.max(10, Math.ceil(listArrowMetrics.advanceWidth))
+                        - Math.max(10, rowRoot.arrowWidth)
                         - (Math.ceil(listPriceMetrics.advanceWidth) + 2)
                         - (listExchangeBadge.visible ? badgeWidth + 4 : 0)
                         - spacing * 3)
 
-                    Text {
-                        id: listArrowText
-                        text: rowRoot.rowInvalid ? ""
-                              : (rowRoot.row.isNeutral ? "—" : (rowRoot.row.isPos ? "▲" : "▼"))
-                        color: rowRoot.rowInvalid ? rowRoot.invalidColor : rowRoot.rowAccent
-                        font.pixelSize: 10
+                    DirectionArrow {
+                        id: listArrow
+                        visible: !rowRoot.rowInvalid
+                        up: rowRoot.row.isPos
+                        neutral: rowRoot.row.isNeutral
+                        color: rowRoot.rowAccent
+                        capHeight: rowRoot.arrowCapHeight
+                        Layout.alignment: Qt.AlignVCenter
                     }
                     Row {
                         id: listNameGroup

@@ -20,9 +20,12 @@ RowLayout {
     // Widths for the header cap, available before the layout has widths.
     TextMetrics {
         id: singleArrowMetrics
-        font.pixelSize: 12
-        text: "▲"
+        font: singleNameText.font
+        text: "E"
     }
+    // Cap height of the header name, so the direction arrow matches its capitals.
+    readonly property real arrowCapHeight: Math.ceil(singleArrowMetrics.tightBoundingRect.height)
+    readonly property real arrowWidth: Math.round(arrowCapHeight * 8 / 9)
     TextMetrics {
         id: singleExchangeMetrics
         font.pixelSize: 9
@@ -59,16 +62,17 @@ RowLayout {
             readonly property real nameMaxWidth: Math.max(0, header.contentWidth
                 - (headerStatusRow.visible ? headerStatusRow.implicitWidth
                    + headerStatusRow.Layout.leftMargin : 0)
-                - Math.max(10, Math.ceil(singleArrowMetrics.advanceWidth))
+                - Math.max(10, header.arrowWidth)
                 - (singleExchangeBadge.visible ? badgeWidth + 4 : 0)
                 - spacing * 2)
 
-            Text {
-                text: applet.isNeutral ? "—" : (applet.isPositive ? "▲" : "▼")
+            DirectionArrow {
+                up: applet.isPositive
+                neutral: applet.isNeutral
                 color: applet.isNeutral ? applet.neutralColor
                                         : (applet.isPositive ? applet.positiveColor
                                                              : applet.negativeColor)
-                font.pixelSize: 12
+                capHeight: header.arrowCapHeight
                 Layout.alignment: Qt.AlignVCenter
             }
 

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import "../components"
 
 MouseArea {
     id: compactRoot
@@ -176,6 +177,10 @@ MouseArea {
     property real widestBadge: 0
     Text { id: probeTicker; visible: false; font.pixelSize: compactRoot.oneRow ? 11 * compactRoot.oneRowScale : 10 * compactRoot.textScale; font.weight: applet.panelBoldSymbol ? Font.Bold : Font.Normal; renderType: Text.NativeRendering }
     Text { id: probeTag; visible: false; font.pixelSize: compactRoot.oneRow ? 8 * compactRoot.oneRowScale : 8 * compactRoot.textScale; font.weight: Font.Bold; renderType: Text.NativeRendering }
+    // Cap height of the ticker: the ink height of a capital letter in the font the
+    // ticker uses. The direction arrow is sized from this, so it matches the capitals
+    // instead of the smaller session tag.
+    TextMetrics { id: panelTickerCap; font: panelTicker.font; text: "E" }
     Text { id: probePrice; visible: false; font.pixelSize: compactRoot.oneRow ? 13 * compactRoot.oneRowScale : 10 * compactRoot.textScale; renderType: Text.NativeRendering }
     Text { id: probeBadge; visible: false; font.pixelSize: compactRoot.oneRow ? 11 : 9 * compactRoot.textScale; renderType: Text.NativeRendering }
 
@@ -209,8 +214,10 @@ MouseArea {
         };
         var widthOf = function(probe, text) { probe.text = text; return Math.ceil(probe.implicitWidth); };
 
-        // First line: ticker, arrow and, if extended hours are shown, the session tag.
-        var arrowW = Math.max(widthOf(probeTag, "▲"), widthOf(probeTag, "▼"));
+        // First line: arrow, ticker and, if extended hours are shown, the session tag.
+        // The arrow is drawn at the ticker's cap height, not at the tag's font size, so
+        // its width comes from the drawn triangle and the fallback glyphs.
+        var arrowW = Math.ceil(Math.max(panelArrow.implicitWidth, panelArrowGlyph.implicitWidth));
         // Measured from the same (translated) tags the panel shows, so a longer
         // translation still fits in the reserved width.
         var tagW = applet.panelShowMarketStatus
@@ -338,7 +345,65 @@ MouseArea {
                 Layout.minimumHeight: Math.ceil(12 * compactRoot.textScale)
                 Layout.preferredHeight: Math.ceil(12 * compactRoot.textScale)
                 Layout.maximumHeight: Math.ceil(12 * compactRoot.textScale)
+                // In a vertical panel only the ticker and the price fit in the panel
+                // thickness; the colour already shows the direction and the tooltip
+                // carries the session tag.
+                //
+                // The direction arrow leads the row, before the symbol. It is a drawn
+                // triangle, not the font's ▲/▼: those glyphs carry ink below the baseline
+                // and only about nine tenths of the cap height, so aligning them with the
+                // ticker's baseline left the arrow visibly low (around 2.4 px at a 44 px
+                // panel, more on a scaled screen). The triangle is therefore as tall as
+                // the ticker's capitals and sits in the cap box, while the session tag
+                // keeps its own, smaller type.
+                Item {
+                    id: panelArrowSlot
+                    visible: !applet.isVerticalPanel
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: Math.ceil(Math.max(panelArrow.implicitWidth,
+                                                              panelArrowGlyph.implicitWidth))
+                    // The ticker's cap box in this row: the cap top and the baseline.
+                    readonly property real capTop: panelTicker.y + panelTicker.baselineOffset
+                                                   - panelArrow.capHeight
+
+                    DirectionArrow {
+                        id: panelArrow
+                        // A warning sign instead of the direction arrow: there is no
+                        // direction to report for a ticker that does not exist.
+                        visible: !compactRoot.invalidSymbol
+                        up: compactRoot.shownPositive
+                        neutral: compactRoot.shownNeutral
+                        color: compactRoot.shownColor
+                        // As tall as the ticker's capitals, like the arrows in the list
+                        // and in the single-stock header.
+                        capHeight: Math.ceil(panelTickerCap.tightBoundingRect.height)
+                        x: Math.round((panelArrowSlot.width - width) / 2)
+                        // The item's box is the triangle, so its top is the cap top.
+                        y: panelArrowSlot.capTop - panelArrowSlot.y
+                    }
+
+                    Text {
+                        id: panelArrowGlyph
+                        visible: compactRoot.invalidSymbol
+                        text: "⚠"
+                        color: applet.warningTextColor
+                        font.pixelSize: 8 * compactRoot.textScale
+                        renderType: Text.NativeRendering
+                        x: Math.round((panelArrowSlot.width - implicitWidth) / 2)
+                        // Centre the glyph's ink in the same cap box.
+                        y: panelArrowSlot.capTop - panelArrowSlot.y
+                           + (panelArrow.capHeight - panelArrowInk.tightBoundingRect.height) / 2
+                           - baselineOffset - panelArrowInk.tightBoundingRect.y
+                    }
+
+                    TextMetrics {
+                        id: panelArrowInk
+                        font: panelArrowGlyph.font
+                        text: panelArrowGlyph.text
+                    }
+                }
                 Text {
+                    id: panelTicker
                     text: applet.displayTicker(applet.isMultiMode ? applet.panelTicker : applet.singleTicker)
                     color: applet.panelTextColor
                     font.pixelSize: (applet.isVerticalPanel ? 11 : 10) * compactRoot.textScale
@@ -350,19 +415,6 @@ MouseArea {
                     Layout.fillWidth: applet.isVerticalPanel
                     horizontalAlignment: applet.isVerticalPanel ? Text.AlignHCenter : Text.AlignLeft
                     elide: Text.ElideRight
-                }
-                // In a vertical panel only the ticker and the price fit in the panel
-                // thickness; the colour already shows the direction and the tooltip
-                // carries the session tag.
-                Text {
-                    visible: !applet.isVerticalPanel
-                    // A warning sign instead of the direction arrow: there is no direction
-                    // to report for a ticker that does not exist.
-                    text: compactRoot.invalidSymbol ? "⚠"
-                          : (compactRoot.shownNeutral ? "—" : (compactRoot.shownPositive ? "▲" : "▼"))
-                    color: compactRoot.invalidSymbol ? applet.warningTextColor : compactRoot.shownColor
-                    font.pixelSize: 8 * compactRoot.textScale
-                    renderType: Text.NativeRendering
                 }
                 // Session tag: AH = after-hours, PRE = pre-market, CLOSED = the
                 // exchange is not trading and there is no extended quote to show.

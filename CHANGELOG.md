@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   badge label.
 - The exchange badge tooltip uses the same card surface as the other floating
   cards.
+- The panel indicator puts the direction arrow before the symbol, so the row
+  reads "▲ EL · CLOSED" instead of "EL ▲ · CLOSED".
+- The direction arrows in the watchlist and the single-stock header are drawn
+  with the panel's 8 × 9 triangle at the cap height of the name instead of the
+  font's ▲/▼ glyphs, which sat below the baseline; a flat day shows the same
+  short bar everywhere. The analyst markers use the same 8:9 ratio.
 
 ### Fixed
 
@@ -29,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - FX pairs that Yahoo reports without a currency code (EURRON=X, GBPRON=X, …)
   show the quote currency in front of the price, taken from the pair itself,
   instead of a bare number next to a labelled one (USDRON=X reports "RON").
+- The panel's direction arrow is sized from the ticker's cap height and sits in
+  that cap box, instead of using the font's ▲/▼ glyph, whose ink hangs about 2 px
+  below the baseline on a 44 px panel and made the arrow look low next to the
+  ticker. The session tag keeps its smaller type and position.
 
 ## [1.6] - 2026-11-26
 
