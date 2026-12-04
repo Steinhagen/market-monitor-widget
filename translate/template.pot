@@ -22,7 +22,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: contents/config/config.qml
+#: contents/config/config.qml contents/ui/settings/pages/symbolsLists.qml
 msgid "Symbols & Lists"
 msgstr ""
 
@@ -844,6 +844,10 @@ msgstr ""
 msgid "Exported to %1."
 msgstr ""
 
+#: contents/ui/settings/pages/ModeCard.qml
+msgid "recommended"
+msgstr ""
+
 #: contents/ui/settings/pages/mouseActions.qml
 msgid "Standard"
 msgstr ""
@@ -1071,6 +1075,22 @@ msgid "Close"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
+msgid "Company"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "One symbol, with a large chart. The chart, news and analysts all use it."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "All symbols, with price and change. Clicking a row selects it for the panel."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right. Needs a wider window; the panel follows the selected row."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Enter a search term."
 msgstr ""
 
@@ -1099,35 +1119,59 @@ msgid "Suggestions:"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Lists"
+msgid "Set %1 as the chart symbol."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Display Mode:"
+msgid "Added %1 to the list."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show Multi-Stock List"
+msgid "Choose what the widget shows and how symbols are written."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Two List:"
+msgid "Chart"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "single-stock on left side and multi-stock on right side"
+msgid "One symbol, with a large chart, news and analysts."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Single Ticker:"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml contents/ui/settings/portfolio/LotEditor.qml
-msgid "e.g., AAPL"
+msgid "List"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Ticker List:"
+msgid "All symbols, with price and change."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Both"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right; needs a wider window."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbols in the list"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbol in the chart"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "They are shown in List and Both modes."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "A single symbol; the chart, news and analysts use it."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "e.g. AAPL"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
@@ -1143,59 +1187,7 @@ msgid "Remove them from the list"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sorting:"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sort stocks alphabetically"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Names:"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show company name and ticker together, e.g. Apple Inc. (AAPL)"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap the order: ticker symbol first, e.g. AAPL (Apple Inc.)"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap company name and ticker symbol"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol display:"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Yahoo Finance symbol, e.g. BRD.RO"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol only, e.g. BRD"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, e.g. BRD · BVB"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
-msgstr ""
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Search:"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
@@ -1207,33 +1199,71 @@ msgid "Search"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Type to find symbols and click Search."
+msgid "Use in chart"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for single stock"
-msgid "SS"
+msgid "Add to list"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Single Stock"
+msgid "Sort symbols alphabetically"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Set %1 as Single Stock."
+msgid "The list and its options are shown only in List and Both modes."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for multi stock list"
-msgid "MSL"
+msgid "The width of the list can be changed by dragging the divider between the two columns."
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Multi Stock List"
+msgid "How a row looks"
 msgstr ""
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Added %1 to Multi Stock List."
+msgid "How the header looks"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "example"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Show the company name with the symbol"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Swap the name and symbol order"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "How the symbol is written"
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Full symbol, with the market suffix."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Without the market suffix (.RO)."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange, only when the symbol has a suffix (.RO)."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange for every symbol."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the list, the panel and the header."
+msgstr ""
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the panel and the header."
 msgstr ""
 
 #: contents/ui/settings/portfolio/LotEditor.qml
@@ -1242,6 +1272,10 @@ msgstr ""
 
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Ticker:"
+msgstr ""
+
+#: contents/ui/settings/portfolio/LotEditor.qml
+msgid "e.g., AAPL"
 msgstr ""
 
 #: contents/ui/settings/portfolio/LotEditor.qml

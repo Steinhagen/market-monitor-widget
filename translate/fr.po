@@ -21,7 +21,7 @@ msgstr ""
 msgid "General"
 msgstr "Général"
 
-#: contents/config/config.qml
+#: contents/config/config.qml contents/ui/settings/pages/symbolsLists.qml
 msgid "Symbols & Lists"
 msgstr "Symboles et listes"
 
@@ -843,6 +843,10 @@ msgstr "Les sauvegardes sont de simples fichiers JSON. Les taux de change mis en
 msgid "Exported to %1."
 msgstr "Exporté vers %1."
 
+#: contents/ui/settings/pages/ModeCard.qml
+msgid "recommended"
+msgstr "recommandé"
+
 #: contents/ui/settings/pages/mouseActions.qml
 msgid "Standard"
 msgstr "Standard"
@@ -1070,6 +1074,22 @@ msgid "Close"
 msgstr "Fermer"
 
 #: contents/ui/settings/pages/symbolsLists.qml
+msgid "Company"
+msgstr "Entreprise"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "One symbol, with a large chart. The chart, news and analysts all use it."
+msgstr "Un seul symbole, avec un grand graphique. Le graphique, les actualités et les analystes l'utilisent."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "All symbols, with price and change. Clicking a row selects it for the panel."
+msgstr "Tous les symboles, avec le prix et la variation. Cliquer sur une ligne la sélectionne pour le panneau."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right. Needs a wider window; the panel follows the selected row."
+msgstr "Graphique à gauche, liste à droite. Nécessite une fenêtre plus large ; le panneau suit la ligne sélectionnée."
+
+#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Enter a search term."
 msgstr "Saisissez un terme de recherche."
 
@@ -1098,36 +1118,60 @@ msgid "Suggestions:"
 msgstr "Suggestions :"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Lists"
-msgstr "Listes"
+msgid "Set %1 as the chart symbol."
+msgstr "Définir %1 comme symbole du graphique."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Display Mode:"
-msgstr "Mode d’affichage :"
+msgid "Added %1 to the list."
+msgstr "%1 a été ajouté à la liste."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show Multi-Stock List"
-msgstr "Afficher la liste multi-actions"
+msgid "Choose what the widget shows and how symbols are written."
+msgstr "Choisissez ce que le widget affiche et comment les symboles sont écrits."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Two List:"
-msgstr "Deux listes :"
+msgid "Chart"
+msgstr "Graphique"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "single-stock on left side and multi-stock on right side"
-msgstr "une action à gauche et la liste multi-actions à droite"
+msgid "One symbol, with a large chart, news and analysts."
+msgstr "Un seul symbole, avec un grand graphique, les actualités et les analystes."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Single Ticker:"
-msgstr "Symbole unique :"
+msgid "List"
+msgstr "Liste"
 
-#: contents/ui/settings/pages/symbolsLists.qml contents/ui/settings/portfolio/LotEditor.qml
-msgid "e.g., AAPL"
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "All symbols, with price and change."
+msgstr "Tous les symboles, avec le prix et la variation."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Both"
+msgstr "Les deux"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right; needs a wider window."
+msgstr "Graphique à gauche, liste à droite ; nécessite une fenêtre plus large."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbols in the list"
+msgstr "Symboles dans la liste"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbol in the chart"
+msgstr "Symbole du graphique"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "They are shown in List and Both modes."
+msgstr "Ils apparaissent dans les modes Liste et Les deux."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "A single symbol; the chart, news and analysts use it."
+msgstr "Un seul symbole ; le graphique, les actualités et les analystes l'utilisent."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "e.g. AAPL"
 msgstr "ex. AAPL"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Ticker List:"
-msgstr "Liste de symboles :"
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "Not found on Yahoo Finance: %1"
@@ -1142,60 +1186,8 @@ msgid "Remove them from the list"
 msgstr "Les retirer de la liste"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sorting:"
-msgstr "Tri :"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sort stocks alphabetically"
-msgstr "Trier les actions par ordre alphabétique"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Names:"
-msgstr "Noms :"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show company name and ticker together, e.g. Apple Inc. (AAPL)"
-msgstr "Afficher le nom de l’entreprise et le symbole ensemble, ex. Apple Inc. (AAPL)"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap the order: ticker symbol first, e.g. AAPL (Apple Inc.)"
-msgstr "Inverser l’ordre : le symbole d’abord, ex. AAPL (Apple Inc.)"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap company name and ticker symbol"
-msgstr "Inverser le nom de l’entreprise et le symbole"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol display:"
-msgstr "Affichage du symbole :"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Yahoo Finance symbol, e.g. BRD.RO"
-msgstr "Symbole Yahoo Finance, ex. BRD.RO"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol only, e.g. BRD"
-msgstr "Symbole seul, ex. BRD"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, e.g. BRD · BVB"
-msgstr "Symbole et Bourse, ex. BRD · BVB"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
-msgstr "Symbole et place, tous les marchés, ex. AAPL · NASDAQ"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
-msgstr "Le badge de la Bourse est affiché pour les actions dont le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’option « tous les marchés » l’affiche aussi pour les actions américaines (NASDAQ, NYSE, …). L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."
-
-#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
 msgstr "Trouver des symboles"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Search:"
-msgstr "Rechercher :"
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "e.g. Tesla, AAPL..."
@@ -1206,34 +1198,72 @@ msgid "Search"
 msgstr "Rechercher"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Type to find symbols and click Search."
-msgstr "Saisissez un terme pour trouver des symboles, puis cliquez sur Rechercher."
+msgid "Use in chart"
+msgstr "Utiliser dans le graphique"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for single stock"
-msgid "SS"
-msgstr "SS"
+msgid "Add to list"
+msgstr "Ajouter à la liste"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Single Stock"
-msgstr "Ajouter à l’action unique"
+msgid "Sort symbols alphabetically"
+msgstr "Trier les symboles par ordre alphabétique"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Set %1 as Single Stock."
-msgstr "Définir %1 comme action unique."
+msgid "The list and its options are shown only in List and Both modes."
+msgstr "La liste et ses options n'apparaissent que dans les modes Liste et Les deux."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for multi stock list"
-msgid "MSL"
-msgstr "MSL"
+msgid "The width of the list can be changed by dragging the divider between the two columns."
+msgstr "La largeur de la liste peut être modifiée en faisant glisser le séparateur entre les deux colonnes."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Multi Stock List"
-msgstr "Ajouter à la liste multi-actions"
+msgid "How a row looks"
+msgstr "À quoi ressemble une ligne"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Added %1 to Multi Stock List."
-msgstr "%1 a été ajouté à la liste multi-actions."
+msgid "How the header looks"
+msgstr "À quoi ressemble l'en-tête"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "example"
+msgstr "exemple"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Show the company name with the symbol"
+msgstr "Afficher le nom de l'entreprise avec le symbole"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Swap the name and symbol order"
+msgstr "Inverser l'ordre du nom et du symbole"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "How the symbol is written"
+msgstr "Comment le symbole est écrit"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Full symbol, with the market suffix."
+msgstr "Symbole complet, avec le suffixe du marché."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Without the market suffix (.RO)."
+msgstr "Sans le suffixe du marché (.RO)."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange, only when the symbol has a suffix (.RO)."
+msgstr "Avec la bourse, uniquement si le symbole a un suffixe (.RO)."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange for every symbol."
+msgstr "Avec la bourse pour tous les symboles."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the list, the panel and the header."
+msgstr "Le choix apparaît dans la liste, le panneau et l'en-tête."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the panel and the header."
+msgstr "Le choix apparaît dans le panneau et l'en-tête."
 
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Edit Lot"
@@ -1242,6 +1272,10 @@ msgstr "Modifier le lot"
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Ticker:"
 msgstr "Symbole :"
+
+#: contents/ui/settings/portfolio/LotEditor.qml
+msgid "e.g., AAPL"
+msgstr "ex. AAPL"
 
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Shares:"
@@ -1712,6 +1746,123 @@ msgstr "Séance"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Mis à jour"
+
+#~ msgid "Type to find symbols and click Search."
+#~ msgstr "Saisissez un terme pour trouver des symboles, puis cliquez sur Rechercher."
+
+#~ msgid "Chart · symbol: %1"
+#~ msgstr "Graphique · symbole : %1"
+
+#~ msgid "Both · %1 symbol"
+#~ msgid_plural "Both · %1 symbols"
+#~ msgstr[0] "Les deux · %1 symbole"
+#~ msgstr[1] "Les deux · %1 symboles"
+
+#~ msgid "List · %1 symbol"
+#~ msgid_plural "List · %1 symbols"
+#~ msgstr[0] "Liste · %1 symbole"
+#~ msgstr[1] "Liste · %1 symboles"
+
+#~ msgid "The panel shows the symbol from the chart"
+#~ msgstr "Le panneau affiche le symbole du graphique"
+
+#~ msgid "The panel follows the selected row"
+#~ msgstr "Le panneau suit la ligne sélectionnée"
+
+#~ msgid "Display mode"
+#~ msgstr "Mode d'affichage"
+
+#~ msgid "one at a time"
+#~ msgstr "un seul à la fois"
+
+#~ msgid "Now:"
+#~ msgstr "Actuel :"
+
+#~ msgid "Use this symbol in the chart"
+#~ msgstr "Utiliser ce symbole dans le graphique"
+
+#~ msgid "Add this symbol to the list"
+#~ msgstr "Ajouter ce symbole à la liste"
+
+#~ msgctxt "@action:button abbreviation for single stock"
+#~ msgid "SS"
+#~ msgstr "SS"
+
+#~ msgid "Add to Single Stock"
+#~ msgstr "Ajouter à l’action unique"
+
+#~ msgid "Set %1 as Single Stock."
+#~ msgstr "Définir %1 comme action unique."
+
+#~ msgctxt "@action:button abbreviation for multi stock list"
+#~ msgid "MSL"
+#~ msgstr "MSL"
+
+#~ msgid "Add to Multi Stock List"
+#~ msgstr "Ajouter à la liste multi-actions"
+
+#~ msgid "Added %1 to Multi Stock List."
+#~ msgstr "%1 a été ajouté à la liste multi-actions."
+
+#~ msgid "Lists"
+#~ msgstr "Listes"
+
+#~ msgid "Display Mode:"
+#~ msgstr "Mode d’affichage :"
+
+#~ msgid "Show Multi-Stock List"
+#~ msgstr "Afficher la liste multi-actions"
+
+#~ msgid "Two List:"
+#~ msgstr "Deux listes :"
+
+#~ msgid "single-stock on left side and multi-stock on right side"
+#~ msgstr "une action à gauche et la liste multi-actions à droite"
+
+#~ msgid "Single Ticker:"
+#~ msgstr "Symbole unique :"
+
+#~ msgid "Ticker List:"
+#~ msgstr "Liste de symboles :"
+
+#~ msgid "Sorting:"
+#~ msgstr "Tri :"
+
+#~ msgid "Sort stocks alphabetically"
+#~ msgstr "Trier les actions par ordre alphabétique"
+
+#~ msgid "Names:"
+#~ msgstr "Noms :"
+
+#~ msgid "Show company name and ticker together, e.g. Apple Inc. (AAPL)"
+#~ msgstr "Afficher le nom de l’entreprise et le symbole ensemble, ex. Apple Inc. (AAPL)"
+
+#~ msgid "Swap the order: ticker symbol first, e.g. AAPL (Apple Inc.)"
+#~ msgstr "Inverser l’ordre : le symbole d’abord, ex. AAPL (Apple Inc.)"
+
+#~ msgid "Swap company name and ticker symbol"
+#~ msgstr "Inverser le nom de l’entreprise et le symbole"
+
+#~ msgid "Symbol display:"
+#~ msgstr "Affichage du symbole :"
+
+#~ msgid "Yahoo Finance symbol, e.g. BRD.RO"
+#~ msgstr "Symbole Yahoo Finance, ex. BRD.RO"
+
+#~ msgid "Symbol only, e.g. BRD"
+#~ msgstr "Symbole seul, ex. BRD"
+
+#~ msgid "Symbol and exchange, e.g. BRD · BVB"
+#~ msgstr "Symbole et Bourse, ex. BRD · BVB"
+
+#~ msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
+#~ msgstr "Symbole et place, tous les marchés, ex. AAPL · NASDAQ"
+
+#~ msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+#~ msgstr "Le badge de la Bourse est affiché pour les actions dont le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’option « tous les marchés » l’affiche aussi pour les actions américaines (NASDAQ, NYSE, …). L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."
+
+#~ msgid "Search:"
+#~ msgstr "Rechercher :"
 
 #~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
 #~ msgstr "Le badge de la Bourse n’apparaît que lorsque le symbole Yahoo comporte un suffixe de Bourse, comme .RO ou .DE. L’infobulle affiche le symbole complet, ainsi que le nom complet de la Bourse lorsqu’il diffère du badge."

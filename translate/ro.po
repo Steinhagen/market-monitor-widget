@@ -21,7 +21,7 @@ msgstr ""
 msgid "General"
 msgstr "General"
 
-#: contents/config/config.qml
+#: contents/config/config.qml contents/ui/settings/pages/symbolsLists.qml
 msgid "Symbols & Lists"
 msgstr "Simboluri și liste"
 
@@ -848,6 +848,10 @@ msgstr "Copiile de siguranță sunt fișiere JSON simple. Cursurile de schimb me
 msgid "Exported to %1."
 msgstr "Exportat în %1."
 
+#: contents/ui/settings/pages/ModeCard.qml
+msgid "recommended"
+msgstr "recomandat"
+
 #: contents/ui/settings/pages/mouseActions.qml
 msgid "Standard"
 msgstr "Standard"
@@ -1076,6 +1080,22 @@ msgid "Close"
 msgstr "Închide"
 
 #: contents/ui/settings/pages/symbolsLists.qml
+msgid "Company"
+msgstr "Companie"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "One symbol, with a large chart. The chart, news and analysts all use it."
+msgstr "Un simbol, cu grafic mare. Graficul, știrile și analiștii îl folosesc."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "All symbols, with price and change. Clicking a row selects it for the panel."
+msgstr "Toate simbolurile, cu preț și variație. Clic pe un rând îl selectează pentru panel."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right. Needs a wider window; the panel follows the selected row."
+msgstr "Grafic în stânga, listă în dreapta. Necesită o fereastră mai lată; panelul urmează rândul selectat."
+
+#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Enter a search term."
 msgstr "Introdu un termen de căutare."
 
@@ -1104,36 +1124,60 @@ msgid "Suggestions:"
 msgstr "Sugestii:"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Lists"
-msgstr "Liste"
+msgid "Set %1 as the chart symbol."
+msgstr "Setează %1 ca simbol al graficului."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Display Mode:"
-msgstr "Mod de afișare:"
+msgid "Added %1 to the list."
+msgstr "Am adăugat %1 în listă."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show Multi-Stock List"
-msgstr "Afișează lista cu mai multe acțiuni"
+msgid "Choose what the widget shows and how symbols are written."
+msgstr "Alege ce arată widgetul și cum sunt scrise simbolurile."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Two List:"
-msgstr "Două liste:"
+msgid "Chart"
+msgstr "Grafic"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "single-stock on left side and multi-stock on right side"
-msgstr "o singură acțiune în stânga și lista cu mai multe acțiuni în dreapta"
+msgid "One symbol, with a large chart, news and analysts."
+msgstr "Un simbol, cu grafic mare, știri și analiști."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Single Ticker:"
-msgstr "Simbol bursier:"
-
-#: contents/ui/settings/pages/symbolsLists.qml contents/ui/settings/portfolio/LotEditor.qml
-msgid "e.g., AAPL"
-msgstr "de ex., AAPL"
+msgid "List"
+msgstr "Listă"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Ticker List:"
-msgstr "Listă de simboluri:"
+msgid "All symbols, with price and change."
+msgstr "Toate simbolurile, cu preț și variație."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Both"
+msgstr "Ambele"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Chart on the left, list on the right; needs a wider window."
+msgstr "Grafic în stânga, listă în dreapta; necesită o fereastră mai lată."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbols in the list"
+msgstr "Simboluri în listă"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Symbol in the chart"
+msgstr "Simbolul din grafic"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "They are shown in List and Both modes."
+msgstr "Apar în modurile Listă și Ambele."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "A single symbol; the chart, news and analysts use it."
+msgstr "Un singur simbol; graficul, știrile și analiștii îl folosesc."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "e.g. AAPL"
+msgstr "ex. AAPL"
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "Not found on Yahoo Finance: %1"
@@ -1148,60 +1192,8 @@ msgid "Remove them from the list"
 msgstr "Elimină-le din listă"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sorting:"
-msgstr "Sortare:"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Sort stocks alphabetically"
-msgstr "Sortează acțiunile alfabetic"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Names:"
-msgstr "Nume:"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Show company name and ticker together, e.g. Apple Inc. (AAPL)"
-msgstr "Afișează numele companiei împreună cu simbolul, de ex. Apple Inc. (AAPL)"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap the order: ticker symbol first, e.g. AAPL (Apple Inc.)"
-msgstr "Inversează ordinea: mai întâi simbolul, de ex. AAPL (Apple Inc.)"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Swap company name and ticker symbol"
-msgstr "Inversează numele companiei și simbolul bursier"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol display:"
-msgstr "Afișare simbol:"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Yahoo Finance symbol, e.g. BRD.RO"
-msgstr "Simbol Yahoo Finance, ex. BRD.RO"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol only, e.g. BRD"
-msgstr "Doar simbolul, ex. BRD"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, e.g. BRD · BVB"
-msgstr "Simbol și bursă, ex. BRD · BVB"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
-msgstr "Simbol și bursă, toate piețele, ex. AAPL · NASDAQ"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
-msgstr "Eticheta bursei este afișată pentru acțiunile al căror simbol Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Opțiunea «toate piețele» o afișează și pentru acțiunile americane (NASDAQ, NYSE, …). Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
-
-#: contents/ui/settings/pages/symbolsLists.qml
 msgid "Find symbols"
 msgstr "Caută simboluri"
-
-#: contents/ui/settings/pages/symbolsLists.qml
-msgid "Search:"
-msgstr "Caută:"
 
 #: contents/ui/settings/pages/symbolsLists.qml
 msgid "e.g. Tesla, AAPL..."
@@ -1212,34 +1204,72 @@ msgid "Search"
 msgstr "Caută"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Type to find symbols and click Search."
-msgstr "Scrie pentru a găsi simboluri, apoi apasă Caută."
+msgid "Use in chart"
+msgstr "Folosește în grafic"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for single stock"
-msgid "SS"
-msgstr "SS"
+msgid "Add to list"
+msgstr "Adaugă în listă"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Single Stock"
-msgstr "Adaugă ca acțiune unică"
+msgid "Sort symbols alphabetically"
+msgstr "Sortează simbolurile alfabetic"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Set %1 as Single Stock."
-msgstr "Am setat %1 ca acțiune unică."
+msgid "The list and its options are shown only in List and Both modes."
+msgstr "Lista și opțiunile ei apar doar în modurile Listă și Ambele."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgctxt "@action:button abbreviation for multi stock list"
-msgid "MSL"
-msgstr "MSL"
+msgid "The width of the list can be changed by dragging the divider between the two columns."
+msgstr "Lățimea listei se poate schimba trăgând separatorul dintre cele două coloane."
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Add to Multi Stock List"
-msgstr "Adaugă la lista cu mai multe acțiuni"
+msgid "How a row looks"
+msgstr "Cum arată rândul"
 
 #: contents/ui/settings/pages/symbolsLists.qml
-msgid "Added %1 to Multi Stock List."
-msgstr "Am adăugat %1 la lista cu mai multe acțiuni."
+msgid "How the header looks"
+msgstr "Cum arată antetul"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "example"
+msgstr "exemplu"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Show the company name with the symbol"
+msgstr "Arată numele companiei împreună cu simbolul"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Swap the name and symbol order"
+msgstr "Inversează ordinea numelui și a simbolului"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "How the symbol is written"
+msgstr "Cum se scrie simbolul"
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Full symbol, with the market suffix."
+msgstr "Simbolul complet, cu terminația pieței."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "Without the market suffix (.RO)."
+msgstr "Fără terminația pieței (.RO)."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange, only when the symbol has a suffix (.RO)."
+msgstr "Cu bursa, doar dacă simbolul are sufix (.RO)."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "With the exchange for every symbol."
+msgstr "Cu bursa la toate simbolurile."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the list, the panel and the header."
+msgstr "Alegerea se vede în listă, panel și antet."
+
+#: contents/ui/settings/pages/symbolsLists.qml
+msgid "The choice shows in the panel and the header."
+msgstr "Alegerea se vede în panel și antet."
 
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Edit Lot"
@@ -1248,6 +1278,10 @@ msgstr "Editează lotul"
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Ticker:"
 msgstr "Simbol:"
+
+#: contents/ui/settings/portfolio/LotEditor.qml
+msgid "e.g., AAPL"
+msgstr "de ex., AAPL"
 
 #: contents/ui/settings/portfolio/LotEditor.qml
 msgid "Shares:"
@@ -1725,6 +1759,125 @@ msgstr "Sesiune"
 msgid "Updated"
 msgstr "Actualizat"
 
+#~ msgid "Type to find symbols and click Search."
+#~ msgstr "Scrie pentru a găsi simboluri, apoi apasă Caută."
+
+#~ msgid "Chart · symbol: %1"
+#~ msgstr "Grafic · simbol: %1"
+
+#~ msgid "Both · %1 symbol"
+#~ msgid_plural "Both · %1 symbols"
+#~ msgstr[0] "Ambele · %1 simbol"
+#~ msgstr[1] "Ambele · %1 simboluri"
+#~ msgstr[2] "Ambele · %1 de simboluri"
+
+#~ msgid "List · %1 symbol"
+#~ msgid_plural "List · %1 symbols"
+#~ msgstr[0] "Listă · %1 simbol"
+#~ msgstr[1] "Listă · %1 simboluri"
+#~ msgstr[2] "Listă · %1 de simboluri"
+
+#~ msgid "The panel shows the symbol from the chart"
+#~ msgstr "Panelul arată simbolul din grafic"
+
+#~ msgid "The panel follows the selected row"
+#~ msgstr "Panelul urmează rândul selectat"
+
+#~ msgid "Display mode"
+#~ msgstr "Mod de afișare"
+
+#~ msgid "one at a time"
+#~ msgstr "un singur mod o dată"
+
+#~ msgid "Now:"
+#~ msgstr "Acum:"
+
+#~ msgid "Use this symbol in the chart"
+#~ msgstr "Folosește acest simbol în grafic"
+
+#~ msgid "Add this symbol to the list"
+#~ msgstr "Adaugă acest simbol în listă"
+
+#~ msgctxt "@action:button abbreviation for single stock"
+#~ msgid "SS"
+#~ msgstr "SS"
+
+#~ msgid "Add to Single Stock"
+#~ msgstr "Adaugă ca acțiune unică"
+
+#~ msgid "Set %1 as Single Stock."
+#~ msgstr "Am setat %1 ca acțiune unică."
+
+#~ msgctxt "@action:button abbreviation for multi stock list"
+#~ msgid "MSL"
+#~ msgstr "MSL"
+
+#~ msgid "Add to Multi Stock List"
+#~ msgstr "Adaugă la lista cu mai multe acțiuni"
+
+#~ msgid "Added %1 to Multi Stock List."
+#~ msgstr "Am adăugat %1 la lista cu mai multe acțiuni."
+
+#~ msgid "Lists"
+#~ msgstr "Liste"
+
+#~ msgid "Display Mode:"
+#~ msgstr "Mod de afișare:"
+
+#~ msgid "Show Multi-Stock List"
+#~ msgstr "Afișează lista cu mai multe acțiuni"
+
+#~ msgid "Two List:"
+#~ msgstr "Două liste:"
+
+#~ msgid "single-stock on left side and multi-stock on right side"
+#~ msgstr "o singură acțiune în stânga și lista cu mai multe acțiuni în dreapta"
+
+#~ msgid "Single Ticker:"
+#~ msgstr "Simbol bursier:"
+
+#~ msgid "Ticker List:"
+#~ msgstr "Listă de simboluri:"
+
+#~ msgid "Sorting:"
+#~ msgstr "Sortare:"
+
+#~ msgid "Sort stocks alphabetically"
+#~ msgstr "Sortează acțiunile alfabetic"
+
+#~ msgid "Names:"
+#~ msgstr "Nume:"
+
+#~ msgid "Show company name and ticker together, e.g. Apple Inc. (AAPL)"
+#~ msgstr "Afișează numele companiei împreună cu simbolul, de ex. Apple Inc. (AAPL)"
+
+#~ msgid "Swap the order: ticker symbol first, e.g. AAPL (Apple Inc.)"
+#~ msgstr "Inversează ordinea: mai întâi simbolul, de ex. AAPL (Apple Inc.)"
+
+#~ msgid "Swap company name and ticker symbol"
+#~ msgstr "Inversează numele companiei și simbolul bursier"
+
+#~ msgid "Symbol display:"
+#~ msgstr "Afișare simbol:"
+
+#~ msgid "Yahoo Finance symbol, e.g. BRD.RO"
+#~ msgstr "Simbol Yahoo Finance, ex. BRD.RO"
+
+#~ msgid "Symbol only, e.g. BRD"
+#~ msgstr "Doar simbolul, ex. BRD"
+
+#~ msgid "Symbol and exchange, e.g. BRD · BVB"
+#~ msgstr "Simbol și bursă, ex. BRD · BVB"
+
+#~ msgid "Symbol and exchange, all markets, e.g. AAPL · NASDAQ"
+#~ msgstr "Simbol și bursă, toate piețele, ex. AAPL · NASDAQ"
+
+#~ msgid "The exchange badge is shown for stocks whose Yahoo symbol has an exchange suffix, such as .RO or .DE. The all-markets option also shows it for US stocks (NASDAQ, NYSE, …). The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
+#~ msgstr "Eticheta bursei este afișată pentru acțiunile al căror simbol Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Opțiunea «toate piețele» o afișează și pentru acțiunile americane (NASDAQ, NYSE, …). Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
+
+#~ msgid "Search:"
+#~ msgstr "Caută:"
+
 #~ msgid "The exchange badge is shown only where the Yahoo symbol has an exchange suffix, such as .RO or .DE. The tooltip shows the full symbol, plus the full exchange name when it differs from the badge."
 #~ msgstr "Eticheta bursei apare doar acolo unde simbolul Yahoo are un sufix de bursă, cum ar fi .RO sau .DE. Balonul de ajutor arată simbolul complet, plus numele complet al bursei când acesta diferă de etichetă."
 
@@ -1881,9 +2034,6 @@ msgstr "Actualizat"
 
 #~ msgid "Symbols & lists"
 #~ msgstr "Simboluri și liste"
-
-#~ msgid "Chart"
-#~ msgstr "Grafic"
 
 #~ msgid "Headlines from Yahoo Finance, plus the issuer's announcements from BVB for symbols ending in .RO. Switch with the icons next to the market status. Not available in the list-only view."
 #~ msgstr "Titluri de pe Yahoo Finance, plus comunicatele emitentului de la BVB pentru simbolurile care se termină în .RO. Comută cu pictogramele de lângă starea pieței. Indisponibil în vizualizarea doar cu listă."

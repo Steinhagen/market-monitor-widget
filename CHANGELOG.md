@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The Symbols & Lists page is easier to scan: Chart, List and Both are picked
+  from three cards that show the layout each one produces, and the rest of the
+  page follows the choice — a single ticker for Chart, the symbol list for List
+  and Both, and a row/header preview next to the name and symbol options.
+- The symbol format is chosen from four explained options instead of a combo
+  box: the full Yahoo symbol, the bare symbol without the market suffix (.RO),
+  the exchange badge only for symbols that carry a suffix, and the badge for
+  every symbol including US stocks.
+- Search results are added to the chart or to the list according to the selected
+  mode and open in a dropdown below the search field, so they no longer push the
+  page down. The search sits inside the symbols card, the summary bar was
+  removed, and the mode cards share the same size without an extra container.
+
 ### Fixed
 
 - The portfolio table uses the full width again: an unused three-grid-unit
