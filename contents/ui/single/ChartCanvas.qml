@@ -172,11 +172,13 @@ import "../domain/format.js" as Format
         }
     }
     // Colour of a value against the chart's reference, rounded the way the view prints
-    // it. A move that reads as 0.00 is neutral, not red because the raw close sits a few
-    // ten-thousandths below the previous close (WINE.RO closed at 20.899999 against a
-    // reference of 20.90). The header, the rows and the hover all use the same rule.
-    function refAccent(change) {
-        if (Format.isFlatChange(change, applet.quoteDecimals)) return applet.neutralColor;
+    // it. A move that reads as "0.00 (0.00%)" is neutral, not red because the raw close
+    // sits a few ten-thousandths below the previous close (WINE.RO closed at 20.899999
+    // against a reference of 20.90). A move whose amount prints 0.00 but whose percentage
+    // prints +0.02% keeps its direction colour, like the header and the rows.
+    function refAccent(change, reference) {
+        var pct = reference > 0 ? (change / reference) * 100 : 0;
+        if (Format.isUnchanged(change, pct, applet.quoteDecimals)) return applet.neutralColor;
         return change > 0 ? applet.positiveColor : applet.negativeColor;
     }
     function drawEndDot(ctx, x, y, color) {
@@ -575,10 +577,13 @@ import "../domain/format.js" as Format
         refY = Math.max(0, Math.min(plotH, refY));
         // A series that never leaves the flat band around the reference is an unchanged
         // day: draw it neutral instead of red below / green above, which would paint a
-        // sub-tick wobble as a loss (the header already shows 0.00).
+        // sub-tick wobble as a loss (the header already shows 0.00). The percentage is
+        // part of the test, so a move that prints +0.02% keeps its colour.
         var flatSeries = true;
         for (var fi = 0; fi < allData.length; fi++) {
-            if (!Format.isFlatChange(allData[fi] - ref, applet.quoteDecimals)) {
+            var diff = allData[fi] - ref;
+            var diffPct = ref > 0 ? (diff / ref) * 100 : 0;
+            if (!Format.isUnchanged(diff, diffPct, applet.quoteDecimals)) {
                 flatSeries = false;
                 break;
             }
@@ -742,7 +747,7 @@ import "../domain/format.js" as Format
         // End dot. The colour follows the move against the reference with the same
         // rounding as the printed change, so a flat day gets the neutral dot.
         var lastValue = allData[allData.length - 1];
-        var dotColor = refAccent(lastValue - ref);
+        var dotColor = refAccent(lastValue - ref, ref);
         drawEndDot(ctx, xsAll ? xsAll[xsAll.length - 1] : plotRight, getY(lastValue), dotColor);
 
         // Legend in the empty top-left corner.
@@ -792,7 +797,7 @@ import "../domain/format.js" as Format
             var hoverPct = hoverBase > 0 ? (hoverChange / hoverBase) * 100 : 0;
             // The dot and the change text follow the sign of the change shown in the
             // tooltip, with the same rounding: a value that prints as 0.00 is neutral.
-            var hoverAccent = refAccent(hoverChange);
+            var hoverAccent = refAccent(hoverChange, hoverBase);
             var hoverDetail = applet.formatNumber(hoverChange, true) + " (" + applet.formatPercent(hoverPct) + ")";
             var hoverVolume = "";
             if (volumeHeight > 0) {
@@ -960,9 +965,10 @@ import "../domain/format.js" as Format
         // Last close marker. Coloured by the move against the reference, like the line
         // chart's end dot, so a flat day is neutral even when the last candle is red.
         var last = candles[candles.length - 1];
+        var candleRef = applet.chartReferencePrice > 0
+                        ? applet.chartReferencePrice : candles[0].close;
         drawEndDot(ctx, ((candles.length - 0.5) * plotRight) / candles.length, getY(last.close),
-                   refAccent(last.close - (applet.chartReferencePrice > 0
-                                          ? applet.chartReferencePrice : candles[0].close)));
+                   refAccent(last.close - candleRef, candleRef));
 
         // Hover crosshair: snap to the nearest candle and show its OHLC and, when the
         // volume strip is on, the regular-session volume.

@@ -227,6 +227,7 @@ Item {
 
             var price = closes[last];
             var change = price - base;
+            var pct = base > 0 ? (change / base) * 100 : 0;
             // Extended quotes use the same precision as the regular quote.
             var decimals = Format.decimalsFor(meta, priceDecimals);
             var entry = {
@@ -237,9 +238,9 @@ Item {
                 "price": Format.currencySymbol(Symbols.quoteCurrency(meta, symbol))
                          + Format.number(price, false, decimals, formatPrices),
                 "change": Format.number(change, true, decimals, formatPrices),
-                "pct": Format.percent((change / base) * 100, formatPrices),
+                "pct": Format.percent(pct, formatPrices),
                 "isPos": change >= 0,
-                "isNeutral": Format.isFlatChange(change, decimals)
+                "isNeutral": Format.isUnchanged(change, pct, decimals)
             };
             setExtendedData(symbol, entry);
             setLastExtendedData(symbol, entry);

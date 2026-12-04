@@ -64,6 +64,18 @@ TestCase {
         verify(Format.isFlatChange(20.899999618530273 - 20.9, 2));
     }
 
+    function test_isUnchanged() {
+        // A day is unchanged only when both the amount and the percentage print zero.
+        verify(Format.isUnchanged(0, 0, 2));
+        verify(Format.isUnchanged(0.004, 0.004, 2));   // "0.00 (0.00%)"
+        verify(!Format.isUnchanged(0.004, 0.02, 2));   // "0.00 (+0.02%)", LHA at 8.85
+        verify(!Format.isUnchanged(1, 0, 2));          // "1.00 (0.00%)"
+        // The percentage flips at half of its smallest printed step.
+        verify(Format.isFlatPercent(0.0049));
+        verify(!Format.isFlatPercent(0.005));
+        verify(Format.isFlatPercent(-0.0049));
+    }
+
     function test_currencySymbol() {
         compare(Format.currencySymbol("USD"), "$");
         compare(Format.currencySymbol("GBp"), "GBp ");

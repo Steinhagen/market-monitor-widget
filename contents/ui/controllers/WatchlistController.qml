@@ -262,7 +262,7 @@ Item {
                 "pct": Format.percent(pct, applet.formatPrices),
                 "decimals": decimals,
                 "isPos": change >= 0,
-                "isNeutral": Format.isFlatChange(change, decimals),
+                "isNeutral": Format.isUnchanged(change, pct, decimals),
                 "chartPoints": JSON.stringify(cleanData),
                 "chartTimes": JSON.stringify(cleanChart.times),
                 "chartSessions": chartSessions,

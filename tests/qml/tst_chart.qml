@@ -141,4 +141,31 @@ TestCase {
         verify(!Chart.seedSinglePointSeries(oneDay, meta, "1D"));
         compare(oneDay.values.length, 1);
     }
+
+    function test_cleanChartDataKeepsTheClosingPrint() {
+        // The bar stamped exactly at the regular close is the day's last print; it used
+        // to be dropped, so the chart ended at 17:28's 8.88 instead of LHA's 8.85 close.
+        var day = { regular: { start: 100, end: 200 }, pre: null, post: null };
+        var chart = Chart.cleanChartData([8.90, 8.88, 8.852], [100, 180, 200], 0, "1D", {}, day);
+        compare(chart.values.length, 3);
+        compare(chart.values[2], 8.852);
+        compare(chart.times[2], 200);
+        // An after-hours bar is still kept out of the regular series.
+        var after = Chart.cleanChartData([8.852, 8.86], [200, 260], 0, "1D", {}, day);
+        compare(after.values.length, 1);
+        compare(after.values[0], 8.852);
+    }
+
+    function test_extendedSessionSkipsTheClosingPrint() {
+        // The closing bar sits exactly at the regular close, so it is neither the first
+        // after-hours point nor duplicated in the post series.
+        verify(!Chart.inExtendedSession({ start: 200, end: 300 }, 200, "post"));
+        verify(Chart.inExtendedSession({ start: 200, end: 300 }, 260, "post"));
+        var day = { regular: { start: 100, end: 200 },
+                    pre: null, post: { start: 200, end: 300 } };
+        var series = Chart.extendedSessionSeries([8.852, 8.86], [200, 260], day);
+        compare(series.postTimes.length, 1);
+        compare(series.postTimes[0], 260);
+        compare(series.postValues[0], 8.86);
+    }
 }

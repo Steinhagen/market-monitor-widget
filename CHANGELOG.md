@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The portfolio page's quotes use the same FX currency fallback as the watchlist,
   so a lot on a pair Yahoo leaves without a currency (EURRON=X, EURRSD=X)
   converts with the right quote currency.
+- The chart keeps the print stamped exactly at the session close, so its last
+  point matches the quote again (LHA's chart ended at the 17:28 print of 8.88
+  instead of the 8.85 close) and the closing print no longer counts as the first
+  after-hours point.
+- A move whose amount prints as 0.00 but whose percentage prints as +0.02% (LHA
+  at 8.85) is no longer shown as unchanged: the rows, the header, the panel and
+  the chart use the same rounding for the colour as for the numbers.
 
 ## [1.7] - 2026-12-04
 

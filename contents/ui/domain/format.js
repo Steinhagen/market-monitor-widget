@@ -101,14 +101,27 @@ function percent(value, formatPrices) {
 
 // True when a change rounds to zero at the precision the views use for changes. Such a
 // day is flat, not a tiny gain/loss: the arrow and the change text use the neutral colour
-// instead of green/red. The percent follows the same change, so it is not checked
-// separately.
+// instead of green/red.
 function isFlatChange(change, decimals) {
     var num = Number(change);
     if (!isFinite(num)) return false;
     var dec = changeDecimals(decimals);
     // Half of the smallest amount that would still round to a non-zero change.
     return Math.abs(num) < 0.5 / Math.pow(10, dec);
+}
+
+// True when a percentage rounds to zero at the two decimals the views print.
+function isFlatPercent(pct) {
+    var num = Number(pct);
+    if (!isFinite(num)) return false;
+    return Math.abs(num) < 0.005;
+}
+
+// A day is unchanged only when both the money change and the percentage print as zero.
+// A sub-cent move on a cheap share prints 0.00 for the amount but +0.02% for the
+// percentage (LHA at 8.85), and the views colour the percentage, so it must not be grey.
+function isUnchanged(change, pct, decimals) {
+    return isFlatChange(change, decimals) && isFlatPercent(pct);
 }
 
 // The symbol in front of a value. Yahoo occasionally reports the literal text "null"

@@ -2,7 +2,12 @@
 
 function inExtendedSession(period, time, kind) {
     if (!period) return false;
-    return time >= period.start && (kind === "post" ? time <= period.end : time < period.end);
+    // The bar timestamped exactly at the regular close is the closing print, part of the
+    // regular session; after-hours bars start after it (Yahoo stamps the first post bar
+    // two minutes later). The post window therefore excludes its own start.
+    return kind === "post"
+        ? time > period.start && time <= period.end
+        : time >= period.start && time < period.end;
 }
 
 // Parsing and aggregation for the Yahoo Finance chart response. Kept separate
@@ -119,7 +124,7 @@ function cleanChartData(quotes, timestamps, startTime, range, quote, day) {
     for (var i = 0; i < quotes.length; i++) {
         if (bounded) {
             // Extended-hours points are requested but belong to chartSessions, not here.
-            if (timestamps[i] < day.regular.start || timestamps[i] >= day.regular.end) continue;
+            if (timestamps[i] < day.regular.start || timestamps[i] > day.regular.end) continue;
         } else if (chartRange === "1D" && startTime > 0 && timestamps && timestamps[i] < startTime)
             continue;
         addPoint(i);

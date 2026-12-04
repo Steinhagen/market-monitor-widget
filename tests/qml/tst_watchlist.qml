@@ -176,6 +176,25 @@ TestCase {
         compare(row.isPos, true);
     }
 
+    function test_processRow_smallMoveWithVisiblePercent() {
+        // 0.004 on 20.90 prints "0.00" for the amount but "+0.02%" for the percentage, so
+        // the row keeps the direction colour instead of the neutral one (LHA at 8.85).
+        var o = make();
+        o.controller.ensureRows(["SAP.DE"]);
+        var json = JSON.parse(Fixture.read(Qt.resolvedUrl("../fixtures/yahoo-chart-sap-1d.json")));
+        var meta = json.chart.result[0].meta;
+        meta.regularMarketPrice = 20.90;
+        meta.previousClose = 20.896;
+        meta.chartPreviousClose = 20.896;
+        o.controller.processRow("SAP.DE", json, "1D");
+
+        var row = o.controller.model.get(0);
+        compare(row.change, "0.00");
+        compare(row.pct, "+0.02%");
+        compare(row.isNeutral, false);
+        compare(row.isPos, true);
+    }
+
     function test_ensureRows_rebuildsWhenTickersChange() {
         var o = make();
         o.controller.ensureRows(["SAP.DE", "TLV.RO"]);

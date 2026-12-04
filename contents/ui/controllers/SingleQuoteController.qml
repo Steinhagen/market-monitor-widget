@@ -244,12 +244,12 @@ Item {
             if (range === "1D" && String(meta.instrumentType) === "CURRENCY")
                 rememberDailyClose(symbol, prev);
             var change = current - prev;
+            var panelPct = prev > 0 ? (change / prev) * 100 : 0;
             store.panelPriceDecimals = decimals;
             store.panelCurrentPrice = curSym + Format.number(current, false, decimals, applet.formatPrices);
-            store.panelCurrentPercent = Format.percent(prev > 0 ? (change / prev) * 100 : 0,
-                                                      applet.formatPrices);
+            store.panelCurrentPercent = Format.percent(panelPct, applet.formatPrices);
             store.panelCurrentIsPositive = change >= 0;
-            store.panelCurrentIsNeutral = Format.isFlatChange(change, decimals);
+            store.panelCurrentIsNeutral = Format.isUnchanged(change, panelPct, decimals);
             store.panelCurrentIsCached = false;
             applet.noteQuoteReceived();
         } catch (e) { console.log("Error parsing panel quote: " + e); }
@@ -415,11 +415,11 @@ Item {
                 rememberDailyClose(symbol, store.previousClose);
 
             var change = meta.regularMarketPrice - store.previousClose;
+            var pct = store.previousClose > 0 ? (change / store.previousClose) * 100 : 0;
             store.isPositive = change >= 0;
-            store.isNeutral = Format.isFlatChange(change, decimals);
+            store.isNeutral = Format.isUnchanged(change, pct, decimals);
             store.priceChange = Format.number(change, true, decimals, applet.formatPrices);
-            store.percentChange = Format.percent((change / store.previousClose) * 100,
-                                                applet.formatPrices);
+            store.percentChange = Format.percent(pct, applet.formatPrices);
 
             // In single mode this response can also serve the panel when the chart is
             // showing the configured range. When the chart has its own range, a separate
