@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7] - 2026-12-04
+
 ### Added
 
 - A fourth symbol-display option shows exchange badges for US stocks too
