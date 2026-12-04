@@ -33,6 +33,31 @@ TestCase {
         compare(quote.time, 1000);
     }
 
+    function test_parseFxPairWithoutCurrency() {
+        // Yahoo omits the currency for some crosses (EURRON=X, EURRSD=X); the portfolio
+        // conversion must still know that the quote is in RON.
+        var reply = {
+            chart: { result: [{ meta: {
+                regularMarketPrice: 5.3486,
+                currency: "",
+                symbol: "EURRON=X",
+                instrumentType: "CURRENCY",
+                chartPreviousClose: 5.3432,
+                regularMarketTime: 2000
+            } }] }
+        };
+        var quote = Quotes.parse(reply);
+        compare(quote.currency, "RON");
+        compare(quote.price, 5.3486);
+        // Other instruments keep Yahoo's field, even when it is missing.
+        compare(Quotes.parse({ chart: { result: [{ meta: {
+            regularMarketPrice: 10,
+            currency: "",
+            symbol: "SOMETHING.RO",
+            instrumentType: "EQUITY"
+        } }] } }).currency, "");
+    }
+
     function test_parseInvalid() {
         compare(Quotes.parse({}), null);
         compare(Quotes.parse({ chart: { result: [{ meta: {} }] } }), null);

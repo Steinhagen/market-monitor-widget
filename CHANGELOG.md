@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The portfolio page's quotes use the same FX currency fallback as the watchlist,
+  so a lot on a pair Yahoo leaves without a currency (EURRON=X, EURRSD=X)
+  converts with the right quote currency.
+
 ## [1.7] - 2026-12-04
 
 ### Added

@@ -1,6 +1,7 @@
 .pragma library
 // Ticker extraction and Yahoo chart-meta parsing for the portfolio page's quotes.
 // Kept out of the QML so the shapes can be tested without a network.
+.import "../../domain/symbols.js" as Symbols
 
 // Unique, upper-case tickers for the lots, in first-seen order.
 function tickers(lots) {
@@ -26,7 +27,7 @@ function parse(reply) {
         if (!(price > 0)) return null;
         return {
             price: price,
-            currency: meta.currency || "",
+            currency: Symbols.quoteCurrency(meta, meta.symbol || ""),
             previousClose: Number(meta.chartPreviousClose) || Number(meta.previousClose) || 0,
             time: Number(meta.regularMarketTime) || 0
         };
