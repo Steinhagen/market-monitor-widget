@@ -24,6 +24,18 @@ Item {
     property alias cfg_priceOpacity: priceOpacitySlider.value
     property alias cfg_showListScrollBar: listScrollBarSwitch.checked
 
+    // Panel view controls live on this page too: they describe what the compact
+    // panel shows, next to the colours of the full widget.
+    property alias cfg_alternatePricePercent: alternateSwitch.checked
+    property alias cfg_alternateInterval: alternateSpin.value
+    property alias cfg_hideChangePercentage: hidePercentSwitch.checked
+    property alias cfg_autoCycle: autoCycleSwitch.checked
+    property alias cfg_autoCycleInterval: autoCycleSpin.value
+    property alias cfg_fixedPanelWidth: fixedWidthSwitch.checked
+    property alias cfg_panelWidth: panelWidthSpin.value
+    property alias cfg_panelBoldSymbol: boldSymbolSwitch.checked
+    property alias cfg_panelShowMarketStatus: showStatusSwitch.checked
+
     // Only the Application preset paints its own background, so only then do the
     // opacity and color controls apply. Plasma follows the system colors.
     readonly property bool appBackgroundUsed: cfg_themePreset === 0
@@ -163,6 +175,87 @@ Item {
                     text: bgOpacitySlider.value + "%"
                 }
 
+            }
+
+            Item {
+                Kirigami.FormData.isSection: true
+                Kirigami.FormData.label: i18n("Panel")
+            }
+
+            CheckBox {
+                id: boldSymbolSwitch
+                Kirigami.FormData.label: i18n("Symbol:")
+                text: i18n("Show the symbol in bold")
+            }
+
+            CheckBox {
+                id: showStatusSwitch
+                Kirigami.FormData.label: i18n("Market status:")
+                text: i18n("Show the market status tag")
+            }
+
+            CheckBox {
+                id: alternateSwitch
+                Kirigami.FormData.label: i18n("Price and percentage:")
+                text: i18n("Alternate them in the same spot")
+                enabled: !hidePercentSwitch.checked
+            }
+
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                opacity: 0.7
+                font: Kirigami.Theme.smallFont
+                text: i18n("Does not work in horizontal single-line or vertical mode.")
+            }
+
+            SpinBox {
+                id: alternateSpin
+                Kirigami.FormData.label: i18n("Switch every (seconds):")
+                enabled: alternateSwitch.checked && !hidePercentSwitch.checked
+                from: 3
+                to: 3600
+                stepSize: 1
+            }
+
+            CheckBox {
+                id: hidePercentSwitch
+                Kirigami.FormData.label: i18n("Stock Change Percentage:")
+                text: i18n("Hide stock change percentage")
+            }
+
+            CheckBox {
+                id: autoCycleSwitch
+                Kirigami.FormData.label: i18n("Cycle panel stock:")
+                text: i18n("Automatically cycle through the stocks")
+            }
+
+            SpinBox {
+                id: autoCycleSpin
+                Kirigami.FormData.label: i18n("Cycle every (seconds):")
+                enabled: autoCycleSwitch.checked
+                from: 3
+                to: 3600
+                stepSize: 1
+            }
+
+            CheckBox {
+                id: fixedWidthSwitch
+                Kirigami.FormData.label: i18n("Panel width:")
+                text: i18n("Keep the panel indicator at a fixed width")
+            }
+
+            SpinBox {
+                id: panelWidthSpin
+                Kirigami.FormData.label: i18n("Width (pixels):")
+                enabled: fixedWidthSwitch.checked
+                from: 0
+                to: 1000
+                stepSize: 5
+                // 0 sizes the indicator for the widest value of any configured ticker.
+                textFromValue: (v) => v === 0 ? i18n("Fit the widest value") : String(v)
+                valueFromText: (t) => parseInt(t) || 0
+                editable: true
             }
 
             Item {

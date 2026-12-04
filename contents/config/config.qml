@@ -18,9 +18,9 @@ ConfigModel {
         source: "settings/pages/chartNews.qml"
     }
     ConfigCategory {
-        name: i18n("Panel view")
-        icon: "panel-fit-width"
-        source: "settings/pages/panelView.qml"
+        name: i18n("Appearance & panel")
+        icon: "preferences-desktop-color"
+        source: "settings/pages/appearance.qml"
     }
     ConfigCategory {
         name: i18n("Portfolio Tracking")
@@ -28,17 +28,7 @@ ConfigModel {
         source: "settings/pages/portfolio.qml"
     }
     ConfigCategory {
-        name: i18n("Appearance")
-        icon: "preferences-desktop-color"
-        source: "settings/pages/appearance.qml"
-    }
-    ConfigCategory {
-        name: i18n("Mouse actions")
-        icon: "input-mouse"
-        source: "settings/pages/mouseActions.qml"
-    }
-    ConfigCategory {
-        name: i18n("Import / Export")
+        name: i18n("Backup")
         icon: "document-swap"
         source: "settings/pages/importExport.qml"
     }

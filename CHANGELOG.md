@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mode and open in a dropdown below the search field, so they no longer push the
   page down. The search sits inside the symbols card, the summary bar was
   removed, and the mode cards share the same size without an extra container.
+- The settings dialog has six categories instead of eight: the mouse actions are
+  grouped with the general behaviour, the panel options with the appearance and
+  colours, and the import/export page is now called Backup.
 
 ### Fixed
 

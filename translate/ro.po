@@ -30,24 +30,16 @@ msgid "Chart & News"
 msgstr "Grafic și știri"
 
 #: contents/config/config.qml
-msgid "Panel view"
-msgstr "Vizualizare panou"
+msgid "Appearance & panel"
+msgstr "Aspect și panou"
 
 #: contents/config/config.qml
 msgid "Portfolio Tracking"
 msgstr "Urmărire portofoliu"
 
 #: contents/config/config.qml
-msgid "Appearance"
-msgstr "Aspect"
-
-#: contents/config/config.qml
-msgid "Mouse actions"
-msgstr "Acțiuni mouse"
-
-#: contents/config/config.qml
-msgid "Import / Export"
-msgstr "Import / Export"
+msgid "Backup"
+msgstr "Backup"
 
 #: contents/ui/components/ExchangeNames.qml
 msgctxt "@info:exchange"
@@ -253,7 +245,7 @@ msgstr "Fără cotație înaintea deschiderii"
 msgid "No after-hours quote"
 msgstr "Fără cotație după închidere"
 
-#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/mouseActions.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
+#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
 msgid "Open on Yahoo Finance"
 msgstr "Deschide pe Yahoo Finance"
 
@@ -261,7 +253,7 @@ msgstr "Deschide pe Yahoo Finance"
 msgid "Set as panel stock"
 msgstr "Setează ca simbol în panou"
 
-#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/mouseActions.qml contents/ui/SingleStockView.qml
+#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/SingleStockView.qml
 msgid "Refresh"
 msgstr "Reîmprospătează"
 
@@ -400,7 +392,7 @@ msgstr "Widgetul își desenează propriul fundal și cardurile rotunjite. Alege
 msgid "Theme"
 msgstr "Temă"
 
-#: contents/ui/settings/pages/appearance.qml contents/ui/settings/pages/mouseActions.qml
+#: contents/ui/settings/pages/appearance.qml contents/ui/settings/pages/general.qml
 msgid "Preset:"
 msgstr "Presetare:"
 
@@ -447,6 +439,78 @@ msgstr "Culoare negativă (hex):"
 #: contents/ui/settings/pages/appearance.qml
 msgid "Background Opacity:"
 msgstr "Opacitate fundal:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Panel"
+msgstr "Panou"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Symbol:"
+msgstr "Simbol:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Show the symbol in bold"
+msgstr "Afișează simbolul cu caractere aldine"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Market status:"
+msgstr "Starea pieței:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Show the market status tag"
+msgstr "Afișează eticheta stării pieței"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Price and percentage:"
+msgstr "Preț și procent:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Alternate them in the same spot"
+msgstr "Alternează-le în același loc"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Does not work in horizontal single-line or vertical mode."
+msgstr "Nu funcționează în modul orizontal cu o singură linie sau în modul vertical."
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Switch every (seconds):"
+msgstr "Schimbă la fiecare (secunde):"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Stock Change Percentage:"
+msgstr "Procentul variației:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Hide stock change percentage"
+msgstr "Ascunde procentul variației acțiunii"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Cycle panel stock:"
+msgstr "Rotirea acțiunii în panou:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Automatically cycle through the stocks"
+msgstr "Rotește automat acțiunile"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Cycle every (seconds):"
+msgstr "Rotește la fiecare (secunde):"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Panel width:"
+msgstr "Lățime panou:"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Keep the panel indicator at a fixed width"
+msgstr "Menține indicatorul din panou la o lățime fixă"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Width (pixels):"
+msgstr "Lățime (pixeli):"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Fit the widest value"
+msgstr "Cea mai lată valoare"
 
 #: contents/ui/settings/pages/appearance.qml
 msgid "Ticker Symbol Text"
@@ -716,6 +780,50 @@ msgstr "Când piața este închisă:"
 msgid "Keep showing the last pre-market/after-hours quote"
 msgstr "Continuă să afișezi ultima cotație înaintea deschiderii/după închidere"
 
+#: contents/ui/settings/pages/general.qml
+msgid "Mouse"
+msgstr "Mouse"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Standard"
+msgstr "Standard"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Minimal"
+msgstr "Minimal"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Custom"
+msgstr "Personalizat"
+
+#: contents/ui/settings/pages/general.qml
+msgid "List row, left click:"
+msgstr "Rând din listă, click stânga:"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Select for panel and chart"
+msgstr "Selectează pentru panou și grafic"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Middle click:"
+msgstr "Click mijloc:"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Do nothing"
+msgstr "Nu face nimic"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Double click:"
+msgstr "Dublu click:"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Middle click applies to the panel indicator, watchlist rows and the chart."
+msgstr "Click-ul mijlociu se aplică indicatorului din panou, rândurilor din listă și graficului."
+
+#: contents/ui/settings/pages/general.qml
+msgid "Right click always opens the context menu. Wheel behaviour is unchanged."
+msgstr "Click dreapta deschide întotdeauna meniul contextual. Comportamentul rotiței rămâne neschimbat."
+
 #: contents/ui/settings/pages/importExport.qml
 msgid "The selected file is empty."
 msgstr "Fișierul selectat este gol."
@@ -851,114 +959,6 @@ msgstr "Exportat în %1."
 #: contents/ui/settings/pages/ModeCard.qml
 msgid "recommended"
 msgstr "recomandat"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Standard"
-msgstr "Standard"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Minimal"
-msgstr "Minimal"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Custom"
-msgstr "Personalizat"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "List row, left click:"
-msgstr "Rând din listă, click stânga:"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Select for panel and chart"
-msgstr "Selectează pentru panou și grafic"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Middle click:"
-msgstr "Click mijloc:"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Do nothing"
-msgstr "Nu face nimic"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Double click:"
-msgstr "Dublu click:"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Middle click applies to the panel indicator, watchlist rows and the chart."
-msgstr "Click-ul mijlociu se aplică indicatorului din panou, rândurilor din listă și graficului."
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Right click always opens the context menu. Wheel behaviour is unchanged."
-msgstr "Click dreapta deschide întotdeauna meniul contextual. Comportamentul rotiței rămâne neschimbat."
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Symbol:"
-msgstr "Simbol:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Show the symbol in bold"
-msgstr "Afișează simbolul cu caractere aldine"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Market status:"
-msgstr "Starea pieței:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Show the market status tag"
-msgstr "Afișează eticheta stării pieței"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Price and percentage:"
-msgstr "Preț și procent:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Alternate them in the same spot"
-msgstr "Alternează-le în același loc"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Does not work in horizontal single-line or vertical mode."
-msgstr "Nu funcționează în modul orizontal cu o singură linie sau în modul vertical."
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Switch every (seconds):"
-msgstr "Schimbă la fiecare (secunde):"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Stock Change Percentage:"
-msgstr "Procentul variației:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Hide stock change percentage"
-msgstr "Ascunde procentul variației acțiunii"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Cycle panel stock:"
-msgstr "Rotirea acțiunii în panou:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Automatically cycle through the stocks"
-msgstr "Rotește automat acțiunile"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Cycle every (seconds):"
-msgstr "Rotește la fiecare (secunde):"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Panel width:"
-msgstr "Lățime panou:"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Keep the panel indicator at a fixed width"
-msgstr "Menține indicatorul din panou la o lățime fixă"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Width (pixels):"
-msgstr "Lățime (pixeli):"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Fit the widest value"
-msgstr "Cea mai lată valoare"
 
 #: contents/ui/settings/pages/portfolio.qml
 msgid "Enter a ticker and a number of shares greater than zero."
@@ -1758,6 +1758,18 @@ msgstr "Sesiune"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Actualizat"
+
+#~ msgid "Import / Export"
+#~ msgstr "Import / Export"
+
+#~ msgid "Panel view"
+#~ msgstr "Vizualizare panou"
+
+#~ msgid "Appearance"
+#~ msgstr "Aspect"
+
+#~ msgid "Mouse actions"
+#~ msgstr "Acțiuni mouse"
 
 #~ msgid "Type to find symbols and click Search."
 #~ msgstr "Scrie pentru a găsi simboluri, apoi apasă Caută."

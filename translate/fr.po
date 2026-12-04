@@ -30,24 +30,16 @@ msgid "Chart & News"
 msgstr "Graphique et actualités"
 
 #: contents/config/config.qml
-msgid "Panel view"
-msgstr "Panneau"
+msgid "Appearance & panel"
+msgstr "Apparence et panneau"
 
 #: contents/config/config.qml
 msgid "Portfolio Tracking"
 msgstr "Suivi du portefeuille"
 
 #: contents/config/config.qml
-msgid "Appearance"
-msgstr "Apparence"
-
-#: contents/config/config.qml
-msgid "Mouse actions"
-msgstr "Actions de la souris"
-
-#: contents/config/config.qml
-msgid "Import / Export"
-msgstr "Importer / Exporter"
+msgid "Backup"
+msgstr "Sauvegarde"
 
 #: contents/ui/components/ExchangeNames.qml
 msgctxt "@info:exchange"
@@ -248,7 +240,7 @@ msgstr "Aucun cours de pré-marché"
 msgid "No after-hours quote"
 msgstr "Aucun cours d’après-bourse"
 
-#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/mouseActions.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
+#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
 msgid "Open on Yahoo Finance"
 msgstr "Ouvrir sur Yahoo Finance"
 
@@ -256,7 +248,7 @@ msgstr "Ouvrir sur Yahoo Finance"
 msgid "Set as panel stock"
 msgstr "Définir comme action du panneau"
 
-#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/mouseActions.qml contents/ui/SingleStockView.qml
+#: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/SingleStockView.qml
 msgid "Refresh"
 msgstr "Actualiser"
 
@@ -395,7 +387,7 @@ msgstr "Le widget dessine son propre arrière-plan et ses cartes arrondies. Choi
 msgid "Theme"
 msgstr "Thème"
 
-#: contents/ui/settings/pages/appearance.qml contents/ui/settings/pages/mouseActions.qml
+#: contents/ui/settings/pages/appearance.qml contents/ui/settings/pages/general.qml
 msgid "Preset:"
 msgstr "Préréglage :"
 
@@ -442,6 +434,78 @@ msgstr "Couleur négative (hexadécimal) :"
 #: contents/ui/settings/pages/appearance.qml
 msgid "Background Opacity:"
 msgstr "Opacité de l’arrière-plan :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Panel"
+msgstr "Panneau"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Symbol:"
+msgstr "Symbole :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Show the symbol in bold"
+msgstr "Afficher le symbole en gras"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Market status:"
+msgstr "État du marché :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Show the market status tag"
+msgstr "Afficher l’étiquette d’état du marché"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Price and percentage:"
+msgstr "Cours et pourcentage :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Alternate them in the same spot"
+msgstr "Les alterner au même endroit"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Does not work in horizontal single-line or vertical mode."
+msgstr "Ne fonctionne pas en mode horizontal sur une ligne ni en mode vertical."
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Switch every (seconds):"
+msgstr "Changer toutes les (secondes) :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Stock Change Percentage:"
+msgstr "Pourcentage de variation de l’action :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Hide stock change percentage"
+msgstr "Masquer le pourcentage de variation de l’action"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Cycle panel stock:"
+msgstr "Défilement des actions du panneau :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Automatically cycle through the stocks"
+msgstr "Faire défiler automatiquement les actions"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Cycle every (seconds):"
+msgstr "Défiler toutes les (secondes) :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Panel width:"
+msgstr "Largeur du panneau :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Keep the panel indicator at a fixed width"
+msgstr "Conserver une largeur fixe pour l’indicateur du panneau"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Width (pixels):"
+msgstr "Largeur (pixels) :"
+
+#: contents/ui/settings/pages/appearance.qml
+msgid "Fit the widest value"
+msgstr "Ajuster à la valeur la plus large"
 
 #: contents/ui/settings/pages/appearance.qml
 msgid "Ticker Symbol Text"
@@ -711,6 +775,50 @@ msgstr "À la fermeture :"
 msgid "Keep showing the last pre-market/after-hours quote"
 msgstr "Continuer d’afficher le dernier cours de pré-marché/d’après-bourse"
 
+#: contents/ui/settings/pages/general.qml
+msgid "Mouse"
+msgstr "Souris"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Standard"
+msgstr "Standard"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Minimal"
+msgstr "Minimal"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: contents/ui/settings/pages/general.qml
+msgid "List row, left click:"
+msgstr "Ligne de la liste, clic gauche :"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Select for panel and chart"
+msgstr "Sélectionner pour le panneau et le graphique"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Middle click:"
+msgstr "Clic du milieu :"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Do nothing"
+msgstr "Ne rien faire"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Double click:"
+msgstr "Double-clic :"
+
+#: contents/ui/settings/pages/general.qml
+msgid "Middle click applies to the panel indicator, watchlist rows and the chart."
+msgstr "Le clic du milieu s’applique à l’indicateur du panneau, aux lignes de la liste de suivi et au graphique."
+
+#: contents/ui/settings/pages/general.qml
+msgid "Right click always opens the context menu. Wheel behaviour is unchanged."
+msgstr "Le clic droit ouvre toujours le menu contextuel. Le comportement de la molette reste inchangé."
+
 #: contents/ui/settings/pages/importExport.qml
 msgid "The selected file is empty."
 msgstr "Le fichier sélectionné est vide."
@@ -846,114 +954,6 @@ msgstr "Exporté vers %1."
 #: contents/ui/settings/pages/ModeCard.qml
 msgid "recommended"
 msgstr "recommandé"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Standard"
-msgstr "Standard"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Minimal"
-msgstr "Minimal"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Custom"
-msgstr "Personnalisé"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "List row, left click:"
-msgstr "Ligne de la liste, clic gauche :"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Select for panel and chart"
-msgstr "Sélectionner pour le panneau et le graphique"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Middle click:"
-msgstr "Clic du milieu :"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Do nothing"
-msgstr "Ne rien faire"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Double click:"
-msgstr "Double-clic :"
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Middle click applies to the panel indicator, watchlist rows and the chart."
-msgstr "Le clic du milieu s’applique à l’indicateur du panneau, aux lignes de la liste de suivi et au graphique."
-
-#: contents/ui/settings/pages/mouseActions.qml
-msgid "Right click always opens the context menu. Wheel behaviour is unchanged."
-msgstr "Le clic droit ouvre toujours le menu contextuel. Le comportement de la molette reste inchangé."
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Symbol:"
-msgstr "Symbole :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Show the symbol in bold"
-msgstr "Afficher le symbole en gras"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Market status:"
-msgstr "État du marché :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Show the market status tag"
-msgstr "Afficher l’étiquette d’état du marché"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Price and percentage:"
-msgstr "Cours et pourcentage :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Alternate them in the same spot"
-msgstr "Les alterner au même endroit"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Does not work in horizontal single-line or vertical mode."
-msgstr "Ne fonctionne pas en mode horizontal sur une ligne ni en mode vertical."
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Switch every (seconds):"
-msgstr "Changer toutes les (secondes) :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Stock Change Percentage:"
-msgstr "Pourcentage de variation de l’action :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Hide stock change percentage"
-msgstr "Masquer le pourcentage de variation de l’action"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Cycle panel stock:"
-msgstr "Défilement des actions du panneau :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Automatically cycle through the stocks"
-msgstr "Faire défiler automatiquement les actions"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Cycle every (seconds):"
-msgstr "Défiler toutes les (secondes) :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Panel width:"
-msgstr "Largeur du panneau :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Keep the panel indicator at a fixed width"
-msgstr "Conserver une largeur fixe pour l’indicateur du panneau"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Width (pixels):"
-msgstr "Largeur (pixels) :"
-
-#: contents/ui/settings/pages/panelView.qml
-msgid "Fit the widest value"
-msgstr "Ajuster à la valeur la plus large"
 
 #: contents/ui/settings/pages/portfolio.qml
 msgid "Enter a ticker and a number of shares greater than zero."
@@ -1746,6 +1746,18 @@ msgstr "Séance"
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
 msgstr "Mis à jour"
+
+#~ msgid "Import / Export"
+#~ msgstr "Importer / Exporter"
+
+#~ msgid "Panel view"
+#~ msgstr "Panneau"
+
+#~ msgid "Appearance"
+#~ msgstr "Apparence"
+
+#~ msgid "Mouse actions"
+#~ msgstr "Actions de la souris"
 
 #~ msgid "Type to find symbols and click Search."
 #~ msgstr "Saisissez un terme pour trouver des symboles, puis cliquez sur Rechercher."
