@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import "../../contents/ui/domain/format.js" as Format
 import "../../contents/ui/domain/symbols.js" as Symbols
 
 TestCase {
@@ -43,6 +44,26 @@ TestCase {
         compare(Symbols.nameAndTicker("AAPL", "AAPL", false, "Loading..."), "AAPL");
         compare(Symbols.nameAndTicker("Loading...", "AAPL", false, "Loading..."), "AAPL");
         compare(Symbols.nameAndTicker("", "AAPL", false, "Loading..."), "AAPL");
+    }
+
+    function test_quoteCurrency() {
+        // Yahoo's own field wins, including the minor-unit codes.
+        compare(Symbols.quoteCurrency({ currency: "RON", instrumentType: "CURRENCY" }, "USDRON=X"), "RON");
+        compare(Symbols.quoteCurrency({ currency: "GBp", instrumentType: "EQUITY" }, "VOD.L"), "GBp");
+        // RON crosses come back with an empty currency; the pair's second leg names it.
+        compare(Symbols.quoteCurrency({ currency: "", instrumentType: "CURRENCY" }, "EURRON=X"), "RON");
+        compare(Symbols.quoteCurrency({ currency: "", instrumentType: "CURRENCY", symbol: "GBPRON=X" }, ""), "RON");
+        compare(Symbols.quoteCurrency({ currency: "null", instrumentType: "CURRENCY" }, "eurron=x"), "RON");
+        // A short pair is USD against that currency.
+        compare(Symbols.quoteCurrency({ currency: "", instrumentType: "CURRENCY" }, "JPY=X"), "JPY");
+        // A ticker ending in "=X" is a pair even when the type is missing or unusual.
+        compare(Symbols.quoteCurrency({}, "CHFRON=X"), "RON");
+        // Nothing is invented for shares, funds or a symbol that is not a pair.
+        compare(Symbols.quoteCurrency({ currency: "", instrumentType: "EQUITY" }, "AAPL"), "");
+        compare(Symbols.quoteCurrency({}, ""), "");
+        compare(Symbols.quoteCurrency(null, null), "");
+        // The code pairs with the label the views put in front of the price.
+        compare(Format.currencySymbol(Symbols.quoteCurrency({ currency: "" }, "EURRON=X")), "RON ");
     }
 
     function test_isValidSymbol() {

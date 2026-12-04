@@ -225,7 +225,7 @@ Item {
                 store.singleExchangeFull = Exchanges.fullLabel(symbol, meta.exchangeName, meta.fullExchangeName);
             }
             var current = meta.regularMarketPrice;
-            var curSym = Format.currencySymbol(meta.currency);
+            var curSym = Format.currencySymbol(Symbols.quoteCurrency(meta, symbol));
             var decimals = Format.decimalsFor(meta, applet.priceDecimals);
             var prev;
             if (range === "1D") {
@@ -292,8 +292,10 @@ Item {
             applet.singleCompanyName = Symbols.companyName(meta, fallbackSymbol || applet.singleTicker);
             store.singleExchange = Exchanges.shortLabel(symbol, meta.exchangeName, meta.fullExchangeName);
             store.singleExchangeFull = Exchanges.fullLabel(symbol, meta.exchangeName, meta.fullExchangeName);
-            store.currencySym = Format.currencySymbol(meta.currency);
-            store.quoteCurrency = meta.currency || "";
+            // Some FX pairs omit meta.currency; Symbols fills it in from the pair.
+            var quoteCurrency = Symbols.quoteCurrency(meta, symbol);
+            store.currencySym = Format.currencySymbol(quoteCurrency);
+            store.quoteCurrency = quoteCurrency;
             store.currentRawPrice = meta.regularMarketPrice;
             store.quoteTimestamp = meta.regularMarketTime || 0;
             // Mutual funds publish one price per day, after the close, so there is no

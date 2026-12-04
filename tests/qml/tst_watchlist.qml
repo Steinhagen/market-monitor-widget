@@ -131,6 +131,22 @@ TestCase {
         compare(o.single.calls, 1);
     }
 
+    function test_processRow_fxPairWithoutCurrencyCode() {
+        // Yahoo reports EURRON=X with an empty meta.currency (USDRON=X carries "RON"),
+        // so the row used to show a bare number with no unit; the pair names it.
+        var o = make();
+        o.applet.multiTickers = "EURRON=X";
+        o.controller.ensureRows(["EURRON=X"]);
+        var json = JSON.parse(Fixture.read(Qt.resolvedUrl("../fixtures/yahoo-chart-eurron-1d.json")));
+        o.controller.processRow("EURRON=X", json, "1D");
+
+        var row = o.controller.model.get(0);
+        compare(row.currency, "RON");
+        compare(row.currencySym, "RON ");
+        compare(row.price, "RON 5.3485");
+        compare(row.decimals, 4);
+    }
+
     function test_processRowUpdatesTheSingleViewForItsOwnTicker() {
         var o = make();
         o.controller.ensureRows(["SAP.DE"]);

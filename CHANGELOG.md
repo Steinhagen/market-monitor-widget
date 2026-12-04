@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whether or not a ticker has a portfolio summary. The summary line used to be
   centred together with the core row, and the change badge ended flush at its
   border while the name had font leading, so the gap below looked larger.
+- FX pairs that Yahoo reports without a currency code (EURRON=X, GBPRON=X, …)
+  show the quote currency in front of the price, taken from the pair itself,
+  instead of a bare number next to a labelled one (USDRON=X reports "RON").
 
 ## [1.6] - 2026-11-26
 

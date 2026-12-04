@@ -207,7 +207,9 @@ Item {
             var timestamps = result.timestamp;
 
             var current = meta.regularMarketPrice;
-            var curSym = Format.currencySymbol(meta.currency);
+            // Some FX pairs omit meta.currency; Symbols fills it in from the pair.
+            var quoteCurrency = Symbols.quoteCurrency(meta, symbol);
+            var curSym = Format.currencySymbol(quoteCurrency);
 
             var startTime = (meta.currentTradingPeriod && meta.currentTradingPeriod.regular) ? meta.currentTradingPeriod.regular.start : 0;
             var chartDay = listRange === "1D" ? Chart.chartDayFor(meta, timestamps, quotes) : null;
@@ -273,7 +275,7 @@ Item {
                 "prevClose": prev,
                 "currentRaw": current,
                 "currencySym": curSym,
-                "currency": meta.currency || "",
+                "currency": quoteCurrency,
                 "exchange": exchange,
                 "exchangeFull": exchangeFull,
                 "invalid": false,

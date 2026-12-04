@@ -75,6 +75,19 @@ TestCase {
         compare(o.store.panelCurrentPrice, o.store.currentPrice);
     }
 
+    function test_process_fxPairWithoutCurrencyCode() {
+        // The header used to render a bare "5.3485" for EURRON=X because Yahoo leaves
+        // meta.currency empty; the pair's second leg is the currency of the price.
+        var o = make();
+        var json = JSON.parse(Fixture.read(Qt.resolvedUrl("../fixtures/yahoo-chart-eurron-1d.json")));
+        o.controller.process(json, "EURRON=X", "1D");
+
+        compare(o.store.quoteCurrency, "RON");
+        compare(o.store.currencySym, "RON ");
+        compare(o.store.currentPrice, "RON 5.3485");
+        compare(o.store.priceDecimals, 4);
+    }
+
     function test_processSeedsSingleBarChart() {
         // A symbol that started trading this morning answers the 6 month request with a
         // single daily bar. The controller seeds it from the previous close, so the chart

@@ -36,6 +36,25 @@ function isValidSymbol(ticker) {
     return SYMBOL_PATTERN.test(clean);
 }
 
+// The currency a quote's price is expressed in. Yahoo fills meta.currency for most
+// instruments, but some FX pairs come back with it empty (EURRON=X and GBPRON=X report
+// "", while the other direction of the same pair, USDRON=X, reports "RON"). The pair's
+// own ticker names both legs, and the second one is the currency the price is in:
+// EURRON=X -> RON, and a short pair is the USD one, so JPY=X -> JPY. Only "…=X" currency
+// instruments are guessed at; for shares, funds and crypto the field is passed through
+// as-is, so nothing is invented when the feed leaves it out.
+function quoteCurrency(meta, ticker) {
+    var m = meta || {};
+    var code = m.currency === undefined || m.currency === null ? "" : String(m.currency).trim();
+    if (code !== "" && code !== "null") return code;
+
+    var symbol = Exchanges.upper(m.symbol || ticker);
+    if (Exchanges.upper(m.instrumentType) !== "CURRENCY" && !/=X$/.test(symbol)) return "";
+    var pair = symbol.replace(/=X$/, "");
+    if (!/^[A-Z]{3,6}$/.test(pair)) return "";
+    return pair.length === 6 ? pair.substring(3) : pair;
+}
+
 // Short exchange label for the badge, or "" when badges are off, the symbol has no
 // exchange suffix, or no exchange is known. The all-markets mode (3) also labels
 // plain US tickers with the exchange name from the quote (NASDAQ, NYSE, ...).

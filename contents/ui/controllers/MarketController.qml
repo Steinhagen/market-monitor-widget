@@ -2,6 +2,7 @@ import QtQuick
 import "../domain/chart.js" as Chart
 import "../domain/format.js" as Format
 import "../domain/sessions.js" as Sessions
+import "../domain/symbols.js" as Symbols
 import "../providers/yahoo/chart.js" as YahooChart
 
 // Pre-market and after-hours state for every requested symbol: the latest quote, the
@@ -233,7 +234,7 @@ Item {
                 "label": label,
                 "time": stamps[last],
                 "decimals": decimals,
-                "price": Format.currencySymbol(meta.currency)
+                "price": Format.currencySymbol(Symbols.quoteCurrency(meta, symbol))
                          + Format.number(price, false, decimals, formatPrices),
                 "change": Format.number(change, true, decimals, formatPrices),
                 "pct": Format.percent((change / base) * 100, formatPrices),
