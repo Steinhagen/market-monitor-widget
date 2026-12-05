@@ -51,6 +51,9 @@ Rectangle {
                                                      || (applet.lastUpdated !== ""
                                                          && applet.isMultiMode
                                                          && !applet.hideTimestamps))
+    // One status banner above the list, instead of a message drawn over the rows.
+    readonly property bool showOfflineBanner: applet !== null && applet !== undefined
+                                               && applet.showingCachedData
 
     function recomputeTotals() {
         multiStockRoot.totals = null;
@@ -127,14 +130,85 @@ Rectangle {
         font.pixelSize: 14
         visible: applet.isMultiMode && listModel.count === 0
     }
+    Rectangle {
+        id: offlineBanner
+
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: 12
+        anchors.leftMargin: 12
+        anchors.rightMargin: 12
+        height: visible ? offlineBannerContent.implicitHeight + 20 : 0
+        visible: multiStockRoot.showOfflineBanner
+        radius: 10
+        color: Qt.rgba(applet.warningTextColor.r, applet.warningTextColor.g,
+                       applet.warningTextColor.b, 0.10)
+        border.width: 1
+        border.color: Qt.rgba(applet.warningTextColor.r, applet.warningTextColor.g,
+                              applet.warningTextColor.b, 0.38)
+
+        RowLayout {
+            id: offlineBannerContent
+
+            anchors.fill: parent
+            anchors.margins: 10
+            spacing: 10
+
+            Kirigami.Icon {
+                Layout.alignment: Qt.AlignVCenter
+                Layout.preferredWidth: 24
+                Layout.preferredHeight: 24
+                source: "network-disconnect"
+                color: applet.warningTextColor
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+
+                Text {
+                    Layout.fillWidth: true
+                    text: i18n("Offline")
+                    color: applet.warningTextColor
+                    font.pixelSize: 12
+                    font.bold: true
+                    textFormat: Text.PlainText
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: i18n("Cached data from %1", applet.cachedQuotesLabel)
+                    color: applet.warningTextColor
+                    opacity: 0.78
+                    font.pixelSize: 10
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                }
+            }
+
+            Button {
+                objectName: "offlineRetryButton"
+                Layout.alignment: Qt.AlignVCenter
+                text: i18n("Retry")
+                icon.name: "view-refresh"
+                flat: true
+                onClicked: applet.refreshData()
+            }
+        }
+    }
+
     ListView {
         id: multiView
-        anchors.fill: parent
+        anchors.top: multiStockRoot.showOfflineBanner ? offlineBanner.bottom : parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
         anchors.leftMargin: 16
         // Room for the optional scrollbar: without it the rows keep their old width,
         // with it the price column moves left instead of sitting under the thumb.
         anchors.rightMargin: 16 + (listScrollBar.visible ? 12 : 0)
-        anchors.bottomMargin: multiStockRoot.showUpdateTimestamps ? 16 : 4
+        anchors.bottomMargin: (multiStockRoot.showUpdateTimestamps
+                               && !multiStockRoot.showOfflineBanner) ? 16 : 4
         anchors.topMargin: 0
 
         clip: true
@@ -263,6 +337,6 @@ Rectangle {
         color: applet.showingCachedData ? applet.warningTextColor : applet.secondaryTextColor
         font.pixelSize: 10
         textFormat: Text.PlainText
-        visible: multiStockRoot.showUpdateTimestamps
+        visible: multiStockRoot.showUpdateTimestamps && !multiStockRoot.showOfflineBanner
     }
 }

@@ -232,6 +232,18 @@ msgstr "%1 · aucun taux pour %2"
 msgid "Loading..."
 msgstr "Chargement…"
 
+#: contents/ui/list/MultiStockView.qml
+msgid "Offline"
+msgstr "Hors ligne"
+
+#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr "Données en cache du %1"
+
+#: contents/ui/list/MultiStockView.qml
+msgid "Retry"
+msgstr "Réessayer"
+
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
 msgid "No pre-market quote"
 msgstr "Aucun cours de pré-marché"
@@ -302,10 +314,6 @@ msgstr "Clôture précédente"
 #: contents/ui/main.qml contents/ui/settings/portfolio/DatePicker.qml contents/ui/settings/portfolio/PortfolioTotals.qml
 msgid "Today"
 msgstr "Aujourd’hui"
-
-#: contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
-msgstr "Données en cache du %1"
 
 #: contents/ui/main.qml
 msgid "Updated: %1 • Next: %2"

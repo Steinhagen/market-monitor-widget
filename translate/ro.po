@@ -237,6 +237,18 @@ msgstr "%1 · curs lipsă pentru %2"
 msgid "Loading..."
 msgstr "Se încarcă..."
 
+#: contents/ui/list/MultiStockView.qml
+msgid "Offline"
+msgstr "Offline"
+
+#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr "Date din cache: %1"
+
+#: contents/ui/list/MultiStockView.qml
+msgid "Retry"
+msgstr "Reîncearcă"
+
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
 msgid "No pre-market quote"
 msgstr "Fără cotație înaintea deschiderii"
@@ -307,10 +319,6 @@ msgstr "Închidere anterioară"
 #: contents/ui/main.qml contents/ui/settings/portfolio/DatePicker.qml contents/ui/settings/portfolio/PortfolioTotals.qml
 msgid "Today"
 msgstr "Astăzi"
-
-#: contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
-msgstr "Date din cache: %1"
 
 #: contents/ui/main.qml
 msgid "Updated: %1 • Next: %2"

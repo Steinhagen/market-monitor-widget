@@ -233,6 +233,18 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
+#: contents/ui/list/MultiStockView.qml
+msgid "Offline"
+msgstr ""
+
+#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr ""
+
+#: contents/ui/list/MultiStockView.qml
+msgid "Retry"
+msgstr ""
+
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
 msgid "No pre-market quote"
 msgstr ""
@@ -302,10 +314,6 @@ msgstr ""
 
 #: contents/ui/main.qml contents/ui/settings/portfolio/DatePicker.qml contents/ui/settings/portfolio/PortfolioTotals.qml
 msgid "Today"
-msgstr ""
-
-#: contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
 msgstr ""
 
 #: contents/ui/main.qml
