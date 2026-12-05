@@ -66,6 +66,13 @@ Item {
                 if (error.status === 404 || error.status === 400) {
                     if (symbol === applet.singleTicker) markInvalid(symbol, chartRange);
                 } else {
+                    store.quoteOffline = true;
+                    if (chartRange === applet.chartRange) {
+                        store.panelOffline = true;
+                        store.panelCurrentPrice = "—";
+                        store.panelCurrentPercent = "";
+                        store.panelCurrentIsCached = false;
+                    }
                     applet.scheduleQuoteRetry();
                 }
                 return;
@@ -85,6 +92,7 @@ Item {
     // and chart.
     function markInvalid(symbol, range) {
         store.quoteInvalid = true;
+        store.quoteOffline = false;
         store.chartNoData = false;
         store.chartDailyFallback = false;
         store.chartDataPoints = [];
@@ -204,7 +212,12 @@ Item {
                         store.panelCurrentPrice = "—";
                         store.panelCurrentPercent = "";
                     }
+                    store.panelOffline = false;
                 } else {
+                    store.panelOffline = true;
+                    store.panelCurrentPrice = "—";
+                    store.panelCurrentPercent = "";
+                    store.panelCurrentIsCached = false;
                     applet.scheduleQuoteRetry();
                 }
                 return;
@@ -217,6 +230,7 @@ Item {
     function processPanel(json, symbol, range) {
         try {
             store.panelInvalid = false;
+            store.panelOffline = false;
             var result = json.chart.result[0];
             var meta = result.meta;
             market.setMarketSession(symbol, meta);
@@ -302,6 +316,7 @@ Item {
             // "first regular quote" to wait for while the market is open.
             store.quoteIsDailyOnly = String(meta.instrumentType) === "MUTUALFUND";
             store.quoteInvalid = false;
+            store.quoteOffline = false;
             // Yahoo's priceHint is the precision the quote page uses (2 for shares,
             // 4 for exchange rates). A fixed setting overrides it.
             var decimals = Format.decimalsFor(meta, applet.priceDecimals);
@@ -434,6 +449,8 @@ Item {
             }
 
             var now = new Date();
+            store.panelOffline = false;
+
             applet.lastUpdated = now.toLocaleTimeString(Qt.locale(), "HH:mm");
             var next = new Date(now.getTime() + (applet.refreshIntervalMinutes * 60000));
             applet.nextUpdate = next.toLocaleTimeString(Qt.locale(), "HH:mm");

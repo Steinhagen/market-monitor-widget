@@ -179,14 +179,15 @@ RowLayout {
                                                   : applet.secondaryTextColor
             font.pixelSize: 9
             textFormat: Text.PlainText
-            // Cached values keep their age visible even when the user hid
-            // the normal refresh timestamps. The date makes the line longer
-            // than the usual time, so it must elide inside the card.
+            // The cached timestamp lives in the OfflineBanner above the chart, so
+            // this line only carries the normal refresh timestamps.
             Layout.fillWidth: true
             elide: Text.ElideRight
-            visible: applet.lastUpdated !== ""
-                     && (!applet.isMultiMode || applet.currentShowingCached)
-                     && (!applet.hideTimestamps || applet.currentShowingCached)
+            visible: !applet.currentShowingCached
+                     && !applet.quoteOffline
+                     && applet.lastUpdated !== ""
+                     && !applet.isMultiMode
+                     && !applet.hideTimestamps
         }
     }
 

@@ -157,6 +157,18 @@ msgctxt "@info:exchange"
 msgid "Tel Aviv Stock Exchange"
 msgstr ""
 
+#: contents/ui/components/OfflineBanner.qml contents/ui/SingleStockView.qml
+msgid "Offline"
+msgstr ""
+
+#: contents/ui/components/OfflineBanner.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr ""
+
+#: contents/ui/components/OfflineBanner.qml
+msgid "Retry"
+msgstr ""
+
 #: contents/ui/components/PositionLine.qml contents/ui/settings/pages/portfolio.qml
 msgid "%1 lot"
 msgid_plural "%1 lots"
@@ -213,6 +225,10 @@ msgid_plural "%1 d ago"
 msgstr[0] ""
 msgstr[1] ""
 
+#: contents/ui/FullView.qml
+msgid "No current data"
+msgstr ""
+
 #: contents/ui/list/MultiStockView.qml
 msgid "%1 position"
 msgid_plural "%1 positions"
@@ -231,18 +247,6 @@ msgstr ""
 
 #: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/SingleStockView.qml
 msgid "Loading..."
-msgstr ""
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Offline"
-msgstr ""
-
-#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
-msgstr ""
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Retry"
 msgstr ""
 
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
@@ -1647,6 +1651,10 @@ msgstr ""
 
 #: contents/ui/SingleStockView.qml
 msgid "Daily values, last month"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgid "No current data for %1"
 msgstr ""
 
 #: contents/ui/SingleStockView.qml

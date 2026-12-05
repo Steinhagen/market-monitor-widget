@@ -156,6 +156,18 @@ msgctxt "@info:exchange"
 msgid "Tel Aviv Stock Exchange"
 msgstr "Bursa din Tel Aviv"
 
+#: contents/ui/components/OfflineBanner.qml contents/ui/SingleStockView.qml
+msgid "Offline"
+msgstr "Offline"
+
+#: contents/ui/components/OfflineBanner.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr "Date din cache: %1"
+
+#: contents/ui/components/OfflineBanner.qml
+msgid "Retry"
+msgstr "Reîncearcă"
+
 #: contents/ui/components/PositionLine.qml contents/ui/settings/pages/portfolio.qml
 msgid "%1 lot"
 msgid_plural "%1 lots"
@@ -216,6 +228,10 @@ msgstr[0] "acum %1 zi"
 msgstr[1] "acum %1 zile"
 msgstr[2] "acum %1 de zile"
 
+#: contents/ui/FullView.qml
+msgid "No current data"
+msgstr "Nu există date curente"
+
 #: contents/ui/list/MultiStockView.qml
 msgid "%1 position"
 msgid_plural "%1 positions"
@@ -236,18 +252,6 @@ msgstr "%1 · curs lipsă pentru %2"
 #: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/SingleStockView.qml
 msgid "Loading..."
 msgstr "Se încarcă..."
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Offline"
-msgstr "Offline"
-
-#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
-msgstr "Date din cache: %1"
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Retry"
-msgstr "Reîncearcă"
 
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
 msgid "No pre-market quote"
@@ -1657,6 +1661,10 @@ msgstr "Listat pe %1"
 #: contents/ui/SingleStockView.qml
 msgid "Daily values, last month"
 msgstr "Valori zilnice, ultima lună"
+
+#: contents/ui/SingleStockView.qml
+msgid "No current data for %1"
+msgstr "Nu există date curente pentru %1"
 
 #: contents/ui/SingleStockView.qml
 msgid "Symbol %1 not found"

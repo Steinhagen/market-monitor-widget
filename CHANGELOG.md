@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The chart view uses the same offline banner as the list, and Both mode shows a
+  single full-width banner above the columns instead of duplicating it. When the
+  network is unreachable and no current cache exists, the banner says so and the
+  panel indicator is marked "OFF".
+
 ## [1.8] - 2026-12-05
 
 ### Changed

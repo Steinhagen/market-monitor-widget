@@ -238,6 +238,7 @@ PlasmoidItem {
     // Yahoo has no such symbol (HTTP 404): the view says so instead of showing values
     // left over from the previously selected ticker.
     property alias quoteInvalid: quoteStore.quoteInvalid
+    property alias quoteOffline: quoteStore.quoteOffline
     // Start of the session a 1D chart is showing, and whether it is today's session (the
     // running pre-market or the regular one). When it is not, the chart still shows a
     // previous session and the view labels it so it is not mistaken for today's.
@@ -362,6 +363,7 @@ PlasmoidItem {
     // The panel's ticker does not exist on Yahoo: the indicator says so instead of
     // showing a price and a change that mean nothing.
     property alias panelInvalid: quoteStore.panelInvalid
+    property alias panelOffline: quoteStore.panelOffline
     readonly property string cachedQuotesLabel: root.cachedQuotesTime > 0
         ? new Date(root.cachedQuotesTime * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat)
         : ""
@@ -391,7 +393,7 @@ PlasmoidItem {
         app.config.migratePriceSettings();
         // Before the startup timer sends its first request, so the placeholders are
         // replaced by the previous values while the network comes up.
-        root.readCachedQuotes();
+        root.readCachedQuotes(true);
         root.updateTooltipItem();
     }
 
@@ -630,7 +632,7 @@ PlasmoidItem {
     // these wrappers keep the API the quote controllers and the views already use.
     function scheduleQuoteRetry() { quoteCache.scheduleQuoteRetry(); }
     function noteQuoteReceived() { quoteCache.noteQuoteReceived(); }
-    function readCachedQuotes() { quoteCache.read(); }
+    function readCachedQuotes(force) { quoteCache.read(force === true); }
     function parseCachedQuotes() { return quoteCache.parse(); }
     function applyCachedQuotesToRows() { quoteCache.applyToRows(); }
     function applyCachedSingleFromRow(ticker) { quoteCache.applySingleFromRow(ticker); }
@@ -714,7 +716,14 @@ PlasmoidItem {
                 root.panelCurrentPrice = "---";
                 root.panelCurrentPercent = "+0.00%";
             }
-            root.readCachedQuotes();
+            root.panelCurrentPrice = "---";
+            root.panelCurrentPercent = "";
+            root.panelCurrentIsPositive = true;
+            root.panelCurrentIsNeutral = false;
+            root.panelCurrentIsCached = false;
+            root.panelOffline = false;
+            root.panelInvalid = false;
+            root.readCachedQuotes(true);
             root.refreshData();
         }
         if (root.newsPaneShown) root.requestNews(root.singleTicker, false);
@@ -722,6 +731,13 @@ PlasmoidItem {
     }
     onIsMultiModeChanged: {
         root.clearStockRows();
+        root.panelCurrentPrice = "---";
+        root.panelCurrentPercent = "";
+        root.panelCurrentIsPositive = true;
+        root.panelCurrentIsNeutral = false;
+        root.panelCurrentIsCached = false;
+        root.panelOffline = false;
+        root.panelInvalid = false;
         if (!isMultiMode) {
             root.singleTicker = Qt.binding(function() { return app.config.ticker; });
             quoteCache.stopPendingSave();
@@ -740,7 +756,7 @@ PlasmoidItem {
             root.chartDailyFallback = false;
             root.chartNoData = false;
             root.quoteInvalid = false;
-            root.readCachedQuotes();
+            root.readCachedQuotes(true);
         }
         root.updateTooltipItem();
         refreshData();

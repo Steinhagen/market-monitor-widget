@@ -134,8 +134,8 @@ Item {
 
     // Restores the cached snapshot at startup. The single view gets its values here; the
     // multi rows are filled by the watchlist fetch, which owns the row order.
-    function read() {
-        if (dataReceived) return;
+    function read(force) {
+        if (dataReceived && !force) return;
         var data = parse();
         if (!data) return;
         var saved = Number(config.cachedQuotesTime) || 0;
@@ -145,35 +145,68 @@ Item {
             // The refresh may be skipped at startup (weekend or outside the configured
             // hours); create the rows anyway so the cached values have somewhere to go.
             applet.ensureStockRows(applet.configuredTickers());
-            applyToRows();
+            applyToRows(force);
             return;
         }
         var s = data.single;
-        // Never show another instrument's values after the configured ticker changed,
-        // nor a change/percentage that belongs to a different data range.
-        if (!s || s.ticker !== applet.singleTicker || s.range !== applet.effectiveChartRange
-                || !s.price || s.price === "---") return;
-        // Each half of the snapshot carries its own timestamp, so refreshing the list
-        // never makes an older single-mode value look newer than it is.
-        var singleTime = Number(data.singleTime) || saved;
-        var now = Math.floor(Date.now() / 1000);
-        if (now - singleTime > maxAgeSeconds) return;
+        // The single half of the snapshot is only written in single mode, and only for
+        // the range it was fetched with. Never show another instrument's values after
+        // the configured ticker changed.
+        if (s && s.ticker === applet.singleTicker && s.range === applet.effectiveChartRange
+                && s.price && s.price !== "---") {
+            var singleTime = Number(data.singleTime) || saved;
+            var singleNow = Math.floor(Date.now() / 1000);
+            if (singleNow - singleTime <= maxAgeSeconds) {
+                applySingleCached(s, singleTime, true);
+                return;
+            }
+        }
+        // Both mode writes the list rows but not a single snapshot. Reuse the cached row
+        // for the selected ticker so switching to Chart keeps its price and the offline
+        // banner while the fresh chart is still loading.
+        var rows = data.rows || [];
+        for (var i = 0; i < rows.length; i++) {
+            var c = rows[i];
+            if (!c || c.ticker !== applet.singleTicker || !c.price || c.price === "---")
+                continue;
+            var rowsTime = Number(data.rowsTime) || saved;
+            var rowsNow = Math.floor(Date.now() / 1000);
+            if (rowsTime > 0 && rowsNow - rowsTime > maxAgeSeconds) return;
+            c.range = data.rowsRange || data.range || "";
+            applySingleCached(c, rowsTime > 0 ? rowsTime : saved,
+                              applet.effectiveChartRange === applet.chartRange);
+            return;
+        }
+    }
+
+    // Applies a cached single value, either from the single snapshot or from a list row.
+    // The change and percentage are only used when they belong to the chart's range; the
+    // price, name and exchange are safe in any range.
+    function applySingleCached(s, singleTime, includeChange) {
         cachedQuotesTime = singleTime;
         showingCachedData = true;
         applet.singleCompanyName = s.name || applet.singleTicker;
         applet.singleExchange = s.exchange || Exchanges.shortLabel(applet.singleTicker, "", "");
         applet.singleExchangeFull = s.exchangeFull || applet.singleExchange;
         applet.currentPrice = s.price;
-        applet.priceChange = s.change || "";
-        applet.percentChange = s.pct || "";
-        applet.isPositive = s.isPos !== false;
-        applet.isNeutral = s.isNeutral === true;
         applet.currentRawPrice = Number(s.currentRaw) || 0;
         applet.previousClose = Number(s.prevClose) || 0;
         applet.quoteDecimals = storedDecimals(s.decimals);
         applet.currencySym = s.currencySym || "";
         applet.quoteCurrency = s.currency || "";
-        applet.quoteTimestamp = Number(s.quoteTime) || 0;
+        if (includeChange) {
+            applet.priceChange = s.change || "";
+            applet.percentChange = s.pct || "";
+            applet.isPositive = s.isPos !== false;
+            applet.isNeutral = s.isNeutral === true;
+            applet.quoteTimestamp = Number(s.quoteTime) || 0;
+        } else {
+            applet.priceChange = "";
+            applet.percentChange = "";
+            applet.isPositive = true;
+            applet.isNeutral = false;
+            applet.quoteTimestamp = 0;
+        }
         // The panel follows the configured range, while the header may show the chart's
         // own range. Restore the panel values only when the two ranges agree.
         if (applet.effectiveChartRange === applet.chartRange) {
@@ -185,17 +218,17 @@ Item {
         }
         applet.lastUpdated = new Date(singleTime * 1000).toLocaleTimeString(Qt.locale(), "HH:mm");
         applet.nextUpdate = "";
-        applet.singleDataRange = s.range;
-        applet.singleDataTicker = s.ticker;
+        applet.singleDataRange = s.range || applet.effectiveChartRange;
+        applet.singleDataTicker = applet.singleTicker;
     }
 
     // Fills the list placeholders from the cached snapshot, matching by ticker so the
     // configured order and any newly added symbols are respected. Rows that already have
     // a live value are left alone, which also makes this safe on retries.
-    function applyToRows() {
+    function applyToRows(force) {
         if (!snapshot) snapshot = parse();
         var data = snapshot;
-        if (!data || !data.rows || dataReceived) return;
+        if (!data || !data.rows || (dataReceived && !force)) return;
         // The stored change and percentage belong to the range they were fetched with.
         if ((data.rowsRange || data.range) !== applet.chartRange) return;
         var rowsTime = Number(data.rowsTime) || cachedQuotesTime;

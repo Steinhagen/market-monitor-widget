@@ -43,6 +43,9 @@ QtObject {
     // Yahoo answered 404 for the selected symbol: it does not exist, so there is no
     // price or chart to show and the view says so instead of keeping stale values.
     property bool quoteInvalid: false
+    // A network failure (anything other than a 404) for the selected symbol. The view
+    // says "offline" instead of ending in an endless "Loading..." state.
+    property bool quoteOffline: false
     property double chartSessionStart: 0
     property bool chartSessionCurrent: true
     property bool chartPreSession: false
@@ -61,6 +64,8 @@ QtObject {
     // The panel indicator shows a symbol Yahoo does not know: the price and the change
     // are meaningless, so the indicator says "invalid" instead.
     property bool panelInvalid: false
+    // The panel quote request could not reach the network; the indicator marks it "OFF".
+    property bool panelOffline: false
 
     // The last chart per "symbol|range". The list only carries the chart of its own range,
     // so a chart viewed with another range (the in-chart buttons) was fetched again on

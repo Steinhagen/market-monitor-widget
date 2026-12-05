@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "list"
+import "components"
 
 Item {
     id: fullRoot
@@ -36,10 +37,11 @@ Item {
                                 : singleColumn.minimumContentWidth);
     }
     function modeMinimumHeight() {
-        return applet.isMultiMode && applet.showTwoList
+        var base = applet.isMultiMode && applet.showTwoList
             ? Math.max(singleColumn.minimumContentHeight, listColumn.minimumContentHeight)
             : (applet.isMultiMode ? listColumn.minimumContentHeight
                                 : singleColumn.minimumContentHeight);
+        return base + (sharedOfflineBanner.visible ? sharedOfflineBanner.implicitHeight + 20 : 0);
     }
 
     Layout.minimumWidth: fullRoot.modeMinimumWidth()
@@ -94,11 +96,27 @@ Item {
         function onIsMultiModeChanged() { fullRoot.keepCurrentSize(); }
     }
 
-    RowLayout {
-        id: fullRow
+    ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 0
         spacing: 0
+
+        OfflineBanner {
+            id: sharedOfflineBanner
+            Layout.fillWidth: true
+            Layout.leftMargin: 12
+            Layout.rightMargin: 12
+            Layout.topMargin: 12
+            Layout.bottomMargin: 8
+            visible: fullRoot.twoColumns && (applet.showingCachedData || applet.quoteOffline)
+            detail: applet.showingCachedData ? "" : i18n("No current data")
+            applet: fullRoot.applet
+        }
+
+        RowLayout {
+            id: fullRow
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: 0
 
         SingleStockView {
             id: singleColumn
@@ -169,6 +187,7 @@ Item {
             Layout.minimumHeight: listColumn.minimumContentHeight
             applet: fullRoot.applet
             listModel: stockList
+        }
         }
     }
 }

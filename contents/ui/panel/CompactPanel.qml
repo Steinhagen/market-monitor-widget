@@ -245,7 +245,7 @@ MouseArea {
         var currentTicker = applet.displayTicker(applet.isMultiMode ? applet.panelTicker : applet.singleTicker);
         var showCurrentTag = applet.panelShowMarketStatus
                              && (compactRoot.marketClosed || compactRoot.ext !== undefined
-                                 || applet.panelCurrentIsCached);
+                                 || applet.panelCurrentIsCached || applet.panelOffline);
         var currentTagW = showCurrentTag ? tagW : 0;
         var currentLine1 = widthOf(probeTicker, currentTicker) + 4 + arrowW
                            + (currentTagW > 0 ? 4 + currentTagW : 0);
@@ -421,19 +421,19 @@ MouseArea {
                 Text {
                     visible: applet.panelShowMarketStatus
                              && (compactRoot.ext !== undefined || compactRoot.marketClosed
-                                 || applet.panelCurrentIsCached)
+                                 || applet.panelCurrentIsCached || applet.panelOffline)
                              && !applet.isVerticalPanel
                     // While the values come from the config snapshot, mark them as
                     // stale instead of showing a session tag computed from live data.
-                    text: applet.panelCurrentIsCached
+                    text: (applet.panelCurrentIsCached || applet.panelOffline)
                           ? i18nc("@item:panel stock data state", "OFF")
                           : (compactRoot.marketClosed
                              ? applet.tagClosed
                              : (compactRoot.ext
                                 ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
                                 : ""))
-                    color: applet.panelCurrentIsCached ? applet.warningTextColor : applet.panelTextColor
-                    opacity: applet.panelCurrentIsCached ? 1.0 : 0.45
+                    color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
+                    opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                     font.pixelSize: 8 * compactRoot.textScale
                     renderType: Text.NativeRendering
                 }
@@ -476,15 +476,16 @@ MouseArea {
                     renderType: Text.NativeRendering
                     // Ensure the price text is fully opaque; color is controlled by the line above
                     // Cached startup values are dimmed, so they never read as live.
-                    opacity: compactRoot.priceFlicker * (applet.panelCurrentIsCached ? 0.7 : 1.0)
+                    opacity: compactRoot.priceFlicker * ((applet.panelCurrentIsCached || applet.panelOffline) ? 0.7 : 1.0)
                 }
 
                 Rectangle {
                     radius: 4 * compactRoot.textScale
-                    opacity: applet.panelCurrentIsCached ? 0.7 : 1.0
+                    opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 0.7 : 1.0
                     visible: !applet.isVerticalPanel
                              && !applet.hideChangePercentage
                              && !compactRoot.invalidSymbol
+                             && !applet.panelOffline
                              && (!compactRoot.alternatePrice || applet.panelShowPercent)
                     // Background: translucent tint of the positive/negative color for theme independence
                     color: compactRoot.shownTint
@@ -513,9 +514,10 @@ MouseArea {
                              && compactRoot.alternatePrice
                              && !applet.hideChangePercentage
                              && !compactRoot.invalidSymbol
+                             && !applet.panelOffline
                              && applet.panelShowPercent
                     radius: 3
-                    opacity: applet.panelCurrentIsCached ? 0.7 : 1.0
+                    opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 0.7 : 1.0
                     color: compactRoot.shownTint
                     border.color: compactRoot.shownColor
                     border.width: 1
@@ -548,7 +550,7 @@ MouseArea {
 
                 Rectangle {
                     radius: 3
-                    opacity: applet.panelCurrentIsCached ? 0.7 : 1.0
+                    opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 0.7 : 1.0
                     color: compactRoot.shownTint
                     border.color: compactRoot.shownColor
                     border.width: 1
@@ -571,22 +573,22 @@ MouseArea {
             RowLayout {
                 visible: applet.isVerticalPanel && applet.panelShowMarketStatus
                          && (compactRoot.ext !== undefined || compactRoot.marketClosed
-                             || applet.panelCurrentIsCached)
+                             || applet.panelCurrentIsCached || applet.panelOffline)
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignHCenter
                 Layout.minimumHeight: Math.ceil(10 * compactRoot.textScale)
                 spacing: 0
 
                 Text {
-                    text: applet.panelCurrentIsCached
+                    text: (applet.panelCurrentIsCached || applet.panelOffline)
                           ? i18nc("@item:panel stock data state", "OFF")
                           : (compactRoot.marketClosed
                              ? applet.tagClosed
                              : (compactRoot.ext
                                 ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
                                 : ""))
-                    color: applet.panelCurrentIsCached ? applet.warningTextColor : applet.panelTextColor
-                    opacity: applet.panelCurrentIsCached ? 1.0 : 0.45
+                    color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
+                    opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                     font.pixelSize: 8 * compactRoot.textScale
                     renderType: Text.NativeRendering
                 }
@@ -619,16 +621,16 @@ MouseArea {
             Text {
                 visible: applet.panelShowMarketStatus
                          && (compactRoot.ext !== undefined || compactRoot.marketClosed
-                             || applet.panelCurrentIsCached)
-                text: applet.panelCurrentIsCached
+                             || applet.panelCurrentIsCached || applet.panelOffline)
+                text: (applet.panelCurrentIsCached || applet.panelOffline)
                       ? i18nc("@item:panel stock data state", "OFF")
                       : (compactRoot.marketClosed
                          ? applet.tagClosed
                          : (compactRoot.ext
                             ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
                             : ""))
-                color: applet.panelCurrentIsCached ? applet.warningTextColor : applet.panelTextColor
-                opacity: applet.panelCurrentIsCached ? 1.0 : 0.45
+                color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
+                opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                 font.pixelSize: 8 * compactRoot.oneRowScale
                 renderType: Text.NativeRendering
                 Layout.alignment: Qt.AlignVCenter

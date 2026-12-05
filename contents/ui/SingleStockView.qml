@@ -280,6 +280,8 @@ Rectangle {
     // disappears with the session. A moving minimum made Plasma resize the widget
     // when the row changed or when the widget was opened on an empty virtual desktop.
     readonly property real minimumContentHeight: 360
+                                                 + (singleOfflineBanner.visible
+                                                    ? singleOfflineBanner.implicitHeight + 12 : 0)
 
     // The Application preset paints its own rounded card; with Plasma the system
     // background shows through and this view stays transparent.
@@ -314,6 +316,19 @@ Rectangle {
                 host: singleStockRoot
             }
 
+            OfflineBanner {
+                id: singleOfflineBanner
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                Layout.bottomMargin: 4
+                visible: (singleStockRoot.applet.currentShowingCached
+                          || singleStockRoot.applet.quoteOffline)
+                         && !singleStockRoot.applet.showTwoList
+                detail: singleStockRoot.applet.currentShowingCached
+                        ? "" : i18n("No current data for %1", singleStockRoot.applet.singleTicker)
+                applet: singleStockRoot.applet
+            }
+
 
             // Data-range selector shown in the chart when enabled in the settings. It uses
             // the same range values as the configuration page, but lets the range be changed
@@ -342,8 +357,10 @@ Rectangle {
                     anchors.centerIn: parent
                     text: singleStockRoot.applet.quoteInvalid
                           ? i18n("Symbol %1 not found", singleStockRoot.applet.singleTicker)
-                          : (singleStockRoot.applet.chartNoData
-                             ? i18n("No chart data for this range") : i18n("Loading..."))
+                          : (singleStockRoot.applet.quoteOffline
+                             ? i18n("Offline")
+                             : (singleStockRoot.applet.chartNoData
+                                ? i18n("No chart data for this range") : i18n("Loading..."))) 
                     color: singleStockRoot.applet.secondaryTextColor
                     font.pixelSize: 13
                     horizontalAlignment: Text.AlignHCenter

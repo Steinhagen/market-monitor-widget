@@ -156,6 +156,18 @@ msgctxt "@info:exchange"
 msgid "Tel Aviv Stock Exchange"
 msgstr "Bourse de Tel-Aviv"
 
+#: contents/ui/components/OfflineBanner.qml contents/ui/SingleStockView.qml
+msgid "Offline"
+msgstr "Hors ligne"
+
+#: contents/ui/components/OfflineBanner.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
+msgid "Cached data from %1"
+msgstr "Données en cache du %1"
+
+#: contents/ui/components/OfflineBanner.qml
+msgid "Retry"
+msgstr "Réessayer"
+
 #: contents/ui/components/PositionLine.qml contents/ui/settings/pages/portfolio.qml
 msgid "%1 lot"
 msgid_plural "%1 lots"
@@ -212,6 +224,10 @@ msgid_plural "%1 d ago"
 msgstr[0] "il y a %1 j"
 msgstr[1] "il y a %1 j"
 
+#: contents/ui/FullView.qml
+msgid "No current data"
+msgstr "Aucune donnée actuelle"
+
 #: contents/ui/list/MultiStockView.qml
 msgid "%1 position"
 msgid_plural "%1 positions"
@@ -231,18 +247,6 @@ msgstr "%1 · aucun taux pour %2"
 #: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/SingleStockView.qml
 msgid "Loading..."
 msgstr "Chargement…"
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Offline"
-msgstr "Hors ligne"
-
-#: contents/ui/list/MultiStockView.qml contents/ui/main.qml contents/ui/tooltip/TooltipContent.qml
-msgid "Cached data from %1"
-msgstr "Données en cache du %1"
-
-#: contents/ui/list/MultiStockView.qml
-msgid "Retry"
-msgstr "Réessayer"
 
 #: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
 msgid "No pre-market quote"
@@ -1647,6 +1651,10 @@ msgstr "Coté depuis le %1"
 #: contents/ui/SingleStockView.qml
 msgid "Daily values, last month"
 msgstr "Valeurs quotidiennes, mois dernier"
+
+#: contents/ui/SingleStockView.qml
+msgid "No current data for %1"
+msgstr "Aucune donnée actuelle pour %1"
 
 #: contents/ui/SingleStockView.qml
 msgid "Symbol %1 not found"
