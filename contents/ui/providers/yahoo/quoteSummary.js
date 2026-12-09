@@ -60,6 +60,43 @@ function finishCrumb(error) {
     if (error !== "") console.log("Analyst price targets: " + error);
 }
 
+// A quote snapshot is crumb-protected too. Unlike the analyst module, this call only
+// needs the price module: it carries pre/post/overnightMarket* fields.
+function fetchPrice(symbol, done) {
+    ensureCrumb(function(token) {
+        fetchPriceSummary(symbol, token, false, done);
+    }, function(error) {
+        done(null, error);
+    });
+}
+
+function priceSummaryUrl(symbol, token) {
+    return "https://query1.finance.yahoo.com/v10/finance/quoteSummary/"
+         + encodeURIComponent(symbol)
+         + "?modules=price&crumb=" + encodeURIComponent(token);
+}
+
+function fetchPriceSummary(symbol, token, retried, done) {
+    Http.getJson(priceSummaryUrl(symbol, token), { timeout: 20000 }, function(reply, error) {
+        if (error && error.status === 401 && !retried) {
+            crumb = "";
+            ensureCrumb(function(nextToken) {
+                fetchPriceSummary(symbol, nextToken, true, done);
+            }, function(crumbError) {
+                done(null, crumbError);
+            });
+            return;
+        }
+        if (error) {
+            done(null, error.message);
+            return;
+        }
+        var result = reply && reply.quoteSummary && reply.quoteSummary.result;
+        var price = result && result[0] && result[0].price;
+        done(price || null, price ? "" : "no price module in the reply");
+    });
+}
+
 function summaryUrl(symbol, token) {
     return "https://query1.finance.yahoo.com/v10/finance/quoteSummary/"
          + encodeURIComponent(symbol)

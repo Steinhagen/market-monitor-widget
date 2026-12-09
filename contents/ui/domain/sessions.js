@@ -11,7 +11,35 @@ function status(session, nowSec) {
     if (session.regular && nowSec >= session.regular.start && nowSec < session.regular.end) return "open";
     if (session.pre && nowSec >= session.pre.start && nowSec < session.pre.end) return "pre";
     if (session.post && nowSec >= session.post.start && nowSec < session.post.end) return "post";
+    if (session.overnight && nowSec >= session.overnight.start && nowSec < session.overnight.end) return "overnight";
     return "closed";
+}
+
+// Blue Ocean ATS overnight trading is a US-market facility. Yahoo only publishes
+// overnightMarket* fields for instruments there; do not invent the session elsewhere.
+function supportsOvernight(meta) {
+    if (!meta) return false;
+    if (String(meta.exchangeTimezoneName || "") !== "America/New_York") return false;
+    var type = String(meta.instrumentType || "").toUpperCase();
+    return type === "" || type === "EQUITY" || type === "ETF";
+}
+
+// The 20:00-04:00 ET window, Sunday night through Thursday night, converted to epoch
+// seconds. It spans midnight, so after 00:00 the start is the previous day's 20:00.
+function overnightPeriod(meta, nowSec) {
+    if (!supportsOvernight(meta)) return null;
+    var offset = Number(meta.gmtoffset) || 0;
+    var local = Number(nowSec) + offset;
+    var dayStart = Math.floor(local / 86400) * 86400;
+    var hour = (local - dayStart) / 3600;
+    var start;
+    if (hour >= 20) start = dayStart + 20 * 3600;
+    else if (hour < 4) start = dayStart - 4 * 3600;
+    else return null;
+    // 1970-01-01 was a Thursday; start's local day must not be Friday or Saturday.
+    var weekday = ((Math.floor(start / 86400) + 4) % 7 + 7) % 7;
+    if (weekday === 5 || weekday === 6) return null;
+    return { start: start - offset, end: start + 8 * 3600 - offset };
 }
 
 // True when the instrument's market is closed: outside every session, or in a pre/post
@@ -62,6 +90,10 @@ function nextExtendedBoundary(session, statusValue, nowSec) {
     if (statusValue === "post") {
         var end = session.post ? Number(session.post.end) || 0 : 0;
         return end > nowSec ? { kind: "afterHoursEnd", at: end } : null;
+    }
+    if (statusValue === "overnight") {
+        var overnightEnd = session.overnight ? Number(session.overnight.end) || 0 : 0;
+        return overnightEnd > nowSec ? { kind: "overnightEnd", at: overnightEnd } : null;
     }
     if (statusValue !== "closed") return null;
     var start = nextStart(session.pre, Number(session.offset) || 0, nowSec);

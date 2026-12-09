@@ -135,6 +135,12 @@ MouseArea {
     // says which session it is. Without an extended quote, the tag says CLOSED
     // while the market is closed.
     readonly property var ext: applet.extendedQuote(applet.panelSymbol)
+    readonly property string sessionTag: {
+        if (!compactRoot.ext) return "";
+        if (compactRoot.ext.kind === "pre") return applet.tagPreMarket;
+        if (compactRoot.ext.kind === "overnight") return applet.tagOvernight;
+        return applet.tagAfterHours;
+    }
     readonly property bool marketClosed: applet.showExtendedHours
                                          && applet.isMarketClosedFor(applet.panelSymbol)
     readonly property string shownPrice: ext ? ext.price : applet.panelCurrentPrice
@@ -223,6 +229,7 @@ MouseArea {
         var tagW = applet.panelShowMarketStatus
                    ? Math.max(widthOf(probeTag, applet.tagAfterHours),
                               widthOf(probeTag, applet.tagPreMarket),
+                              widthOf(probeTag, applet.tagOvernight),
                               widthOf(probeTag, applet.tagClosed))
                    : 0;
         var line1 = widest(tickers, probeTicker) + 4 + arrowW
@@ -427,11 +434,7 @@ MouseArea {
                     // stale instead of showing a session tag computed from live data.
                     text: (applet.panelCurrentIsCached || applet.panelOffline)
                           ? i18nc("@item:panel stock data state", "OFF")
-                          : (compactRoot.marketClosed
-                             ? applet.tagClosed
-                             : (compactRoot.ext
-                                ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
-                                : ""))
+                          : (compactRoot.marketClosed ? applet.tagClosed : compactRoot.sessionTag)
                     color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
                     opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                     font.pixelSize: 8 * compactRoot.textScale
@@ -582,11 +585,7 @@ MouseArea {
                 Text {
                     text: (applet.panelCurrentIsCached || applet.panelOffline)
                           ? i18nc("@item:panel stock data state", "OFF")
-                          : (compactRoot.marketClosed
-                             ? applet.tagClosed
-                             : (compactRoot.ext
-                                ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
-                                : ""))
+                          : (compactRoot.marketClosed ? applet.tagClosed : compactRoot.sessionTag)
                     color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
                     opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                     font.pixelSize: 8 * compactRoot.textScale
@@ -623,12 +622,8 @@ MouseArea {
                          && (compactRoot.ext !== undefined || compactRoot.marketClosed
                              || applet.panelCurrentIsCached || applet.panelOffline)
                 text: (applet.panelCurrentIsCached || applet.panelOffline)
-                      ? i18nc("@item:panel stock data state", "OFF")
-                      : (compactRoot.marketClosed
-                         ? applet.tagClosed
-                         : (compactRoot.ext
-                            ? (compactRoot.ext.kind === "pre" ? applet.tagPreMarket : applet.tagAfterHours)
-                            : ""))
+                          ? i18nc("@item:panel stock data state", "OFF")
+                          : (compactRoot.marketClosed ? applet.tagClosed : compactRoot.sessionTag)
                 color: (applet.panelCurrentIsCached || applet.panelOffline) ? applet.warningTextColor : applet.panelTextColor
                 opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 1.0 : 0.45
                 font.pixelSize: 8 * compactRoot.oneRowScale

@@ -198,6 +198,10 @@ msgstr "Pré-marché"
 msgid "After-Hours"
 msgstr "Après-bourse"
 
+#: contents/ui/controllers/MarketController.qml
+msgid "Overnight"
+msgstr "Overnight"
+
 #: contents/ui/controllers/NewsController.qml
 msgctxt "@item:news age"
 msgid "just now"
@@ -284,6 +288,11 @@ msgstr "Pré"
 
 #: contents/ui/list/WatchRow.qml
 msgctxt "@item:short stock market session"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/list/WatchRow.qml
+msgctxt "@item:short stock market session"
 msgid "After"
 msgstr "Après"
 
@@ -304,6 +313,11 @@ msgstr "AVANT"
 msgctxt "@item:panel stock market session tag"
 msgid "AH"
 msgstr "APRÈS"
+
+#: contents/ui/main.qml
+msgctxt "@item:panel stock market session tag"
+msgid "ON"
+msgstr "ON"
 
 #: contents/ui/main.qml
 msgctxt "@item:panel stock market session tag"
@@ -1559,6 +1573,11 @@ msgid "Open"
 msgstr "Ouvert"
 
 #: contents/ui/SingleStockView.qml
+msgctxt "@item:market session status"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
 msgid "Market closes today at %1"
 msgstr "Le marché ferme aujourd’hui à %1"
@@ -1605,6 +1624,21 @@ msgstr "L’après-bourse se termine %1 à %2"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
+msgid "Overnight ends today at %1"
+msgstr "La séance overnight se termine aujourd’hui à %1"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends tomorrow at %1"
+msgstr "La séance overnight se termine demain à %1"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends on %1 at %2"
+msgstr "La séance overnight se termine le %1 à %2"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
 msgid "Pre-market opens today at %1"
 msgstr "Le pré-marché ouvre aujourd’hui à %1"
 
@@ -1625,8 +1659,17 @@ msgstr "Pré-marché"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:compact quote"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:compact quote"
 msgid "After-hours"
 msgstr "Après-bourse"
+
+#: contents/ui/SingleStockView.qml
+msgid "No overnight quote"
+msgstr "Pas de cotation overnight"
 
 #: contents/ui/SingleStockView.qml
 msgid "Updated %1 · Next %2"

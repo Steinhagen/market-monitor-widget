@@ -4,6 +4,10 @@ import QtTest
 TestCase {
     name: "MarketController"
 
+    // The controller uses the applet's translation function in production; the test
+    // harness has no Plasma i18n context, so use the source strings.
+    function i18n(text) { return text; }
+
     function make(extended, keep) {
         var component = Qt.createComponent(Qt.resolvedUrl("../../contents/ui/controllers/MarketController.qml"));
         compare(component.status, Component.Ready, component.errorString());
@@ -120,6 +124,38 @@ TestCase {
         compare(boundary.at, preStart);
 
         compare(market.extendedBoundaryFor("missing"), null);
+    }
+
+    function test_overnightQuote() {
+        var market = make();
+        var now = Math.floor(Date.now() / 1000);
+        market.setMarketSession("X", {
+            currentTradingPeriod: { regular: { start: now - 7200, end: now - 3600 } },
+            hasPrePostMarketData: true,
+            gmtoffset: -18000,
+            exchangeTimezoneName: "America/New_York",
+            instrumentType: "EQUITY",
+            currency: "USD",
+            priceHint: 2
+        });
+        // Force the current overnight window for the test, independent of the wall clock.
+        var sessions = Object.assign({}, market.marketSessions);
+        sessions.X.overnight = { start: now - 3600, end: now + 3600 };
+        market.marketSessions = sessions;
+        market.processOvernightPrice("X", {
+            overnightMarketPrice: { raw: 55.88 },
+            overnightMarketTime: now - 60,
+            overnightMarketChange: { raw: 0.13 },
+            overnightMarketChangePercent: { raw: 0.0023 },
+            regularMarketPrice: { raw: 55.75 }
+        });
+        compare(market.statusFor("X"), "overnight");
+        compare(market.extendedQuoteFor("X").kind, "overnight");
+        compare(market.extendedQuoteFor("X").price, "$55.88");
+        compare(market.extendedBoundaryFor("X").kind, "overnightEnd");
+
+        market.clearExtended();
+        compare(market.extendedQuoteFor("X"), undefined);
     }
 
     function test_clears() {

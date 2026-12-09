@@ -195,6 +195,7 @@ PlasmoidItem {
     // widest tag is measured from the same strings that are displayed.
     readonly property string tagPreMarket: i18nc("@item:panel stock market session tag", "PRE")
     readonly property string tagAfterHours: i18nc("@item:panel stock market session tag", "AH")
+    readonly property string tagOvernight: i18nc("@item:panel stock market session tag", "ON")
     readonly property string tagClosed: i18nc("@item:panel stock market session tag", "CLOSED")
     // Internal Properties for Single View
     property string singleCompanyName: root.loadingText

@@ -4,6 +4,7 @@ import "../domain/format.js" as Format
 import "../domain/sessions.js" as Sessions
 import "../domain/symbols.js" as Symbols
 import "../providers/yahoo/chart.js" as YahooChart
+import "../providers/yahoo/quoteSummary.js" as QuoteSummary
 
 // Pre-market and after-hours state for every requested symbol: the latest quote, the
 // trading periods from the quote metadata, and the clock that keeps the open/closed
@@ -22,6 +23,9 @@ Item {
     property var extendedData: ({})
     // Last extended quote seen, kept so it can still be shown after the session ends.
     property var lastExtendedData: ({})
+    // Yahoo's quote snapshot has a separate overnightMarket* quote (Blue Ocean ATS).
+    property var overnightData: ({})
+    property var lastOvernightData: ({})
     // Trading sessions from the latest quote metadata, per symbol.
     property var marketSessions: ({})
     // Bumped once a minute so callers re-evaluate when a session boundary passes.
@@ -41,6 +45,20 @@ Item {
         lastExtendedData = copy;
     }
 
+    function setOvernightData(symbol, entry) {
+        var copy = Object.assign({}, overnightData);
+        if (entry) copy[symbol] = entry;
+        else delete copy[symbol];
+        overnightData = copy;
+    }
+
+    function setLastOvernightData(symbol, entry) {
+        var copy = Object.assign({}, lastOvernightData);
+        if (entry) copy[symbol] = entry;
+        else delete copy[symbol];
+        lastOvernightData = copy;
+    }
+
     function setMarketSession(symbol, meta) {
         var periods = meta.currentTradingPeriod || ({});
         var previous = marketSessions[symbol] || ({});
@@ -49,8 +67,12 @@ Item {
             "pre": periods.pre || null,
             "regular": periods.regular || null,
             "post": periods.post || null,
+            "overnight": Sessions.overnightPeriod(meta, Math.floor(Date.now() / 1000)),
             "hasPrePost": meta.hasPrePostMarketData !== 0 && meta.hasPrePostMarketData !== false,
             "crypto": meta.instrumentType === "CRYPTOCURRENCY",
+            "priceHint": Number(meta.priceHint) || 0,
+            "instrumentType": String(meta.instrumentType || ""),
+            "currency": Symbols.quoteCurrency(meta, symbol),
             // The exchange's UTC offset, used to project the next open onto the
             // exchange's own weekday when the metadata still describes today's session.
             "offset": Number(meta.gmtoffset) || 0,
@@ -70,10 +92,13 @@ Item {
     function clearExtended() {
         extendedData = ({});
         lastExtendedData = ({});
+        overnightData = ({});
+        lastOvernightData = ({});
     }
 
     function clearLastExtended() {
         lastExtendedData = ({});
+        lastOvernightData = ({});
     }
 
     // "open", "pre", "post" or "closed" for the exchange the symbol trades on.
@@ -148,8 +173,21 @@ Item {
         if (status === "closed") {
             if (!keepExtendedAfterClose) return undefined;
             // The last extended quote of the most recent session, kept so it can still
-            // be shown once the market closes.
-            return lastExtendedData[symbol];
+            // be shown once the market closes. Overnight prints are newer than the
+            // after-hours one, so pick the latest rather than a fixed priority.
+            var chartLast = lastExtendedData[symbol];
+            var overnightLast = lastOvernightData[symbol];
+            if (chartLast && overnightLast)
+                return Number(overnightLast.time || 0) > Number(chartLast.time || 0)
+                       ? overnightLast : chartLast;
+            return chartLast || overnightLast;
+        }
+        if (status === "overnight") {
+            var overnight = overnightData[symbol] || lastOvernightData[symbol];
+            if (!overnight || !session || !session.overnight || !overnight.time) return undefined;
+            if (!Chart.inExtendedSession(session.overnight, overnight.time, "overnight"))
+                return undefined;
+            return overnight;
         }
         var entry = extendedData[symbol];
         if (!entry || !session || !entry.time) return undefined;
@@ -171,6 +209,12 @@ Item {
             setMarketSession(symbol, meta);
             var status = statusFor(symbol);
             if (status === "open") { setExtendedData(symbol, null); return; }
+            if (status === "overnight") {
+                // The chart reply has no overnight window; the quote snapshot does.
+                setExtendedData(symbol, null);
+                fetchOvernight(symbol);
+                return;
+            }
             if (status === "closed" && !keepExtendedAfterClose) {
                 setExtendedData(symbol, null);
                 return;
@@ -250,6 +294,64 @@ Item {
     function fetchExtendedHours(symbol) {
         YahooChart.getExtended(symbol, function(response, error) {
             if (!error) processExtendedData(symbol, response);
+        });
+    }
+
+    function rawNumber(value) {
+        if (value === null || value === undefined) return NaN;
+        if (typeof value === "object") return Number(value.raw);
+        return Number(value);
+    }
+
+    // The overnight quote comes from Yahoo's quote snapshot, not from the chart reply.
+    // Its timestamp is the only reliable guard against showing yesterday's print.
+    function processOvernightPrice(symbol, priceData) {
+        var session = marketSessions[symbol];
+        if (!session || !session.overnight) return;
+        var price = rawNumber(priceData && priceData.overnightMarketPrice);
+        var time = rawNumber(priceData && priceData.overnightMarketTime);
+        if (!(price > 0) || !(time > 0)) {
+            setOvernightData(symbol, null);
+            return;
+        }
+        if (!Chart.inExtendedSession(session.overnight, time, "overnight")) {
+            setOvernightData(symbol, null);
+            return;
+        }
+        var base = rawNumber(priceData && priceData.regularMarketPrice);
+        var change = rawNumber(priceData && priceData.overnightMarketChange);
+        var pct = rawNumber(priceData && priceData.overnightMarketChangePercent);
+        if (!isFinite(change) && isFinite(base)) change = price - base;
+        if (!isFinite(pct) && isFinite(base) && base > 0) pct = (price - base) / base * 100;
+        if (!isFinite(change)) change = 0;
+        if (!isFinite(pct)) pct = 0;
+        var decimals = Format.decimalsFor({
+            "priceHint": session.priceHint,
+            "regularMarketPrice": base,
+            "instrumentType": session.instrumentType
+        }, priceDecimals);
+        var entry = {
+            "kind": "overnight",
+            "label": i18n("Overnight"),
+            "time": time,
+            "decimals": decimals,
+            "price": Format.currencySymbol(session.currency)
+                     + Format.number(price, false, decimals, formatPrices),
+            "change": Format.number(change, true, decimals, formatPrices),
+            "pct": Format.percent(pct, formatPrices),
+            "isPos": change >= 0,
+            "isNeutral": Format.isUnchanged(change, pct, decimals)
+        };
+        setOvernightData(symbol, entry);
+        setLastOvernightData(symbol, entry);
+    }
+
+    function fetchOvernight(symbol) {
+        if (!showExtendedHours) return;
+        var session = marketSessions[symbol];
+        if (!session || !session.overnight) return;
+        QuoteSummary.fetchPrice(symbol, function(priceData, error) {
+            if (!error && priceData) processOvernightPrice(symbol, priceData);
         });
     }
 

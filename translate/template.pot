@@ -199,6 +199,10 @@ msgstr ""
 msgid "After-Hours"
 msgstr ""
 
+#: contents/ui/controllers/MarketController.qml
+msgid "Overnight"
+msgstr ""
+
 #: contents/ui/controllers/NewsController.qml
 msgctxt "@item:news age"
 msgid "just now"
@@ -285,6 +289,11 @@ msgstr ""
 
 #: contents/ui/list/WatchRow.qml
 msgctxt "@item:short stock market session"
+msgid "Overnight"
+msgstr ""
+
+#: contents/ui/list/WatchRow.qml
+msgctxt "@item:short stock market session"
 msgid "After"
 msgstr ""
 
@@ -304,6 +313,11 @@ msgstr ""
 #: contents/ui/main.qml
 msgctxt "@item:panel stock market session tag"
 msgid "AH"
+msgstr ""
+
+#: contents/ui/main.qml
+msgctxt "@item:panel stock market session tag"
+msgid "ON"
 msgstr ""
 
 #: contents/ui/main.qml
@@ -1560,6 +1574,11 @@ msgid "Open"
 msgstr ""
 
 #: contents/ui/SingleStockView.qml
+msgctxt "@item:market session status"
+msgid "Overnight"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
 msgid "Market closes today at %1"
 msgstr ""
@@ -1606,6 +1625,21 @@ msgstr ""
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
+msgid "Overnight ends today at %1"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends tomorrow at %1"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends on %1 at %2"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
 msgid "Pre-market opens today at %1"
 msgstr ""
 
@@ -1626,7 +1660,16 @@ msgstr ""
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:compact quote"
+msgid "Overnight"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:compact quote"
 msgid "After-hours"
+msgstr ""
+
+#: contents/ui/SingleStockView.qml
+msgid "No overnight quote"
 msgstr ""
 
 #: contents/ui/SingleStockView.qml

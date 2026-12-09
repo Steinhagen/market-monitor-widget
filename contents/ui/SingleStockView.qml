@@ -123,12 +123,15 @@ Rectangle {
             case "open":   return i18nc("@item:market session status", "Open");
             case "post":
             case "closed": return i18nc("@item:market session status", "Closed");
+            case "overnight": return i18nc("@item:market session status", "Overnight");
             default:       return "";
         }
     }
     readonly property color marketSessionColor: marketSession === "pre" && !marketClosed
         ? (applet.isLightTheme ? "#b47a12" : "#d9a441")
-        : (marketSession === "open" ? applet.positiveColor : applet.secondaryTextColor)
+        : (marketSession === "overnight"
+           ? (applet.isLightTheme ? "#5d5db8" : "#bfc0ff")
+           : (marketSession === "open" ? applet.positiveColor : applet.secondaryTextColor))
     // The next regular-session boundary: while the market is open the card names the
     // close, otherwise the next open. The time is shown on the user's clock, with
     // today/tomorrow when it is close enough and the weekday name otherwise.
@@ -166,6 +169,12 @@ Rectangle {
             return i18nc("@item:market session", "After-hours ends on %1 at %2",
                          when.toLocaleDateString(Qt.locale(), "dddd"), time);
         }
+        if (boundary.kind === "overnightEnd") {
+            if (days === 0) return i18nc("@item:market session", "Overnight ends today at %1", time);
+            if (days === 1) return i18nc("@item:market session", "Overnight ends tomorrow at %1", time);
+            return i18nc("@item:market session", "Overnight ends on %1 at %2",
+                         when.toLocaleDateString(Qt.locale(), "dddd"), time);
+        }
         if (days === 0) return i18nc("@item:market session", "Pre-market opens today at %1", time);
         if (days === 1) return i18nc("@item:market session", "Pre-market opens tomorrow at %1", time);
         return i18nc("@item:market session", "Pre-market opens on %1 at %2",
@@ -182,9 +191,11 @@ Rectangle {
     }
     readonly property string extendedQuoteLabel: {
         if (!hasExtendedQuote) return "";
-        return (extendedQuote.kind === "pre"
-                ? i18nc("@item:compact quote", "Pre-market")
-                : i18nc("@item:compact quote", "After-hours")).toUpperCase();
+        if (extendedQuote.kind === "pre")
+            return i18nc("@item:compact quote", "Pre-market").toUpperCase();
+        if (extendedQuote.kind === "overnight")
+            return i18nc("@item:compact quote", "Overnight").toUpperCase();
+        return i18nc("@item:compact quote", "After-hours").toUpperCase();
     }
     readonly property string noExtendedNote: {
         if (hasExtendedQuote || !applet.showExtendedHours || marketSession === "") return "";
@@ -192,6 +203,7 @@ Rectangle {
         // No extended quote can exist for these instruments, so the note would be noise.
         if (!applet.hasPrePostDataFor(applet.singleTicker)) return "";
         if (marketSession === "pre") return i18n("No pre-market quote");
+        if (marketSession === "overnight") return i18n("No overnight quote");
         return i18n("No after-hours quote");
     }
 

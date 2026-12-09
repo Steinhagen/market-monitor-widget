@@ -199,6 +199,10 @@ msgstr "Înaintea deschiderii"
 msgid "After-Hours"
 msgstr "După închidere"
 
+#: contents/ui/controllers/MarketController.qml
+msgid "Overnight"
+msgstr "Overnight"
+
 #: contents/ui/controllers/NewsController.qml
 msgctxt "@item:news age"
 msgid "just now"
@@ -289,6 +293,11 @@ msgstr "Înainte"
 
 #: contents/ui/list/WatchRow.qml
 msgctxt "@item:short stock market session"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/list/WatchRow.qml
+msgctxt "@item:short stock market session"
 msgid "After"
 msgstr "După"
 
@@ -309,6 +318,11 @@ msgstr "ÎNAINTE"
 msgctxt "@item:panel stock market session tag"
 msgid "AH"
 msgstr "DUP"
+
+#: contents/ui/main.qml
+msgctxt "@item:panel stock market session tag"
+msgid "ON"
+msgstr "ON"
 
 #: contents/ui/main.qml
 msgctxt "@item:panel stock market session tag"
@@ -1569,6 +1583,11 @@ msgid "Open"
 msgstr "Deschisă"
 
 #: contents/ui/SingleStockView.qml
+msgctxt "@item:market session status"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
 msgid "Market closes today at %1"
 msgstr "Piața se închide astăzi la %1"
@@ -1615,6 +1634,21 @@ msgstr "Ședința de după închidere se termină %1 la %2"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:market session"
+msgid "Overnight ends today at %1"
+msgstr "Overnight se încheie astăzi la %1"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends tomorrow at %1"
+msgstr "Overnight se încheie mâine la %1"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
+msgid "Overnight ends on %1 at %2"
+msgstr "Overnight se încheie %1 la %2"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session"
 msgid "Pre-market opens today at %1"
 msgstr "Ședința dinaintea deschiderii începe astăzi la %1"
 
@@ -1635,8 +1669,17 @@ msgstr "Înaintea deschiderii"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:compact quote"
+msgid "Overnight"
+msgstr "Overnight"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:compact quote"
 msgid "After-hours"
 msgstr "După închidere"
+
+#: contents/ui/SingleStockView.qml
+msgid "No overnight quote"
+msgstr "Fără cotație overnight"
 
 #: contents/ui/SingleStockView.qml
 msgid "Updated %1 · Next %2"

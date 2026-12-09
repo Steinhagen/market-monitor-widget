@@ -15,6 +15,50 @@ TestCase {
         compare(Sessions.status(null, 150), "");
     }
 
+    function test_overnightStatusAndBoundary() {
+        var session = {
+            regular: { start: 100, end: 200 },
+            overnight: { start: 200, end: 500 },
+            hasPrePost: true,
+            offset: 0
+        };
+        compare(Sessions.status(session, 300), "overnight");
+        compare(Sessions.isClosed(session, "overnight"), false);
+        var boundary = Sessions.nextExtendedBoundary(session, "overnight", 300);
+        compare(boundary.kind, "overnightEnd");
+        compare(boundary.at, 500);
+    }
+
+    function test_overnightPeriodIsUSEastCoastOnly() {
+        var now = Math.floor(Date.UTC(2026, 10, 26, 2, 0) / 1000); // 21:00 ET
+        var meta = {
+            exchangeTimezoneName: "America/New_York",
+            gmtoffset: -18000,
+            instrumentType: "EQUITY"
+        };
+        var period = Sessions.overnightPeriod(meta, now);
+        verify(period !== null);
+        compare(period.start, now - 3600);
+        compare(period.end, now + 7 * 3600);
+
+        // 02:00 ET: the window still belongs to the previous evening.
+        var late = Sessions.overnightPeriod(meta, now + 5 * 3600);
+        verify(late !== null);
+        compare(late.start, now - 3600);
+        compare(late.end, now + 7 * 3600);
+
+        // XETRA has no Blue Ocean overnight session.
+        compare(Sessions.overnightPeriod({
+            exchangeTimezoneName: "Europe/Berlin",
+            gmtoffset: 3600,
+            instrumentType: "EQUITY"
+        }, now), null);
+
+        // Friday night and Saturday night have no overnight session.
+        var friday = Math.floor(Date.UTC(2026, 10, 28, 2, 0) / 1000);
+        compare(Sessions.overnightPeriod(meta, friday), null);
+    }
+
     function test_isClosed() {
         compare(Sessions.isClosed({ hasPrePost: true }, "pre"), false);
         compare(Sessions.isClosed({ hasPrePost: false }, "pre"), true);

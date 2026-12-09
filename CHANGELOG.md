@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Overnight quotes for US stocks and ETFs, using Yahoo's Blue Ocean ATS
+  session (20:00-04:00 ET, Sunday through Thursday). The single quote card,
+  watchlist and panel show the overnight price and change when Yahoo publishes
+  one; outside that window the last overnight quote is kept according to the
+  existing extended-hours setting. Other exchanges never receive an invented
+  overnight session.
+
 ### Changed
 
 - The chart view uses the same offline banner as the list, and Both mode shows a

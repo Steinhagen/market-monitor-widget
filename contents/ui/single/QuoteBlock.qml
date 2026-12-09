@@ -92,7 +92,9 @@ ColumnLayout {
 
                     Text {
                         text: host.extendedQuoteLabel
-                        color: host.hasExtendedQuote && host.extendedQuote.kind === "pre"
+                        color: host.hasExtendedQuote
+                               && (host.extendedQuote.kind === "pre"
+                                   || host.extendedQuote.kind === "overnight")
                                ? host.marketSessionColor : applet.secondaryTextColor
                         font.pixelSize: 8
                         font.weight: Font.DemiBold

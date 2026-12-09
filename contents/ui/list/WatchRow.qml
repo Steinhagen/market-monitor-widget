@@ -312,7 +312,9 @@ Item {
                             var fullLabel = TextUtil.escapeHtml(e.label) + closedSuffix;
                             var shortLabel = TextUtil.escapeHtml(e.kind === "pre"
                                                                  ? i18nc("@item:short stock market session", "Pre")
-                                                                 : i18nc("@item:short stock market session", "After")) + closedSuffix;
+                                                                 : (e.kind === "overnight"
+                                                                    ? i18nc("@item:short stock market session", "Overnight")
+                                                                    : i18nc("@item:short stock market session", "After"))) + closedSuffix;
                             var tiers = [
                                 [fullLabel, e.price, e.change + " (" + e.pct + ")"],
                                 [shortLabel, e.price, e.pct],
