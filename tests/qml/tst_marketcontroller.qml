@@ -156,6 +156,18 @@ TestCase {
 
         market.clearExtended();
         compare(market.extendedQuoteFor("X"), undefined);
+
+        // Yahoo exposes the overnight print as preMarket* as well while the Blue Ocean
+        // session is the only open one.
+        market.processOvernightPrice("X", {
+            preMarketPrice: { raw: 56.10 },
+            preMarketTime: now - 30,
+            preMarketChange: { raw: 0.35 },
+            preMarketChangePercent: { raw: 0.0063 },
+            regularMarketPrice: { raw: 55.75 }
+        });
+        compare(market.extendedQuoteFor("X").kind, "overnight");
+        compare(market.extendedQuoteFor("X").price, "$56.10");
     }
 
     function test_clears() {

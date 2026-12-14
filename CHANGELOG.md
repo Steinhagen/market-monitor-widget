@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   network is unreachable and no current cache exists, the banner says so and the
   panel indicator is marked "OFF".
 
+### Fixed
+
+- The overnight quote is fetched from the Yahoo quote endpoint; quoteSummary no
+  longer returns the overnightMarket* fields, so the Blue Ocean session stayed
+  empty in the single card, watchlist and panel.
+
 ## [1.8] - 2026-12-05
 
 ### Changed

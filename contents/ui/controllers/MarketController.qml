@@ -303,13 +303,17 @@ Item {
         return Number(value);
     }
 
-    // The overnight quote comes from Yahoo's quote snapshot, not from the chart reply.
-    // Its timestamp is the only reliable guard against showing yesterday's print.
+    // The overnight quote comes from the quote endpoint (overnightMarket*), with the
+    // pre-market fields as a fallback; the timestamp guards against stale prints.
     function processOvernightPrice(symbol, priceData) {
         var session = marketSessions[symbol];
         if (!session || !session.overnight) return;
-        var price = rawNumber(priceData && priceData.overnightMarketPrice);
-        var time = rawNumber(priceData && priceData.overnightMarketTime);
+        var price = rawNumber(priceData &&
+            (priceData.overnightMarketPrice !== undefined && priceData.overnightMarketPrice !== null
+             ? priceData.overnightMarketPrice : priceData.preMarketPrice));
+        var time = rawNumber(priceData &&
+            (priceData.overnightMarketTime !== undefined && priceData.overnightMarketTime !== null
+             ? priceData.overnightMarketTime : priceData.preMarketTime));
         if (!(price > 0) || !(time > 0)) {
             setOvernightData(symbol, null);
             return;
@@ -319,8 +323,12 @@ Item {
             return;
         }
         var base = rawNumber(priceData && priceData.regularMarketPrice);
-        var change = rawNumber(priceData && priceData.overnightMarketChange);
-        var pct = rawNumber(priceData && priceData.overnightMarketChangePercent);
+        var change = rawNumber(priceData &&
+            (priceData.overnightMarketChange !== undefined && priceData.overnightMarketChange !== null
+             ? priceData.overnightMarketChange : priceData.preMarketChange));
+        var pct = rawNumber(priceData &&
+            (priceData.overnightMarketChangePercent !== undefined && priceData.overnightMarketChangePercent !== null
+             ? priceData.overnightMarketChangePercent : priceData.preMarketChangePercent));
         if (!isFinite(change) && isFinite(base)) change = price - base;
         if (!isFinite(pct) && isFinite(base) && base > 0) pct = (price - base) / base * 100;
         if (!isFinite(change)) change = 0;
@@ -350,8 +358,17 @@ Item {
         if (!showExtendedHours) return;
         var session = marketSessions[symbol];
         if (!session || !session.overnight) return;
-        QuoteSummary.fetchPrice(symbol, function(priceData, error) {
-            if (!error && priceData) processOvernightPrice(symbol, priceData);
+        QuoteSummary.fetchOvernight(symbol, function(quote, error) {
+            if (!error && quote) {
+                processOvernightPrice(symbol, quote);
+                if (quote.overnightMarketPrice !== undefined && quote.overnightMarketPrice !== null)
+                    return;
+            }
+            // Fall back to the quoteSummary price module if the quote endpoint did not
+            // carry the overnight fields.
+            QuoteSummary.fetchPrice(symbol, function(priceData, priceError) {
+                if (!priceError && priceData) processOvernightPrice(symbol, priceData);
+            });
         });
     }
 

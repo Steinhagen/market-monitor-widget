@@ -97,6 +97,46 @@ function fetchPriceSummary(symbol, token, retried, done) {
     });
 }
 
+// The quote endpoint carries the current overnight print when asked with overnightPrice=true
+// and the overnightMarket* fields. quoteSummary no longer returns those fields.
+function fetchOvernight(symbol, done) {
+    ensureCrumb(function(token) {
+        fetchOvernightQuote(symbol, token, false, done);
+    }, function(error) {
+        done(null, error);
+    });
+}
+
+function overnightQuoteUrl(symbol, token) {
+    return "https://query1.finance.yahoo.com/v7/finance/quote?symbols="
+         + encodeURIComponent(symbol)
+         + "&fields=overnightMarketPrice,overnightMarketTime,overnightMarketChange,overnightMarketChangePercent"
+         + ",preMarketPrice,preMarketTime,preMarketChange,preMarketChangePercent"
+         + ",postMarketPrice,postMarketTime,regularMarketPrice,regularMarketTime,marketState"
+         + "&overnightPrice=true&crumb=" + encodeURIComponent(token);
+}
+
+function fetchOvernightQuote(symbol, token, retried, done) {
+    Http.getJson(overnightQuoteUrl(symbol, token), { timeout: 20000 }, function(reply, error) {
+        if (error && error.status === 401 && !retried) {
+            crumb = "";
+            ensureCrumb(function(nextToken) {
+                fetchOvernightQuote(symbol, nextToken, true, done);
+            }, function(crumbError) {
+                done(null, crumbError);
+            });
+            return;
+        }
+        if (error) {
+            done(null, error.message);
+            return;
+        }
+        var result = reply && reply.quoteResponse && reply.quoteResponse.result;
+        var quote = result && result[0];
+        done(quote || null, quote ? "" : "no quote in the reply");
+    });
+}
+
 function summaryUrl(symbol, token) {
     return "https://query1.finance.yahoo.com/v10/finance/quoteSummary/"
          + encodeURIComponent(symbol)
