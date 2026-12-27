@@ -50,7 +50,12 @@ Item {
         connectedSources: []
 
         onNewData: function(source, data) {
-            if (!root.busy || source !== root.pendingSource) return;
+            // Disconnect fire-and-forget cleanup commands (write-abort) or any stale
+            // source once it finishes so completed commands do not remain attached.
+            if (!root.busy || source !== root.pendingSource) {
+                executor.disconnectSource(source);
+                return;
+            }
 
             const doneOperation = root.operation;
             const exitCode = Number(data["exit code"]);
@@ -144,15 +149,23 @@ Item {
         return quote + String(value).split(quote).join(escapedQuote) + quote;
     }
 
+    // Accepts only file:// URLs or bare local paths; remote schemes (smb://, sftp://,
+    // http://) cannot be handled by backup-io.sh and must be rejected up front.
     function localPath(url) {
-        var path = String(url);
-        if (path.indexOf("file://") === 0) path = path.substring(7);
+        var path = String(url === undefined || url === null ? "" : url).trim();
+        if (path === "") return "";
+        if (path.indexOf("file://") === 0) {
+            path = path.substring(7);
+        } else if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(path)) {
+            return "";
+        }
         try {
-            return decodeURIComponent(path);
+            path = decodeURIComponent(path);
         } catch (e) {
             // A literal "%" that is not a valid escape: keep the path as it is.
-            return path;
         }
+        if (path === "" || path.indexOf("\0") >= 0) return "";
+        return path;
     }
 
     function helperPath() {
@@ -189,12 +202,23 @@ Item {
     }
 
     function readFile(url) {
-        const path = quoteArgument(localPath(url));
+        if (root.busy) return;
+        const resolved = localPath(url);
+        if (resolved === "") {
+            root.failed("read", "only local files are supported");
+            return;
+        }
+        const path = quoteArgument(resolved);
         begin("read", shellCommand("read " + path));
     }
 
     function writeFile(url, text) {
         if (root.busy) return;
+        const target = localPath(url);
+        if (target === "") {
+            root.failed("write", "only local files are supported");
+            return;
+        }
         // Qt.btoa() encodes the string as UTF-8, which is exactly what the JSON file
         // needs. (The usual JavaScript btoa(unescape(encodeURIComponent(...))) dance
         // would encode it twice here.)
@@ -209,7 +233,7 @@ Item {
             return;
         }
         root.writeData = encoded;
-        root.writeTarget = localPath(url);
+        root.writeTarget = target;
         root.writeOffset = 0;
         root.writeTemp = "";
         begin("write-start", shellCommand("write-start " + quoteArgument(root.writeTarget)));
