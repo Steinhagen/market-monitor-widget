@@ -86,10 +86,14 @@ Item {
         if (exchangeRatesDue()) fetchExchangeRates();
     }
 
+    // Exchange rates change once a day. Checking hourly keeps the download close to the
+    // feed's own daily update without polling it repeatedly; the cached rates are only
+    // replaced when a complete response arrives.
     Timer {
         interval: 60 * 60 * 1000
         repeat: true
         running: true
+        triggeredOnStart: true
         onTriggered: fx.maybeRefreshExchangeRates()
     }
 }

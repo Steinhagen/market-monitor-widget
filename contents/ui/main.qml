@@ -925,17 +925,6 @@ PlasmoidItem {
         onRunningChanged: if (!running) root.panelShowPercent = false
     }
 
-    // Exchange rates change once a day. Checking hourly keeps the download close to the
-    // feed's own daily update without polling it repeatedly; the cached rates are only
-    // replaced when a complete response arrives.
-    Timer {
-        interval: 60 * 60 * 1000
-        running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: root.maybeRefreshExchangeRates()
-    }
-
     // Optionally rotate the panel stock every N seconds (multi-stock mode).
     // The panel text is filled from the already-fetched list data; a single
     // request then refreshes the chart for the newly selected stock.
