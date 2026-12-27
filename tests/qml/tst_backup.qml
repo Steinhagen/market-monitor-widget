@@ -199,4 +199,28 @@ TestCase {
                    "Missing " + key + " in contents/config/main.xml");
         }
     }
+
+    function test_hardensPrototypePollutionAndFieldValidation() {
+        // Prototype-pollution keys in untrusted lot JSON must be stripped.
+        var polluted = Backup.parseBackup(
+            '{"data":{"portfolio":[{"ticker":"AAPL","shares":1,"averageCost":100,"__proto__":{"polluted":true},"constructor":{"bad":1}}]}}');
+        verify(polluted.ok);
+        var lots = JSON.parse(polluted.data.portfolioData);
+        compare(lots[0].polluted, undefined);
+        compare(({}).polluted, undefined);
+        verify(!Object.prototype.hasOwnProperty.call(lots[0], "__proto__"));
+        verify(!Object.prototype.hasOwnProperty.call(lots[0], "constructor"));
+
+        // Lot currency must be a 3-letter ISO code.
+        compare(Backup.parseBackup('{"data":{"portfolio":[{"ticker":"AAPL","shares":1,"averageCost":10,"currency":"<img/>"}]}}').code,
+                "invalidLot");
+        compare(Backup.parseBackup('{"data":{"portfolio":[{"ticker":"AAPL","shares":1,"averageCost":10,"currency":"USDD"}]}}').code,
+                "invalidLot");
+
+        // Colours accept hex forms and named colours, rejecting invalid strings.
+        verify(Backup.parseBackup('{"settings":{"positiveColor":"#4cd964","negativeColor":"#F00","tickerColor":"red","priceColor":"#80FFFFFF"}}').ok);
+        compare(Backup.parseBackup('{"settings":{"positiveColor":""}}').code, "invalidValue");
+        compare(Backup.parseBackup('{"settings":{"positiveColor":"#12"}}').code, "invalidValue");
+        compare(Backup.parseBackup('{"settings":{"tickerColor":"<script>"}}').code, "invalidValue");
+    }
 }

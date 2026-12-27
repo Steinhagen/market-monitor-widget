@@ -156,6 +156,12 @@ var COLOR_KEYS = {
     negativeColor: true
 };
 
+// Hex colours (#RGB, #RGBA, #RRGGBB, #AARRGGBB) or Qt/SVG named colours ("red").
+var COLOR_PATTERN = /^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[a-zA-Z]{3,32})$/;
+
+// Keys that must never be copied from untrusted JSON onto a plain object.
+var FORBIDDEN_KEYS = { "__proto__": true, "constructor": true, "prototype": true };
+
 var CHART_RANGES = ["1D", "5D", "1M", "6M", "YTD", "1Y", "5Y", "Max"];
 
 // Keys from older backups. They are never exported, only read while importing so
@@ -190,7 +196,7 @@ function failure(code, key, detail) {
 function copyObject(object) {
     var copy = {};
     for (var key in object) {
-        if (has(object, key)) copy[key] = object[key];
+        if (has(object, key) && !has(FORBIDDEN_KEYS, key)) copy[key] = object[key];
     }
     return copy;
 }
@@ -232,13 +238,20 @@ function parsePortfolio(raw) {
             return failure("invalidLot", "", String(i + 1));
         }
 
+        var currency = lot.currency === undefined || lot.currency === null || String(lot.currency).trim() === ""
+                       ? "USD"
+                       : String(lot.currency).trim().toUpperCase();
+        if (!/^[A-Z]{3}$/.test(currency)) {
+            return failure("invalidLot", "", String(i + 1));
+        }
+
         // Keep unknown fields (so a backup from a newer version does not silently lose
         // data) and normalise the fields the widget knows about.
         var clean = copyObject(lot);
         clean.ticker = lot.ticker.trim().toUpperCase();
         clean.shares = shares;
         clean.averageCost = averageCost;
-        clean.currency = String(lot.currency || "USD").trim().toUpperCase();
+        clean.currency = currency;
         if (lot.addedDate && !isNaN(Date.parse(String(lot.addedDate)))) {
             clean.addedDate = String(lot.addedDate);
         } else {
@@ -269,10 +282,10 @@ function validateValue(key, value) {
     }
 
     if (has(COLOR_KEYS, key)) {
-        // The appearance page accepts a free-text colour. Keep it as it is instead of
-        // insisting on #rrggbb, so a backup can restore names like "red" too.
         if (typeof value !== "string") return failure("invalidValue", key);
-        return { ok: true, value: value };
+        var color = value.trim();
+        if (!COLOR_PATTERN.test(color)) return failure("invalidValue", key);
+        return { ok: true, value: color };
     }
 
     if (has(MOUSE_ACTIONS, key)) {
