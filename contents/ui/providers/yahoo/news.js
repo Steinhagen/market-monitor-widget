@@ -1,6 +1,7 @@
 .pragma library
 
 .import "../../core/Http.js" as Http
+.import "../../core/Text.js" as Text
 // Latest headlines for one symbol, from the Yahoo search endpoint the symbol search in
 // the settings already uses (no cookie or crumb needed):
 //   https://query2.finance.yahoo.com/v1/finance/search?q=<query>&quotesCount=0&newsCount=<n>
@@ -67,18 +68,8 @@ function safeLink(url, symbol, language) {
     return /^https:\/\/[^\/\s<>"]+[^\s<>"]*$/i.test(link) ? link : newsPageUrl(symbol, language);
 }
 
-// One pass, so "&amp;lt;" becomes "&lt;" and is not decoded twice. The result is shown
-// as plain text, so tags in a title stay visible text and are never rendered.
 function decodeEntities(s) {
-    var named = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" };
-    return String(s === undefined || s === null ? "" : s).replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g,
-        function (match, entity) {
-            if (entity.charAt(0) !== "#") return named[entity];
-            var hex = entity.charAt(1) === "x" || entity.charAt(1) === "X";
-            var code = parseInt(entity.substring(hex ? 2 : 1), hex ? 16 : 10);
-            if (!isFinite(code) || code <= 0 || code > 0x10FFFF) return match;
-            return String.fromCodePoint(code);
-        });
+    return Text.decodeEntities(s);
 }
 
 // The RSS feed is the only Yahoo endpoint that carries news for some BVB symbols:

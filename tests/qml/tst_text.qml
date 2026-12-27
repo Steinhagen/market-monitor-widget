@@ -22,4 +22,14 @@ TestCase {
         compare(Text.plainText(undefined), "");
         compare(Text.plainText(42), "42");
     }
+
+    function test_decodeEntities() {
+        compare(Text.decodeEntities("A &amp; B &lt; C &#233; &#x27; &quot;ok&quot;"),
+                "A & B < C é ' \"ok\"");
+        // Single-pass: double-encoded entities are not decoded twice.
+        compare(Text.decodeEntities("&amp;lt;script&amp;gt;"), "&lt;script&gt;");
+        compare(Text.decodeEntities("&#x110000;"), "&#x110000;");
+        compare(Text.decodeEntities(null), "");
+        compare(Text.decodeEntities(undefined), "");
+    }
 }

@@ -1,6 +1,7 @@
 .pragma library
 
 .import "../../core/Http.js" as Http
+.import "../../core/Text.js" as Text
 // Issuer news for symbols traded on the Bucharest Stock Exchange (Yahoo symbols
 // ending in .RO). The instrument page server-renders the five newest announcements;
 // its "Stiri" tab is an ASP.NET postback that returns the last 60 announcements in one
@@ -27,17 +28,8 @@ function detailUrl(symbol) {
     return base === "" ? "" : PAGE + encodeURIComponent(base);
 }
 
-// HTML entities in titles are shown as text, so decode them once.
 function decodeEntities(s) {
-    var named = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" };
-    return String(s === undefined || s === null ? "" : s).replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g,
-        function (match, entity) {
-            if (entity.charAt(0) !== "#") return named[entity];
-            var hex = entity.charAt(1) === "x" || entity.charAt(1) === "X";
-            var code = parseInt(entity.substring(hex ? 2 : 1), hex ? 16 : 10);
-            if (!isFinite(code) || code <= 0 || code > 0x10FFFF) return match;
-            return String.fromCodePoint(code);
-        });
+    return Text.decodeEntities(s);
 }
 
 // BVB prints dd.MM.yyyy HH:mm:ss in Romanian and M/d/yyyy h:mm:ss AM/PM in English.

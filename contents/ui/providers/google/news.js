@@ -1,6 +1,7 @@
 .pragma library
 
 .import "../../core/Http.js" as Http
+.import "../../core/Text.js" as Text
 // Headlines from a Google News search, as an extra provider next to Yahoo Finance and
 // BVB. Google publishes an RSS 2.0 feed for any news search, with no key or cookie:
 //   https://news.google.com/rss/search?q=<query>&hl=<lang>&gl=<country>&ceid=<country>:<lang>
@@ -74,18 +75,8 @@ function searchPageUrl(name, locale) {
     return text === "" ? "" : SEARCH_PAGE + "q=" + encodeURIComponent(text) + localeParams(locale);
 }
 
-// The RSS titles are plain text with entities (and occasionally CDATA), so one pass is
-// enough. The result is shown as plain text, never as markup.
 function decodeEntities(s) {
-    var named = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" };
-    return String(s === undefined || s === null ? "" : s).replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g,
-        function (match, entity) {
-            if (entity.charAt(0) !== "#") return named[entity];
-            var hex = entity.charAt(1) === "x" || entity.charAt(1) === "X";
-            var code = parseInt(entity.substring(hex ? 2 : 1), hex ? 16 : 10);
-            if (!isFinite(code) || code <= 0 || code > 0x10FFFF) return match;
-            return String.fromCodePoint(code);
-        });
+    return Text.decodeEntities(s);
 }
 
 function tagText(block, name) {
