@@ -232,7 +232,7 @@ msgstr[0] "acum %1 zi"
 msgstr[1] "acum %1 zile"
 msgstr[2] "acum %1 de zile"
 
-#: contents/ui/FullView.qml
+#: contents/ui/FullView.qml contents/ui/list/MultiStockView.qml
 msgid "No current data"
 msgstr "Nu există date curente"
 

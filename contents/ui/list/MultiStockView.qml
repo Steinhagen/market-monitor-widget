@@ -53,7 +53,8 @@ Rectangle {
                                                          && !applet.hideTimestamps))
     // One status banner above the list, instead of a message drawn over the rows.
     readonly property bool showOfflineBanner: applet !== null && applet !== undefined
-                                               && applet.showingCachedData && !applet.showTwoList
+                                               && (applet.showingCachedData || applet.quoteOffline)
+                                               && !applet.showTwoList
 
     function recomputeTotals() {
         multiStockRoot.totals = null;
@@ -141,6 +142,7 @@ Rectangle {
         anchors.rightMargin: 12
         height: visible ? implicitHeight : 0
         visible: multiStockRoot.showOfflineBanner
+        detail: applet.showingCachedData ? "" : i18n("No current data")
         applet: multiStockRoot.applet
     }
 

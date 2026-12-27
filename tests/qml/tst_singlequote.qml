@@ -275,4 +275,39 @@ TestCase {
         var change = Number(o.store.priceChange.replace(",", "").replace("+", ""));
         verify(Math.abs(change - (meta.regularMarketPrice - 210.5)) < 0.01);
     }
+
+    function test_markOfflinePreservesCachedPanelAndClearsOnRecovery() {
+        var o = make();
+        // With a restored cached quote, going offline keeps the cached price in the panel.
+        o.store.panelCurrentPrice = "€213.45";
+        o.store.panelCurrentPercent = "+0.57%";
+        o.store.panelCurrentIsCached = true;
+        o.controller.markOffline("SAP.DE", "1D");
+        compare(o.store.quoteOffline, true);
+        compare(o.store.panelOffline, true);
+        compare(o.store.panelCurrentPrice, "€213.45");
+        compare(o.store.panelCurrentPercent, "+0.57%");
+        compare(o.store.panelCurrentIsCached, true);
+
+        // Without cached data, the panel falls back to "—".
+        o.store.panelCurrentIsCached = false;
+        o.controller.markOffline("SAP.DE", "1D");
+        compare(o.store.panelCurrentPrice, "—");
+        compare(o.store.panelCurrentPercent, "");
+
+        // A stale failure for another ticker or range does not mark the active view offline.
+        o.store.quoteOffline = false;
+        o.store.panelOffline = false;
+        o.controller.markOffline("OTHER", "1D");
+        o.controller.markOffline("SAP.DE", "5D");
+        compare(o.store.quoteOffline, false);
+        compare(o.store.panelOffline, false);
+
+        // A subsequent successful reply clears both offline flags.
+        o.controller.markOffline("SAP.DE", "1D");
+        var json = JSON.parse(Fixture.read(Qt.resolvedUrl("../fixtures/yahoo-chart-sap-1d.json")));
+        o.controller.process(json, "SAP.DE", "1D");
+        compare(o.store.quoteOffline, false);
+        compare(o.store.panelOffline, false);
+    }
 }

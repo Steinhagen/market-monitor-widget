@@ -228,7 +228,7 @@ msgid_plural "%1 d ago"
 msgstr[0] "il y a %1 j"
 msgstr[1] "il y a %1 j"
 
-#: contents/ui/FullView.qml
+#: contents/ui/FullView.qml contents/ui/list/MultiStockView.qml
 msgid "No current data"
 msgstr "Aucune donnée actuelle"
 

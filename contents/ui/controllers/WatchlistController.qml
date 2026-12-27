@@ -122,18 +122,33 @@ Item {
 
         targets.forEach(function(symbol) {
             YahooChart.get(symbol, range, applet.showExtendedHours, function(response, error) {
+                // Ignore a reply for a range the user has already switched away from.
+                if (range !== applet.chartRange) return;
                 if (error) {
                     // A 404 is Yahoo saying the symbol does not exist: retrying cannot
                     // help, so mark the row instead of leaving it on "---" forever.
                     if (error.status === 404 || error.status === 400) markInvalidRow(symbol);
-                    else applet.scheduleQuoteRetry();
+                    else {
+                        markOfflineRow(symbol);
+                        applet.scheduleQuoteRetry();
+                    }
                     return;
                 }
-                // Ignore a reply for a range the user has already switched away from.
-                if (range !== applet.chartRange) return;
                 processRow(symbol, response, range);
             });
         });
+    }
+
+    function markOfflineRow(symbol) {
+        if (!isConfiguredTicker(symbol)) return;
+        store.quoteOffline = true;
+        if (symbol === applet.panelTicker) {
+            store.panelOffline = true;
+            if (!store.panelCurrentIsCached) {
+                store.panelCurrentPrice = "—";
+                store.panelCurrentPercent = "";
+            }
+        }
     }
 
     // Marks every row of an unknown symbol, so the list says the ticker is wrong instead
@@ -282,8 +297,10 @@ Item {
                 "cached": false
             };
 
+            store.quoteOffline = false;
             if (applet.isMultiMode && symbol === applet.panelTicker) {
                 store.panelInvalid = false;
+                store.panelOffline = false;
                 store.panelCurrentPrice = itemData.price;
                 store.panelCurrentPercent = itemData.pct;
                 store.panelCurrentIsPositive = itemData.isPos;

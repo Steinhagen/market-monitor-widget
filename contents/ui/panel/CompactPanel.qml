@@ -488,7 +488,7 @@ MouseArea {
                     visible: !applet.isVerticalPanel
                              && !applet.hideChangePercentage
                              && !compactRoot.invalidSymbol
-                             && !applet.panelOffline
+                             && !(applet.panelOffline && !applet.panelCurrentIsCached)
                              && (!compactRoot.alternatePrice || applet.panelShowPercent)
                     // Background: translucent tint of the positive/negative color for theme independence
                     color: compactRoot.shownTint
@@ -517,7 +517,7 @@ MouseArea {
                              && compactRoot.alternatePrice
                              && !applet.hideChangePercentage
                              && !compactRoot.invalidSymbol
-                             && !applet.panelOffline
+                             && !(applet.panelOffline && !applet.panelCurrentIsCached)
                              && applet.panelShowPercent
                     radius: 3
                     opacity: (applet.panelCurrentIsCached || applet.panelOffline) ? 0.7 : 1.0

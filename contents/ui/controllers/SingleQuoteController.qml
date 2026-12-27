@@ -60,31 +60,43 @@ Item {
             store.quoteInvalid = false;
         }
         YahooChart.get(symbol, chartRange, applet.showExtendedHours, function(response, error) {
+            // Ignore a reply for a range or symbol the user has already switched away from.
+            if (chartRange !== applet.effectiveChartRange || symbol !== applet.singleTicker) return;
             if (error) {
                 // A 404 is Yahoo saying the symbol does not exist: retrying cannot help,
                 // and the previous ticker's values must not stay on screen.
                 if (error.status === 404 || error.status === 400) {
-                    if (symbol === applet.singleTicker) markInvalid(symbol, chartRange);
+                    markInvalid(symbol, chartRange);
                 } else {
-                    store.quoteOffline = true;
-                    if (chartRange === applet.chartRange) {
-                        store.panelOffline = true;
-                        store.panelCurrentPrice = "—";
-                        store.panelCurrentPercent = "";
-                        store.panelCurrentIsCached = false;
-                    }
+                    markOffline(symbol, chartRange);
                     applet.scheduleQuoteRetry();
                 }
                 return;
             }
-            // Ignore a reply for a range or symbol the user has already switched away from.
-            if (chartRange !== applet.effectiveChartRange || symbol !== applet.singleTicker) return;
             var points = process(response, symbol, chartRange);
             // A reply with no bars at all cannot be drawn: mutual funds have no intraday
             // series, so the 1D request returns meta only. Ask for a month of daily bars
             // instead, which is the closest chart such an instrument can have.
             if (points === 0) fetchDailyFallback(symbol, chartRange);
         });
+    }
+
+    // Network failure (non-404) for the shown symbol. Preserves any restored cached quote
+    // in the panel instead of replacing it with "—", while still marking the view offline.
+    function markOffline(symbol, range) {
+        if (symbol !== applet.singleTicker || range !== applet.effectiveChartRange) return;
+        store.quoteOffline = true;
+        if (!applet.isMultiMode && symbol === applet.panelSymbol && range === applet.chartRange)
+            markPanelOffline(symbol);
+    }
+
+    function markPanelOffline(symbol) {
+        if (symbol !== applet.panelSymbol) return;
+        store.panelOffline = true;
+        if (!store.panelCurrentIsCached) {
+            store.panelCurrentPrice = "—";
+            store.panelCurrentPercent = "";
+        }
     }
 
     // Yahoo has no such symbol. Everything that came from the previously selected ticker
@@ -205,24 +217,19 @@ Item {
     function fetchPanel(symbol) {
         var range = applet.chartRange;
         YahooChart.get(symbol, range, applet.showExtendedHours, function(response, error) {
+            if (range !== applet.chartRange || symbol !== applet.panelSymbol) return;
             if (error) {
                 if (error.status === 404 || error.status === 400) {
-                    if (symbol === applet.panelSymbol) {
-                        store.panelInvalid = true;
-                        store.panelCurrentPrice = "—";
-                        store.panelCurrentPercent = "";
-                    }
+                    store.panelInvalid = true;
                     store.panelOffline = false;
-                } else {
-                    store.panelOffline = true;
                     store.panelCurrentPrice = "—";
                     store.panelCurrentPercent = "";
-                    store.panelCurrentIsCached = false;
+                } else {
+                    markPanelOffline(symbol);
                     applet.scheduleQuoteRetry();
                 }
                 return;
             }
-            if (range !== applet.chartRange || symbol !== applet.panelSymbol) return;
             processPanel(response, symbol, range);
         });
     }
@@ -441,6 +448,7 @@ Item {
             // panel request supplies these values instead.
             if (!applet.isMultiMode && chartRange === applet.chartRange) {
                 store.panelInvalid = false;
+                store.panelOffline = false;
                 store.panelCurrentPrice = store.currentPrice;
                 store.panelCurrentPercent = store.percentChange;
                 store.panelCurrentIsPositive = store.isPositive;

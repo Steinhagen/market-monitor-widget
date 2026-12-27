@@ -222,4 +222,29 @@ TestCase {
         compare(o.controller.model.count, 2);
         verify(o.controller.model.get(0).price.indexOf("213.45") >= 0);
     }
+
+    function test_markOfflineRowAndRecovery() {
+        var o = make();
+        o.controller.ensureRows(["SAP.DE", "TLV.RO"]);
+        o.store.panelCurrentPrice = "€213.45";
+        o.store.panelCurrentIsCached = true;
+
+        // Cached panel price is preserved when offline.
+        o.controller.markOfflineRow("SAP.DE");
+        compare(o.store.quoteOffline, true);
+        compare(o.store.panelOffline, true);
+        compare(o.store.panelCurrentPrice, "€213.45");
+
+        // Without cache, the panel falls back to "—".
+        o.store.panelCurrentIsCached = false;
+        o.controller.markOfflineRow("SAP.DE");
+        compare(o.store.panelCurrentPrice, "—");
+        compare(o.store.panelCurrentPercent, "");
+
+        // A live row reply clears both offline flags.
+        var json = JSON.parse(Fixture.read(Qt.resolvedUrl("../fixtures/yahoo-chart-sap-1d.json")));
+        o.controller.processRow("SAP.DE", json, "1D");
+        compare(o.store.quoteOffline, false);
+        compare(o.store.panelOffline, false);
+    }
 }
