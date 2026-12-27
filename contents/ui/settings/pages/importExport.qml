@@ -73,6 +73,7 @@ Item {
     property string cfg_negativeColor
     property int cfg_bgOpacity
     property bool cfg_hideChangePercentage
+    property bool cfg_showListScrollBar
     property bool cfg_autoCycle
     property int cfg_autoCycleInterval
     property bool cfg_hideTimestamps
@@ -80,6 +81,8 @@ Item {
     property int cfg_alternateInterval
     property bool cfg_fixedPanelWidth
     property int cfg_panelWidth
+    property bool cfg_panelBoldSymbol
+    property bool cfg_panelShowMarketStatus
     property bool cfg_formatPrices
     property bool cfg_showExtendedHours
     property bool cfg_keepExtendedAfterClose

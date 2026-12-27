@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import "Fixture.js" as Fixture
 import "../../contents/ui/settings/importExport/backupFormat.js" as Backup
 
 TestCase {
@@ -181,5 +182,21 @@ TestCase {
         var valid = Backup.parseBackup('{"data":{"multiTickers":"^GSPC, EURUSD=X, M&M.NS, brk-b"}}');
         verify(valid.ok);
         compare(valid.data.multiTickers, "^GSPC, EURUSD=X, M&M.NS, BRK-B");
+    }
+
+    function test_importExportPageDeclaresAllBackupKeys() {
+        // Every key Backup exports/imports must have a matching cfg_<key> property on
+        // the Backup settings page and an entry in contents/config/main.xml, otherwise
+        // export silently omits it and import throws when applying the backup.
+        var pageSource = Fixture.read(Qt.resolvedUrl("../../contents/ui/settings/pages/importExport.qml"));
+        var xmlSource = Fixture.read(Qt.resolvedUrl("../../contents/config/main.xml"));
+        var keys = Backup.DATA_KEYS.concat(Backup.SETTINGS_KEYS);
+        for (var i = 0; i < keys.length; i++) {
+            var key = keys[i];
+            verify(new RegExp("\\bcfg_" + key + "\\b").test(pageSource),
+                   "Missing cfg_" + key + " in importExport.qml");
+            verify(xmlSource.indexOf('name="' + key + '"') >= 0,
+                   "Missing " + key + " in contents/config/main.xml");
+        }
     }
 }
