@@ -67,7 +67,7 @@ Item {
             "pre": periods.pre || null,
             "regular": periods.regular || null,
             "post": periods.post || null,
-            "overnight": Sessions.overnightPeriod(meta, Math.floor(Date.now() / 1000)),
+            "supportsOvernight": Sessions.supportsOvernight(meta),
             "hasPrePost": meta.hasPrePostMarketData !== 0 && meta.hasPrePostMarketData !== false,
             "crypto": meta.instrumentType === "CRYPTOCURRENCY",
             "priceHint": Number(meta.priceHint) || 0,
@@ -184,8 +184,9 @@ Item {
         }
         if (status === "overnight") {
             var overnight = overnightData[symbol] || lastOvernightData[symbol];
-            if (!overnight || !session || !session.overnight || !overnight.time) return undefined;
-            if (!Chart.inExtendedSession(session.overnight, overnight.time, "overnight"))
+            var overnightWindow = Sessions.overnightFor(session, Math.floor(Date.now() / 1000));
+            if (!overnight || !overnightWindow || !overnight.time) return undefined;
+            if (!Chart.inExtendedSession(overnightWindow, overnight.time, "overnight"))
                 return undefined;
             return overnight;
         }
@@ -315,7 +316,8 @@ Item {
     // pre-market fields as a fallback; the timestamp guards against stale prints.
     function processOvernightPrice(symbol, priceData) {
         var session = marketSessions[symbol];
-        if (!session || !session.overnight) return;
+        var overnightWindow = Sessions.overnightFor(session, Math.floor(Date.now() / 1000));
+        if (!overnightWindow) return;
         var price = rawNumber(priceData &&
             (priceData.overnightMarketPrice !== undefined && priceData.overnightMarketPrice !== null
              ? priceData.overnightMarketPrice : priceData.preMarketPrice));
@@ -326,7 +328,7 @@ Item {
             setOvernightData(symbol, null);
             return;
         }
-        if (!Chart.inExtendedSession(session.overnight, time, "overnight")) {
+        if (!Chart.inExtendedSession(overnightWindow, time, "overnight")) {
             setOvernightData(symbol, null);
             return;
         }
@@ -367,7 +369,7 @@ Item {
     function fetchOvernight(symbol) {
         if (!showExtendedHours) return;
         var session = marketSessions[symbol];
-        if (!session || !session.overnight) return;
+        if (!Sessions.overnightFor(session, Math.floor(Date.now() / 1000))) return;
         QuoteSummary.fetchOvernight(symbol, function(quote, error) {
             if (!error && quote) {
                 processOvernightPrice(symbol, quote);

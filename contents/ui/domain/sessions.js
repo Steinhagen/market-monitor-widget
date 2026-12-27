@@ -3,16 +3,27 @@
 // metadata. Everything takes the session record and "now" as arguments, so the caller
 // (which owns the clock and the per-symbol cache) stays responsible for reactivity.
 
-// "open", "pre", "post" or "closed" for the exchange the symbol trades on. Crypto has
-// no closing time.
+// "open", "pre", "post", "overnight" or "closed" for the exchange the symbol trades on.
+// Crypto has no closing time.
 function status(session, nowSec) {
     if (!session) return "";
     if (session.crypto) return "open";
     if (session.regular && nowSec >= session.regular.start && nowSec < session.regular.end) return "open";
     if (session.pre && nowSec >= session.pre.start && nowSec < session.pre.end) return "pre";
     if (session.post && nowSec >= session.post.start && nowSec < session.post.end) return "post";
-    if (session.overnight && nowSec >= session.overnight.start && nowSec < session.overnight.end) return "overnight";
+    var overnight = overnightFor(session, nowSec);
+    if (overnight && nowSec >= overnight.start && nowSec < overnight.end) return "overnight";
     return "closed";
+}
+
+// Active overnight window for `session` at `nowSec`: honors an explicit `session.overnight`
+// override when present (e.g. in tests), otherwise computes the 20:00-04:00 ET window
+// dynamically so crossing 20:00 ET transitions into overnight without a refetch.
+function overnightFor(session, nowSec) {
+    if (!session) return null;
+    if (session.overnight) return session.overnight;
+    if (!session.supportsOvernight) return null;
+    return overnightPeriodForOffset(Number(session.offset) || 0, nowSec);
 }
 
 // Blue Ocean ATS overnight trading is a US-market facility. Yahoo only publishes
@@ -26,9 +37,7 @@ function supportsOvernight(meta) {
 
 // The 20:00-04:00 ET window, Sunday night through Thursday night, converted to epoch
 // seconds. It spans midnight, so after 00:00 the start is the previous day's 20:00.
-function overnightPeriod(meta, nowSec) {
-    if (!supportsOvernight(meta)) return null;
-    var offset = Number(meta.gmtoffset) || 0;
+function overnightPeriodForOffset(offset, nowSec) {
     var local = Number(nowSec) + offset;
     var dayStart = Math.floor(local / 86400) * 86400;
     var hour = (local - dayStart) / 3600;
@@ -40,6 +49,11 @@ function overnightPeriod(meta, nowSec) {
     var weekday = ((Math.floor(start / 86400) + 4) % 7 + 7) % 7;
     if (weekday === 5 || weekday === 6) return null;
     return { start: start - offset, end: start + 8 * 3600 - offset };
+}
+
+function overnightPeriod(meta, nowSec) {
+    if (!supportsOvernight(meta)) return null;
+    return overnightPeriodForOffset(Number(meta.gmtoffset) || 0, nowSec);
 }
 
 // True when the instrument's market is closed: outside every session, or in a pre/post
@@ -92,7 +106,8 @@ function nextExtendedBoundary(session, statusValue, nowSec) {
         return end > nowSec ? { kind: "afterHoursEnd", at: end } : null;
     }
     if (statusValue === "overnight") {
-        var overnightEnd = session.overnight ? Number(session.overnight.end) || 0 : 0;
+        var overnight = overnightFor(session, nowSec);
+        var overnightEnd = overnight ? Number(overnight.end) || 0 : 0;
         return overnightEnd > nowSec ? { kind: "overnightEnd", at: overnightEnd } : null;
     }
     if (statusValue !== "closed") return null;

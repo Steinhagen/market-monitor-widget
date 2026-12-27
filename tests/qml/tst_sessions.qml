@@ -59,6 +59,26 @@ TestCase {
         compare(Sessions.overnightPeriod(meta, friday), null);
     }
 
+    function test_overnightTransitionsDynamicallyAtPostEnd() {
+        // Wednesday 2026-11-25 in New York (EST, UTC-5): post ends at 20:00 ET (01:00 UTC
+        // next day). A session recorded during post has no precomputed overnight window,
+        // yet crossing 20:00 ET must transition directly into overnight.
+        var postStart = Math.floor(Date.UTC(2026, 10, 25, 21, 0) / 1000);
+        var postEnd = Math.floor(Date.UTC(2026, 10, 26, 1, 0) / 1000);
+        var session = {
+            regular: { start: postStart - 23400, end: postStart },
+            post: { start: postStart, end: postEnd },
+            supportsOvernight: true,
+            hasPrePost: true,
+            offset: -18000
+        };
+        compare(Sessions.status(session, postEnd - 120), "post");
+        compare(Sessions.status(session, postEnd + 60), "overnight");
+        var boundary = Sessions.nextExtendedBoundary(session, "overnight", postEnd + 60);
+        compare(boundary.kind, "overnightEnd");
+        compare(boundary.at, postEnd + 8 * 3600);
+    }
+
     function test_isClosed() {
         compare(Sessions.isClosed({ hasPrePost: true }, "pre"), false);
         compare(Sessions.isClosed({ hasPrePost: false }, "pre"), true);
