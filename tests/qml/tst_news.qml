@@ -39,6 +39,11 @@ TestCase {
         compare(News.safeLink("file:///etc/passwd", "SAP.DE"),
                 "https://finance.yahoo.com/quote/SAP.DE/news/");
         compare(News.safeLink("", "SAP.DE"), "https://finance.yahoo.com/quote/SAP.DE/news/");
+        compare(News.safeLink("https://", "SAP.DE"), "https://finance.yahoo.com/quote/SAP.DE/news/");
+        compare(News.safeLink("https://example.com/a b", "SAP.DE"),
+                "https://finance.yahoo.com/quote/SAP.DE/news/");
+        compare(News.safeLink("https://example.com/<script>", "SAP.DE"),
+                "https://finance.yahoo.com/quote/SAP.DE/news/");
         compare(News.safeLink("", "SAP.DE", "fr"),
                 "https://fr.finance.yahoo.com/quote/SAP.DE/actualites/");
     }

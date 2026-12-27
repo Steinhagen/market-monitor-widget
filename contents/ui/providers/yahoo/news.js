@@ -60,11 +60,11 @@ function newsPageUrl(symbol, language) {
         + encodeURIComponent(String(symbol).trim()) + "/" + edition.news + "/";
 }
 
-// Only secure web links are opened. Anything else (http:, javascript:, file:, empty)
-// opens the symbol's news page instead.
+// Only well-formed secure web links are opened. Anything else (http:, javascript:,
+// file:, empty host, whitespace or angle brackets) opens the symbol's news page instead.
 function safeLink(url, symbol, language) {
     var link = String(url === undefined || url === null ? "" : url).trim();
-    return /^https:\/\//i.test(link) ? link : newsPageUrl(symbol, language);
+    return /^https:\/\/[^\/\s<>"]+[^\s<>"]*$/i.test(link) ? link : newsPageUrl(symbol, language);
 }
 
 // One pass, so "&amp;lt;" becomes "&lt;" and is not decoded twice. The result is shown
