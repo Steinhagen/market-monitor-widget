@@ -60,6 +60,7 @@ Item {
         if (status === "open") return i18nc("@item:market status", "Open");
         if (status === "pre") return i18nc("@item:market status", "Pre");
         if (status === "post") return i18nc("@item:market status", "After");
+        if (status === "overnight") return i18nc("@item:market status", "Overnight");
         return "";
     }
 

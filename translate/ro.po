@@ -265,6 +265,10 @@ msgstr "Fără cotație înaintea deschiderii"
 msgid "No after-hours quote"
 msgstr "Fără cotație după închidere"
 
+#: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
+msgid "No overnight quote"
+msgstr "Fără cotație overnight"
+
 #: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
 msgid "Open on Yahoo Finance"
 msgstr "Deschide pe Yahoo Finance"
@@ -1584,6 +1588,11 @@ msgstr "Deschisă"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:market session status"
+msgid "After-hours"
+msgstr "După închidere"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session status"
 msgid "Overnight"
 msgstr "Overnight"
 
@@ -1678,10 +1687,6 @@ msgid "After-hours"
 msgstr "După închidere"
 
 #: contents/ui/SingleStockView.qml
-msgid "No overnight quote"
-msgstr "Fără cotație overnight"
-
-#: contents/ui/SingleStockView.qml
 msgid "Updated %1 · Next %2"
 msgstr "Actualizat %1 · Următoarea %2"
 
@@ -1766,6 +1771,11 @@ msgstr "Pre"
 msgctxt "@item:market status"
 msgid "After"
 msgstr "După"
+
+#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
+msgctxt "@item:market status"
+msgid "Overnight"
+msgstr "Overnight"
 
 #: contents/ui/tooltip/TooltipCard.qml
 msgctxt "@title:column"

@@ -260,6 +260,10 @@ msgstr "Aucun cours de pré-marché"
 msgid "No after-hours quote"
 msgstr "Aucun cours d’après-bourse"
 
+#: contents/ui/list/WatchRow.qml contents/ui/SingleStockView.qml
+msgid "No overnight quote"
+msgstr "Pas de cotation overnight"
+
 #: contents/ui/list/WatchRow.qml contents/ui/settings/pages/general.qml contents/ui/single/NewsPane.qml contents/ui/SingleStockView.qml
 msgid "Open on Yahoo Finance"
 msgstr "Ouvrir sur Yahoo Finance"
@@ -1574,6 +1578,11 @@ msgstr "Ouvert"
 
 #: contents/ui/SingleStockView.qml
 msgctxt "@item:market session status"
+msgid "After-hours"
+msgstr "Après-bourse"
+
+#: contents/ui/SingleStockView.qml
+msgctxt "@item:market session status"
 msgid "Overnight"
 msgstr "Overnight"
 
@@ -1668,10 +1677,6 @@ msgid "After-hours"
 msgstr "Après-bourse"
 
 #: contents/ui/SingleStockView.qml
-msgid "No overnight quote"
-msgstr "Pas de cotation overnight"
-
-#: contents/ui/SingleStockView.qml
 msgid "Updated %1 · Next %2"
 msgstr "Mis à jour %1 · Prochaine %2"
 
@@ -1754,6 +1759,11 @@ msgstr "Pré"
 msgctxt "@item:market status"
 msgid "After"
 msgstr "Après"
+
+#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
+msgctxt "@item:market status"
+msgid "Overnight"
+msgstr "Overnight"
 
 #: contents/ui/tooltip/TooltipCard.qml
 msgctxt "@title:column"

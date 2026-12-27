@@ -121,13 +121,15 @@ Rectangle {
                                   ? i18nc("@item:market session status", "Closed")
                                   : i18nc("@item:market session status", "Pre-market");
             case "open":   return i18nc("@item:market session status", "Open");
-            case "post":
+            case "post":   return marketClosed
+                                  ? i18nc("@item:market session status", "Closed")
+                                  : i18nc("@item:market session status", "After-hours");
             case "closed": return i18nc("@item:market session status", "Closed");
             case "overnight": return i18nc("@item:market session status", "Overnight");
             default:       return "";
         }
     }
-    readonly property color marketSessionColor: marketSession === "pre" && !marketClosed
+    readonly property color marketSessionColor: (marketSession === "pre" || marketSession === "post") && !marketClosed
         ? (applet.isLightTheme ? "#b47a12" : "#d9a441")
         : (marketSession === "overnight"
            ? (applet.isLightTheme ? "#5d5db8" : "#bfc0ff")

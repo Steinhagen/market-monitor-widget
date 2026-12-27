@@ -54,6 +54,7 @@ Item {
         var status = rowRoot.applet.marketStatusFor(rowRoot.row.ticker);
         if (status === "pre") return i18n("No pre-market quote");
         if (status === "post") return i18n("No after-hours quote");
+        if (status === "overnight") return i18n("No overnight quote");
         return "";
     }
     // Widths used to cap the name so the badge follows it without taking room
