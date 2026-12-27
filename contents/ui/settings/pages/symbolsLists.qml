@@ -75,7 +75,8 @@ Item {
 
     function sampleName() {
         var upper = page.sampleTicker.toUpperCase();
-        if (upper === "TLV.RO" || upper === "TLV") return "Electrica";
+        if (upper === "TLV.RO" || upper === "TLV") return "Banca Transilvania";
+        if (upper === "EL.RO" || upper === "EL") return "Electrica";
         if (upper === "AAPL") return "Apple";
         if (upper === "NVDA") return "NVIDIA";
         if (upper === "WINE.RO" || upper === "WINE") return "Purcari";
