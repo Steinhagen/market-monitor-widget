@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
+import "../core/Text.js" as TextUtil
 
 // The headline list, its rows and the context menu. The parent owns the header
 // controls and decides which items are visible; this component only renders them.
@@ -113,7 +114,8 @@ Item {
                         width: newsList.rowWidth
                         height: newsRowColumn.implicitHeight + 13
                         // The full title, only when the row had to shorten it.
-                        mainText: newsRow.modelData.title
+                        // ToolTipArea renders AutoText, so strip markup brackets first.
+                        mainText: TextUtil.plainText(newsRow.modelData.title)
                         active: newsTitle.truncated
 
                         Rectangle {
