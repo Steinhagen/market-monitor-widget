@@ -52,28 +52,18 @@ Item {
         return htmlColored(neutral, isPos, change + " (" + pct + ")");
     }
 
+    TooltipHelpers { id: helpers }
+
     // The market status as a short, translatable label for its own column.
     function statusText(ticker) {
-        if (applet.isMarketClosedFor(ticker))
-            return i18nc("@item:market status", "Closed");
-        var status = applet.marketStatusFor(ticker);
-        if (status === "open") return i18nc("@item:market status", "Open");
-        if (status === "pre") return i18nc("@item:market status", "Pre");
-        if (status === "post") return i18nc("@item:market status", "After");
-        if (status === "overnight") return i18nc("@item:market status", "Overnight");
-        return "";
+        return helpers.statusText(applet, ticker);
     }
 
     // The slice of the stock list the tooltip shows: at most `maxRows` consecutive rows,
     // always including the selected one (the row with the marker) and centred on it when
     // there is room. Returns a half-open [start, end) range.
     function tooltipWindow(count, active, maxRows) {
-        var start = 0;
-        if (count > maxRows) {
-            var focus = active >= 0 ? active : 0;
-            start = Math.max(0, Math.min(focus - Math.floor(maxRows / 2), count - maxRows));
-        }
-        return { start: start, end: Math.min(count, start + maxRows) };
+        return helpers.tooltipWindow(count, active, maxRows);
     }
 
     function buildTooltipBody() {

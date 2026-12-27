@@ -44,24 +44,14 @@ Item {
         font.pixelSize: Math.max(9, Kirigami.Theme.defaultFont.pixelSize - 2)
     }
 
+    TooltipHelpers { id: helpers }
+
     function statusText(ticker) {
-        if (applet.isMarketClosedFor(ticker))
-            return i18nc("@item:market status", "Closed");
-        var status = applet.marketStatusFor(ticker);
-        if (status === "open") return i18nc("@item:market status", "Open");
-        if (status === "pre") return i18nc("@item:market status", "Pre");
-        if (status === "post") return i18nc("@item:market status", "After");
-        if (status === "overnight") return i18nc("@item:market status", "Overnight");
-        return "";
+        return helpers.statusText(applet, ticker);
     }
 
     function tooltipWindow(count, active, maxRows) {
-        var start = 0;
-        if (count > maxRows) {
-            var focus = active >= 0 ? active : 0;
-            start = Math.max(0, Math.min(focus - Math.floor(maxRows / 2), count - maxRows));
-        }
-        return { start: start, end: Math.min(count, start + maxRows) };
+        return helpers.tooltipWindow(count, active, maxRows);
     }
 
     // At most seven rows follow the selection; the hidden rows are counted in one footer

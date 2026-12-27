@@ -1741,31 +1741,6 @@ msgid_plural "%1 stocks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
-msgctxt "@item:market status"
-msgid "Closed"
-msgstr ""
-
-#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
-msgctxt "@item:market status"
-msgid "Open"
-msgstr ""
-
-#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
-msgctxt "@item:market status"
-msgid "Pre"
-msgstr ""
-
-#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
-msgctxt "@item:market status"
-msgid "After"
-msgstr ""
-
-#: contents/ui/tooltip/TooltipCard.qml contents/ui/tooltip/TooltipContent.qml
-msgctxt "@item:market status"
-msgid "Overnight"
-msgstr ""
-
 #: contents/ui/tooltip/TooltipCard.qml
 msgctxt "@title:column"
 msgid "Symbol"
@@ -1815,4 +1790,29 @@ msgstr ""
 
 #: contents/ui/tooltip/TooltipContent.qml
 msgid "Updated"
+msgstr ""
+
+#: contents/ui/tooltip/TooltipHelpers.qml
+msgctxt "@item:market status"
+msgid "Closed"
+msgstr ""
+
+#: contents/ui/tooltip/TooltipHelpers.qml
+msgctxt "@item:market status"
+msgid "Open"
+msgstr ""
+
+#: contents/ui/tooltip/TooltipHelpers.qml
+msgctxt "@item:market status"
+msgid "Pre"
+msgstr ""
+
+#: contents/ui/tooltip/TooltipHelpers.qml
+msgctxt "@item:market status"
+msgid "After"
+msgstr ""
+
+#: contents/ui/tooltip/TooltipHelpers.qml
+msgctxt "@item:market status"
+msgid "Overnight"
 msgstr ""

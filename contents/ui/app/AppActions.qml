@@ -148,7 +148,6 @@ Item {
         // chart there is nothing to annotate until the new reply arrives.
         applet.chartListedSince = 0;
         applet.chartDailyFallback = false;
-        applet.chartNoData = false;
         // A row that has not been quoted yet has no exchange metadata; fall back to the
         // suffix so the badge appears immediately.
         applet.singleExchange = Exchanges.shortLabel(clean, "", "");

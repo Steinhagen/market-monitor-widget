@@ -16,9 +16,13 @@ TestCase {
         property bool chartPreSession: false
         property int chartStyle: 0
         property int chartLineStyle: 0
+        property string chartRange: "1D"
+        property bool showChartAxis: true
+        property bool showTimeAxis: true
         property bool showChartHover: false
         property bool showChartVolume: false
         property string effectiveChartRange: "1D"
+        property string singleViewPane: "chart"
         property bool isLightTheme: false
         property bool usesPlasmaSurface: false
         property color bgColor: "#1a1a1a"
@@ -42,6 +46,7 @@ TestCase {
         property bool chartHoverActive: false
         property real chartHoverX: 0
         property bool analystMarkersShown: false
+        property var extendedQuote: null
     }
 
     function makeContext() {

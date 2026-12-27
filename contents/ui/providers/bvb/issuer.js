@@ -88,7 +88,7 @@ function inputValue(tag, name) {
 // An <input> tag can contain ">" inside an attribute value (a headline such as
 // "Notificare prag detineri > 5%"), so the tag is matched with its quotes instead of
 // with [^>]*, which would stop at that ">".
-var INPUT_TAG = /<input\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+var INPUT_TAG = /<input\b(?:[^>"\x27]|"[^"]*"|\x27[^\x27]*\x27)*>/gi;
 
 function inputTags(html) {
     return String(html).match(INPUT_TAG) || [];
@@ -337,7 +337,7 @@ function parseTable(html, tableId, symbol, limit, language) {
         var dateMatch = new RegExp('<p[^>]*\\bclass="date[^"]*"[^>]*>([^<]*)<\\/p>', "i").exec(row);
         var time = dateMatch ? parseTime(dateMatch[1]) : 0;
         var links = [];
-        var linkPattern = /<a[^>]*\bhref='([^']+)'/gi;
+        var linkPattern = /<a[^>]*\bhref=\x27([^\x27]+)\x27/gi;
         var linkMatch;
         while ((linkMatch = linkPattern.exec(row)) !== null) {
             var href = absoluteLink(linkMatch[1]);
