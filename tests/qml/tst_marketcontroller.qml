@@ -142,23 +142,27 @@ TestCase {
         var sessions = Object.assign({}, market.marketSessions);
         sessions.X.overnight = { start: now - 3600, end: now + 3600 };
         market.marketSessions = sessions;
+        // v7/finance/quote returns plain numbers with overnightMarketChangePercent
+        // already in percent (0.23 means +0.23%).
         market.processOvernightPrice("X", {
-            overnightMarketPrice: { raw: 55.88 },
+            overnightMarketPrice: 55.88,
             overnightMarketTime: now - 60,
-            overnightMarketChange: { raw: 0.13 },
-            overnightMarketChangePercent: { raw: 0.0023 },
-            regularMarketPrice: { raw: 55.75 }
+            overnightMarketChange: 0.13,
+            overnightMarketChangePercent: 0.23,
+            regularMarketPrice: 55.75
         });
         compare(market.statusFor("X"), "overnight");
         compare(market.extendedQuoteFor("X").kind, "overnight");
         compare(market.extendedQuoteFor("X").price, "$55.88");
+        compare(market.extendedQuoteFor("X").change, "+0.13");
+        compare(market.extendedQuoteFor("X").pct, "+0.23%");
         compare(market.extendedBoundaryFor("X").kind, "overnightEnd");
 
         market.clearExtended();
         compare(market.extendedQuoteFor("X"), undefined);
 
-        // Yahoo exposes the overnight print as preMarket* as well while the Blue Ocean
-        // session is the only open one.
+        // quoteSummary's price module wraps values in { raw } and stores percentages
+        // as ratios (0.0063 means +0.63%, not +0.01%).
         market.processOvernightPrice("X", {
             preMarketPrice: { raw: 56.10 },
             preMarketTime: now - 30,
@@ -168,6 +172,17 @@ TestCase {
         });
         compare(market.extendedQuoteFor("X").kind, "overnight");
         compare(market.extendedQuoteFor("X").price, "$56.10");
+        compare(market.extendedQuoteFor("X").change, "+0.35");
+        compare(market.extendedQuoteFor("X").pct, "+0.63%");
+
+        // Even when regularMarketPrice is absent, a { raw } ratio is still scaled to %.
+        market.processOvernightPrice("X", {
+            preMarketPrice: { raw: 56.10 },
+            preMarketTime: now - 20,
+            preMarketChange: { raw: 0.35 },
+            preMarketChangePercent: { raw: 0.0063 }
+        });
+        compare(market.extendedQuoteFor("X").pct, "+0.63%");
     }
 
     function test_clears() {

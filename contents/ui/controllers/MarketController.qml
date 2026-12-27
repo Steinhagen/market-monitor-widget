@@ -303,6 +303,14 @@ Item {
         return Number(value);
     }
 
+    function rawPercent(value) {
+        if (value === null || value === undefined) return NaN;
+        // quoteSummary's price module returns a ratio ({ raw: 0.0023, fmt: "0.23%" }),
+        // while v7/finance/quote returns a plain percentage number (0.23).
+        if (typeof value === "object") return Number(value.raw) * 100;
+        return Number(value);
+    }
+
     // The overnight quote comes from the quote endpoint (overnightMarket*), with the
     // pre-market fields as a fallback; the timestamp guards against stale prints.
     function processOvernightPrice(symbol, priceData) {
@@ -323,14 +331,16 @@ Item {
             return;
         }
         var base = rawNumber(priceData && priceData.regularMarketPrice);
-        var change = rawNumber(priceData &&
-            (priceData.overnightMarketChange !== undefined && priceData.overnightMarketChange !== null
-             ? priceData.overnightMarketChange : priceData.preMarketChange));
-        var pct = rawNumber(priceData &&
-            (priceData.overnightMarketChangePercent !== undefined && priceData.overnightMarketChangePercent !== null
-             ? priceData.overnightMarketChangePercent : priceData.preMarketChangePercent));
-        if (!isFinite(change) && isFinite(base)) change = price - base;
-        if (!isFinite(pct) && isFinite(base) && base > 0) pct = (price - base) / base * 100;
+        var change = isFinite(base) && base > 0
+            ? price - base
+            : rawNumber(priceData &&
+                (priceData.overnightMarketChange !== undefined && priceData.overnightMarketChange !== null
+                 ? priceData.overnightMarketChange : priceData.preMarketChange));
+        var pct = isFinite(base) && base > 0
+            ? (change / base) * 100
+            : rawPercent(priceData &&
+                (priceData.overnightMarketChangePercent !== undefined && priceData.overnightMarketChangePercent !== null
+                 ? priceData.overnightMarketChangePercent : priceData.preMarketChangePercent));
         if (!isFinite(change)) change = 0;
         if (!isFinite(pct)) pct = 0;
         var decimals = Format.decimalsFor({
