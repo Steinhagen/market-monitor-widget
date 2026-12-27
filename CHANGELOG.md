@@ -22,12 +22,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   single full-width banner above the columns instead of duplicating it. When the
   network is unreachable and no current cache exists, the banner says so and the
   panel indicator is marked "OFF".
+- The single-stock header shows "After-hours" (with the amber dot) while the
+  post-market session is running for instruments with extended-hours trading,
+  matching "Pre-market" and "Overnight". The extended quote label stays tinted
+  only while its session is active, and the multi-stock tooltip and watchlist
+  report the overnight session consistently.
+- 1D chart replies are reused for extended-hours quotes instead of issuing a
+  second chart request per ticker, and overnight quotes for multi-stock
+  watchlists are batched into a single Yahoo request.
 
 ### Fixed
 
 - The overnight quote is fetched from the Yahoo quote endpoint; quoteSummary no
   longer returns the overnightMarket* fields, so the Blue Ocean session stayed
   empty in the single card, watchlist and panel.
+- Overnight change percentages are computed from the overnight and regular
+  prices (and properly scaled when falling back to quoteSummary), preventing
+  100x too-small percentages; the 20:00-04:00 ET overnight window now activates
+  dynamically on the minute clock without waiting for the next refresh.
+- Offline handling preserves restored cached quotes in the panel indicator
+  instead of replacing them with "—", clears the panel's "OFF" state once a
+  single-stock refresh succeeds, ignores stale failures after switching tickers
+  or ranges, and shows the offline banner in list-only mode when no cache is
+  available.
+- Backup export and import include `panelBoldSymbol`, `panelShowMarketStatus`,
+  and `showListScrollBar`; importing a settings backup with those panel options
+  no longer stops partway through.
+- The Symbols & Lists preview labels `TLV.RO` as Banca Transilvania (and
+  `EL.RO` as Electrica).
+
+### Security
+
+- News headline hover tooltips are sanitised as plain text before being passed
+  to Plasma's `ToolTipArea`, and external news links require a well-formed HTTPS
+  URL with a non-empty host.
+- JSON backup imports strip prototype-pollution keys (`__proto__`,
+  `constructor`, `prototype`), validate lot currencies and colour settings, and
+  restrict backup file I/O to local `file://` paths.
 
 ## [1.8] - 2026-12-05
 
