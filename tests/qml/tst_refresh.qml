@@ -56,7 +56,8 @@ TestCase {
         compare(applet.singleFetches, 1);
         compare(applet.multiFetches, 0);
         compare(applet.panelFetches, 0);
-        compare(o.market.extendedFetches, 1);
+        // 1D chart fetch already includes pre/post bars, so no duplicate extended fetch.
+        compare(o.market.extendedFetches, 0);
     }
 
     function test_singleModeWithChartOnlyRange() {
@@ -66,6 +67,13 @@ TestCase {
         o.refresh.refreshQuotes();
         compare(applet.singleFetches, 1);
         compare(applet.panelFetches, 1);
+        // Panel fetch is still 1D with pre/post bars.
+        compare(o.market.extendedFetches, 0);
+
+        // When neither chart nor panel is 1D, extended hours must be fetched separately.
+        applet.chartRange = "5D";
+        o.refresh.refreshQuotes();
+        compare(o.market.extendedFetches, 1);
     }
 
     function test_multiMode() {
@@ -76,7 +84,12 @@ TestCase {
         o.refresh.refreshQuotes();
         compare(applet.multiFetches, 1);
         compare(applet.singleFetches, 1);
-        // Both configured tickers get an extended-hours request.
+        // List is 1D, so its replies already carry pre/post bars.
+        compare(o.market.extendedFetches, 0);
+
+        // With a non-1D list range, both configured tickers get an extended-hours request.
+        applet.chartRange = "5D";
+        o.refresh.refreshQuotes();
         compare(o.market.extendedFetches, 2);
     }
 

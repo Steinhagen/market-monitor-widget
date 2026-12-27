@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import "../../contents/ui/providers/yahoo/quoteSummary.js" as QuoteSummary
 
 TestCase {
     name: "MarketController"
@@ -203,5 +204,11 @@ TestCase {
         market.setMarketSession("X", meta(now - 3600, now + 3600));
         market.setLastExtendedData("X", { kind: "post", time: now });
         compare(market.extendedQuoteFor("X"), undefined);
+    }
+
+    function test_overnightBatchUrlDeduplicatesAndEncodes() {
+        var url = QuoteSummary.overnightQuoteUrl(["AAPL", " aapl ", "BRK-B", "^GSPC"], "tok+1");
+        compare(url.indexOf("symbols=AAPL,BRK-B,%5EGSPC&"), 50);
+        verify(url.indexOf("&overnightPrice=true&crumb=tok%2B1") > 0);
     }
 }

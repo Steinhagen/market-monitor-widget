@@ -5,6 +5,8 @@ import "Fixture.js" as Fixture
 TestCase {
     name: "SingleQuoteController"
 
+    function i18n(text) { return text; }
+
     ListModel { id: stockRows }
 
     Component {

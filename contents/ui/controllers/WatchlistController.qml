@@ -209,14 +209,17 @@ Item {
         // single view follows its own ticker: the panel indicator may be auto-cycling
         // through other stocks. Without this the header kept the row's older quote while
         // the list row refreshed (WINE.RO showed 0.00 while its row showed -0.49%).
-        if (applet.isMultiMode && symbol === applet.singleTicker
-                && listRange === applet.effectiveChartRange) {
+        var reusedForSingle = applet.isMultiMode && symbol === applet.singleTicker
+                              && listRange === applet.effectiveChartRange;
+        if (reusedForSingle) {
             singleQuotes.process(json, symbol, listRange);
         }
         try {
             var result = json.chart.result[0];
             var meta = result.meta;
             market.setMarketSession(symbol, meta);
+            if (listRange === "1D" && applet.showExtendedHours && !reusedForSingle)
+                market.processExtendedData(symbol, json);
             var quote = result.indicators.quote[0] || {};
             var quotes = quote.close || [];
             var timestamps = result.timestamp;

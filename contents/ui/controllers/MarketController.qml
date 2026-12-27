@@ -30,6 +30,8 @@ Item {
     property var marketSessions: ({})
     // Bumped once a minute so callers re-evaluate when a session boundary passes.
     property int marketClock: 0
+    // Symbols queued for the next batched overnight quote request.
+    property var pendingOvernightSymbols: []
 
     function setExtendedData(symbol, entry) {
         var copy = Object.assign({}, extendedData);
@@ -366,22 +368,48 @@ Item {
         setLastOvernightData(symbol, entry);
     }
 
+    // Queue the symbol for a single batched v7/finance/quote call so a multi-stock
+    // watchlist refreshes all overnight quotes in one request.
     function fetchOvernight(symbol) {
         if (!showExtendedHours) return;
         var session = marketSessions[symbol];
         if (!Sessions.overnightFor(session, Math.floor(Date.now() / 1000))) return;
-        QuoteSummary.fetchOvernight(symbol, function(quote, error) {
-            if (!error && quote) {
-                processOvernightPrice(symbol, quote);
-                if (quote.overnightMarketPrice !== undefined && quote.overnightMarketPrice !== null)
-                    return;
+        if (pendingOvernightSymbols.indexOf(symbol) < 0)
+            pendingOvernightSymbols = pendingOvernightSymbols.concat([symbol]);
+        overnightBatchTimer.restart();
+    }
+
+    function flushOvernightBatch() {
+        var batch = pendingOvernightSymbols;
+        pendingOvernightSymbols = [];
+        if (!showExtendedHours || batch.length === 0) return;
+        QuoteSummary.fetchOvernightBatch(batch, function(bySymbol, error) {
+            if (!error) {
+                for (var i = 0; i < batch.length; i++) {
+                    var sym = batch[i];
+                    var quote = bySymbol[String(sym).trim().toUpperCase()] || null;
+                    if (quote) processOvernightPrice(sym, quote);
+                }
+                return;
             }
-            // Fall back to the quoteSummary price module if the quote endpoint did not
-            // carry the overnight fields.
-            QuoteSummary.fetchPrice(symbol, function(priceData, priceError) {
-                if (!priceError && priceData) processOvernightPrice(symbol, priceData);
-            });
+            // Fall back to the quoteSummary price module only if the quote endpoint
+            // itself failed; missing overnightMarketPrice for an individual symbol simply
+            // means it has no Blue Ocean ATS print.
+            for (var j = 0; j < batch.length; j++) {
+                (function(sym) {
+                    QuoteSummary.fetchPrice(sym, function(priceData, priceError) {
+                        if (!priceError && priceData) processOvernightPrice(sym, priceData);
+                    });
+                })(batch[j]);
+            }
         });
+    }
+
+    Timer {
+        id: overnightBatchTimer
+        interval: 50
+        repeat: false
+        onTriggered: market.flushOvernightBatch()
     }
 
     Timer {

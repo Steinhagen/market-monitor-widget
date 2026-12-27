@@ -241,6 +241,8 @@ Item {
             var result = json.chart.result[0];
             var meta = result.meta;
             market.setMarketSession(symbol, meta);
+            if (range === "1D" && applet.showExtendedHours)
+                market.processExtendedData(symbol, json);
             if (!applet.isMultiMode && symbol === applet.singleTicker) {
                 store.singleExchange = Exchanges.shortLabel(symbol, meta.exchangeName, meta.fullExchangeName);
                 store.singleExchangeFull = Exchanges.fullLabel(symbol, meta.exchangeName, meta.fullExchangeName);
@@ -306,6 +308,8 @@ Item {
             var meta = result.meta;
             var symbol = fallbackSymbol || applet.singleTicker;
             market.setMarketSession(symbol, meta);
+            if (chartRange === "1D" && applet.showExtendedHours)
+                market.processExtendedData(symbol, json);
             var quote = result.indicators.quote[0] || {};
             var quotes = quote.close || [];
             var timestamps = result.timestamp;

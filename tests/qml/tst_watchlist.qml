@@ -5,6 +5,8 @@ import "Fixture.js" as Fixture
 TestCase {
     name: "WatchlistController"
 
+    function i18n(text) { return text; }
+
     Component {
         id: fakeApplet
         QtObject {

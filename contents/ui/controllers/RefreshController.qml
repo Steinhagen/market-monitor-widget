@@ -30,13 +30,18 @@ Item {
             // The list request covers the chart only when both use the same range.
             if (applet.effectiveChartRange !== applet.chartRange && applet.singleTicker.trim() !== "")
                 applet.fetchSingleStock(applet.singleTicker);
+            // 1D list replies already include pre/post bars; only fetch separately when
+            // the list uses a longer range that omits extended-hours data.
+            if (applet.chartRange !== "1D") refreshExtended();
         } else {
             applet.fetchSingleStock(applet.singleTicker);
             // The chart can use a range of its own; the panel must keep the configured one.
             if (applet.effectiveChartRange !== applet.chartRange)
                 applet.fetchPanelStock(applet.singleTicker);
+            // Either the chart or the panel request already includes pre/post bars on 1D.
+            if (applet.effectiveChartRange !== "1D" && applet.chartRange !== "1D")
+                refreshExtended();
         }
-        refreshExtended();
     }
 
     // Weekend and configured-hours gate in front of a refresh.

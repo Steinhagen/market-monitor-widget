@@ -100,40 +100,83 @@ function fetchPriceSummary(symbol, token, retried, done) {
 // The quote endpoint carries the current overnight print when asked with overnightPrice=true
 // and the overnightMarket* fields. quoteSummary no longer returns those fields.
 function fetchOvernight(symbol, done) {
-    ensureCrumb(function(token) {
-        fetchOvernightQuote(symbol, token, false, done);
-    }, function(error) {
-        done(null, error);
+    fetchOvernightBatch([symbol], function(bySymbol, error) {
+        if (error) {
+            done(null, error);
+            return;
+        }
+        var key = String(symbol || "").trim().toUpperCase();
+        var quote = bySymbol[key] || null;
+        done(quote, quote ? "" : "no quote in the reply");
     });
 }
 
-function overnightQuoteUrl(symbol, token) {
+// Batches multiple symbols into one v7/finance/quote request so multi-stock watchlists
+// do not issue one crumb-protected HTTP call per ticker during overnight hours.
+function fetchOvernightBatch(symbols, done) {
+    var list = normalizeSymbols(symbols);
+    if (list.length === 0) {
+        done({}, "");
+        return;
+    }
+    ensureCrumb(function(token) {
+        fetchOvernightQuoteBatch(list, token, false, done);
+    }, function(error) {
+        done({}, error);
+    });
+}
+
+function normalizeSymbols(symbols) {
+    var raw = Array.isArray(symbols) ? symbols : [symbols];
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < raw.length; i++) {
+        var clean = String(raw[i] === undefined || raw[i] === null ? "" : raw[i]).trim();
+        if (clean === "") continue;
+        var key = clean.toUpperCase();
+        if (seen[key]) continue;
+        seen[key] = true;
+        out.push(clean);
+    }
+    return out;
+}
+
+function overnightQuoteUrl(symbols, token) {
+    var list = normalizeSymbols(symbols);
+    var encoded = list.map(function(s) { return encodeURIComponent(s); }).join(",");
     return "https://query1.finance.yahoo.com/v7/finance/quote?symbols="
-         + encodeURIComponent(symbol)
+         + encoded
          + "&fields=overnightMarketPrice,overnightMarketTime,overnightMarketChange,overnightMarketChangePercent"
          + ",preMarketPrice,preMarketTime,preMarketChange,preMarketChangePercent"
          + ",postMarketPrice,postMarketTime,regularMarketPrice,regularMarketTime,marketState"
          + "&overnightPrice=true&crumb=" + encodeURIComponent(token);
 }
 
-function fetchOvernightQuote(symbol, token, retried, done) {
-    Http.getJson(overnightQuoteUrl(symbol, token), { timeout: 20000 }, function(reply, error) {
+function fetchOvernightQuoteBatch(symbols, token, retried, done) {
+    Http.getJson(overnightQuoteUrl(symbols, token), { timeout: 20000 }, function(reply, error) {
         if (error && error.status === 401 && !retried) {
             crumb = "";
             ensureCrumb(function(nextToken) {
-                fetchOvernightQuote(symbol, nextToken, true, done);
+                fetchOvernightQuoteBatch(symbols, nextToken, true, done);
             }, function(crumbError) {
-                done(null, crumbError);
+                done({}, crumbError);
             });
             return;
         }
         if (error) {
-            done(null, error.message);
+            done({}, error.message);
             return;
         }
         var result = reply && reply.quoteResponse && reply.quoteResponse.result;
-        var quote = result && result[0];
-        done(quote || null, quote ? "" : "no quote in the reply");
+        var bySymbol = {};
+        if (Array.isArray(result)) {
+            for (var i = 0; i < result.length; i++) {
+                var item = result[i];
+                if (item && item.symbol)
+                    bySymbol[String(item.symbol).trim().toUpperCase()] = item;
+            }
+        }
+        done(bySymbol, "");
     });
 }
 
